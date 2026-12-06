@@ -165,6 +165,30 @@ function createAudio(type){
   audio.loop=true;
   audio.volume=0.4;
   let errorCb=null;
+
+  // analyseur : permet de faire danser les personnages sur le son
+  let ctx=null,analyser=null,bins=null;
+  const brancher=()=>{
+    if(ctx)return;
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return;
+      ctx=new AC();
+      const src=ctx.createMediaElementSource(audio);
+      analyser=ctx.createAnalyser();
+      analyser.fftSize=256;
+      analyser.smoothingTimeConstant=0.75;
+      src.connect(analyser);analyser.connect(ctx.destination);
+      bins=new Uint8Array(analyser.frequencyBinCount);
+    }catch(e){ctx=null;analyser=null;}
+  };
+  const niveau=()=>{
+    if(!analyser||!bins)return -1;          // -1 : pas d'analyse possible
+    analyser.getByteFrequencyData(bins);
+    let somme=0;const n=Math.min(10,bins.length);   // les graves portent le rythme
+    for(let k=0;k<n;k++)somme+=bins[k];
+    return somme/(n*255);
+  };
   audio.addEventListener('error',()=>{
     const code=audio.error?.code;
     let msg='Erreur audio';
@@ -174,10 +198,13 @@ function createAudio(type){
     else if(code===1) msg='Chargement interrompu.';
     if(errorCb) errorCb(msg);
   });
+  brancher();
+  ctx&&ctx.resume&&ctx.resume().catch(()=>{});
   audio.play().catch(e=>{if(errorCb) errorCb('Lecture refusée : '+e.message);});
   return {
-    stop:()=>{audio.pause();audio.src='';},
-    onError:cb=>{errorCb=cb;}
+    stop:()=>{audio.pause();audio.src='';if(ctx&&ctx.close)ctx.close().catch(()=>{});ctx=null;analyser=null;},
+    onError:cb=>{errorCb=cb;},
+    niveau
   };
 }
 
@@ -678,17 +705,17 @@ const GRAM_NOTIONS=[
    attribuées explicitement sont des citations. suite = questions proposées ensuite. */
 const SARRAUTE_QR={
   accueil:{r:[
-    "Bonjour. Je suis Nathalie Sarraute. Il paraît que vous étudiez ma pièce, Pour un oui ou pour un non…",
+    "Bonjour. Je suis Nathalie Sarraute. Il paraît que vous étudiez ma pièce, *Pour un oui ou pour un non*…",
     "Vous avez sans doute des questions. Choisissez-en une ci-dessous, je vous répondrai du mieux que je peux. Même si, vous le verrez, les mots ne disent jamais tout."
   ],suite:['qui','tropisme','cestbien','h1h2']},
   qui:{q:"Qui êtes-vous ?",r:[
     "Je suis née en 1900 en Russie, à Ivanovo-Voznessensk. Mes parents se sont séparés quand j'étais toute petite, et j'ai grandi entre la Russie et Paris. J'ai raconté cette enfance, bien plus tard, dans Enfance (1983).",
     "J'ai étudié l'anglais, l'histoire, le droit, et j'ai été avocate. En 1940, les lois antijuives de Vichy m'ont chassée du barreau ; pendant la guerre, j'ai vécu cachée sous un faux nom.",
-    "Mais ce qui m'a occupée toute ma vie, c'est l'écriture. Mon premier livre, Tropismes, paraît en 1939. Je suis morte à Paris en 1999, à 99 ans."
+    "Mais ce qui m'a occupée toute ma vie, c'est l'écriture. Mon premier livre, *Tropismes*, paraît en 1939. Je suis morte à Paris en 1999, à 99 ans."
   ],suite:['tropisme','nouveauroman','theatre']},
   tropisme:{q:"C'est quoi, un tropisme ?",r:[
     "Le mot vient de la biologie : c'est le mouvement d'une plante qui se tourne vers la lumière, ou s'en détourne, sans l'avoir décidé.",
-    "Moi, je l'emploie pour ces mouvements minuscules qui se produisent en nous quand nous parlons avec quelqu'un : un malaise, un recul, une petite blessure devant un mot, un ton, un silence. Dans la préface de L'Ère du soupçon, je parle de « mouvements indéfinissables, qui glissent très rapidement aux limites de notre conscience ».",
+    "Moi, je l'emploie pour ces mouvements minuscules qui se produisent en nous quand nous parlons avec quelqu'un : un malaise, un recul, une petite blessure devant un mot, un ton, un silence. Dans la préface de *L'Ère du soupçon*, je parle de « mouvements indéfinissables, qui glissent très rapidement aux limites de notre conscience ».",
     "Personne n'en parle, on fait comme si rien ne se passait. Et pourtant, tout se passe là."
   ],defi:"Repère dans l'EL 2 un moment où un tropisme affleure sous une phrase banale.",suite:['sousconv','cestbien']},
   sousconv:{q:"Et la « sous-conversation » ?",r:[
@@ -697,7 +724,7 @@ const SARRAUTE_QR={
     "C'est pour cela que la pièce paraît parfois si étrange… et si juste."
   ],defi:"À la fin de l'EL 2, H2 dit « Rien qu'on puisse dire ». Que révèle cette réplique sur la sous-conversation ?",suite:['theatre','ponctuation']},
   theatre:{q:"Pourquoi êtes-vous passée au théâtre ?",r:[
-    "Je n'y pensais pas du tout ! Dans les années 1960, une radio allemande m'a demandé une pièce. Je ne me croyais pas faite pour le théâtre… Puis j'ai essayé, et c'est devenu Le Silence (1964), puis Le Mensonge, Isma, C'est beau, Elle est là… et, en dernier, Pour un oui ou pour un non.",
+    "Je n'y pensais pas du tout ! Dans les années 1960, une radio allemande m'a demandé une pièce. Je ne me croyais pas faite pour le théâtre… Puis j'ai essayé, et c'est devenu Le Silence (1964), puis Le Mensonge, Isma, C'est beau, Elle est là… et, en dernier, *Pour un oui ou pour un non*.",
     "J'ai découvert qu'au théâtre, il n'y a que la parole. Pas de narrateur, pas de description. C'était exactement ce qu'il me fallait pour montrer ce qui se passe entre les mots."
   ],suite:['radio','sousconv']},
   radio:{q:"Pourquoi une pièce pour la radio ?",r:[
@@ -708,7 +735,7 @@ const SARRAUTE_QR={
   h1h2:{q:"Pourquoi H1 et H2, et pas des prénoms ?",r:[
     "Parce que je ne voulais pas de « personnages » au sens habituel : un nom, un âge, un métier, un caractère… Tout cela détourne l'attention. On se dit « ah, c'est un jaloux », « c'est un orgueilleux », et on croit avoir compris.",
     "H1 et H2, ce sont deux hommes, deux voix. Ce qui m'intéresse, c'est ce qui se passe entre eux, pas qui ils sont. Ce qu'ils vivent pourrait arriver à n'importe qui. À vous aussi.",
-    "C'est cette méfiance envers le personnage traditionnel que j'ai défendue dans L'Ère du soupçon."
+    "C'est cette méfiance envers le personnage traditionnel que j'ai défendue dans *L'Ère du soupçon*."
   ],defi:"Dans l'EL 2, qu'apprend-on vraiment de H1 et H2 ? Presque rien… et pourtant on sent déjà un déséquilibre. Lequel ?",suite:['quiraison','nouveauroman']},
   cestbien:{q:"Tout ça pour « C'est bien… ça » ?",r:[
     "Oui, tout ça pour trois fois rien ! Un jour, H2 s'est vanté auprès de H1 d'un petit succès (il ne sait même plus lequel !), et H1 a répondu : « C'est bien… ça ». Avec un petit suspens, un accent, avant le « ça ».",
@@ -726,7 +753,7 @@ const SARRAUTE_QR={
     "C'est une façon de montrer que ce qui blesse H2 est invisible pour les autres : on ne peut pas le prouver devant un tribunal."
   ],suite:['fin','titre']},
   titre:{q:"Pourquoi ce titre ?",r:[
-    "« Pour un oui ou pour un non », c'est une expression toute faite : elle veut dire « pour trois fois rien, sans raison valable ». On dit de quelqu'un qu'il se fâche pour un oui ou pour un non.",
+    "« *Pour un oui ou pour un non* », c'est une expression toute faite : elle veut dire « pour trois fois rien, sans raison valable ». On dit de quelqu'un qu'il se fâche pour un oui ou pour un non.",
     "J'aime prendre ces expressions figées au pied de la lettre. Justement, la rupture de H1 et H2 ne tient qu'à des mots minuscules… et la pièce se termine littéralement sur un « Oui » et un « Non ».",
     "Le titre dit donc à la fois le jugement de la société (« c'est ridicule ») et le vrai sujet de la pièce : un oui et un non, ce n'est pas la même chose."
   ],defi:"C'est une délexicalisation. Retrouve dans l'EL 2 une autre expression banale qui prend soudain un poids inattendu.",suite:['fin','cestbien']},
@@ -734,7 +761,7 @@ const SARRAUTE_QR={
     "La pièce ne se referme pas vraiment. H1 et H2 semblent enfin d'accord pour se séparer… puis tout se rejoue en deux mots : l'un dit « Oui. », l'autre « Non ! ».",
     "On pourrait recommencer depuis le début. C'est une fin circulaire, qui fait penser au théâtre de Beckett ou de Ionesco, où rien ne se résout.",
     "Mais je ne dirais pas que c'est désespéré. C'est simplement vrai : entre deux êtres, ce qui se passe sous les mots ne se règle jamais une fois pour toutes."
-  ],defi:"Pour une ouverture, pense à En attendant Godot. Quel point commun avec cette fin ?",suite:['dispute','oral']},
+  ],defi:"Pour une ouverture, pense à *En attendant Godot*. Quel point commun avec cette fin ?",suite:['dispute','oral']},
   ponctuation:{q:"Pourquoi tous ces points de suspension ?",r:[
     "Parce que la pensée, avant de devenir une phrase bien faite, hésite, recule, cherche. Les points de suspension, c'est l'endroit où le mot n'arrive pas encore… ou n'ose pas arriver.",
     "Dans l'EL 2, regardez H1 : « Écoute, je voulais te demander… C'est un peu pour ça que je suis venu… ». Il tourne autour de sa question. Vous appelez cela une aposiopèse, je crois.",
@@ -742,15 +769,15 @@ const SARRAUTE_QR={
   ],defi:"Dans ton EL, ne dis pas seulement « il y a des points de suspension » : explique ce qu'ils traduisent à ce moment précis (hésitation, gêne, menace…).",suite:['sousconv','oral']},
   nouveauroman:{q:"Faites-vous partie du Nouveau Roman ?",r:[
     "On m'a rangée dans le Nouveau Roman, avec Robbe-Grillet, Butor, Claude Simon… C'est vrai que nous avions un point commun : nous refusions le roman à l'ancienne, avec ses personnages bien dessinés et ses intrigues bien ficelées.",
-    "Mais j'écrivais mes Tropismes dès les années 1930, bien avant qu'on invente cette étiquette ! Et chacun de nous cherchait des choses très différentes.",
-    "Attention pour votre oral : Pour un oui ou pour un non est une pièce de théâtre. Elle ne relève pas du Nouveau Roman, même si on y retrouve mes obsessions."
+    "Mais j'écrivais mes *Tropismes* dès les années 1930, bien avant qu'on invente cette étiquette ! Et chacun de nous cherchait des choses très différentes.",
+    "Attention pour votre oral : *Pour un oui ou pour un non* est une pièce de théâtre. Elle ne relève pas du Nouveau Roman, même si on y retrouve mes obsessions."
   ],suite:['tropisme','h1h2']},
   dispute:{q:"Quel lien avec « Théâtre et dispute » ?",r:[
     "Depuis toujours, le théâtre se nourrit de conflits : chez Molière ou Racine, on se dispute pour l'amour, l'honneur, l'argent, le pouvoir.",
     "Ma pièce pousse la dispute jusqu'à l'extrême : on se dispute… sur la dispute elle-même. Le conflit ne porte plus sur un objet, mais sur le langage.",
     "À l'oral, vous pouvez donc montrer que la dispute n'est pas seulement le moteur de ma pièce : elle en est le sujet."
   ],suite:['rambert','quiraison']},
-  rambert:{q:"Et Clôture de l'amour (EL 1) ?",r:[
+  rambert:{q:"Et *Clôture de l'amour* (EL 1) ?",r:[
     "Pascal Rambert l'a écrite en 2011 : je ne pouvais pas la connaître, j'étais morte depuis douze ans ! Méfiez-vous des anachronismes à l'oral…",
     "Mais d'après ce que votre professeure m'en a dit, c'est aussi une dispute faite de mots : un couple, Stan et Audrey, se sépare en deux immenses tirades. Là où mes personnages se parlent à demi-mot, les siens déversent tout, presque sans ponctuation.",
     "Deux manières opposées de montrer la même chose : la parole peut blesser autant qu'un geste."
@@ -784,7 +811,7 @@ const s={
 };
 
 /* ── COMPOSANT : DISCUSSION AVEC SARRAUTE ───────────────────────────────── */
-function DiscussionSarraute({data=SARRAUTE_QR,Avatar=SarrauteAvatar,couleur='#5b3cc4',nom="Nathalie Sarraute",vie="1900–1999",roleOeuvre="autrice de",oeuvre="Pour un oui ou pour un non",avertissement="Nathalie Sarraute est morte en 1999 : ses réponses sont imaginées pour ce site, à partir de ses œuvres et de ce qu'elle a dit de son travail. Ne les cite pas comme de vraies paroles d'elle à l'oral !",motFin="Vous m'avez tout demandé… Relisez maintenant votre EL 2 : vous n'entendrez plus les points de suspension de la même manière.",themes=SARRAUTE_THEMES}={}){
+function DiscussionSarraute({data=SARRAUTE_QR,Avatar=SarrauteAvatar,couleur='#5b3cc4',nom="Nathalie Sarraute",vie="1900–1999",roleOeuvre="autrice de",oeuvre="Pour un oui ou pour un non",avertissement="Nathalie Sarraute est morte en 1999 : ses réponses sont imaginées pour ce site, à partir de ses œuvres et de ce qu'elle a dit de son travail. Ne les cite pas comme de vraies paroles d'elle à l'oral !",motFin="Vous m'avez tout demandé… Relisez maintenant votre EL 2 : vous n'entendrez plus les points de suspension de la même manière.",themes=SARRAUTE_THEMES,niveau=null,danse=false}={}){
   const C=couleur;
   const init=()=>[{from:'s',id:'accueil'}];
   const [msgs,setMsgs]=useState(init);
@@ -829,7 +856,7 @@ function DiscussionSarraute({data=SARRAUTE_QR,Avatar=SarrauteAvatar,couleur='#5b
   return(
     <div>
       <div style={{...s.card,display:'flex',gap:14,alignItems:'center',marginBottom:'0.75rem',background:C+'0d',borderColor:C+'40'}}>
-        <Avatar size={56}/>
+        <AvatarDansant Avatar={Avatar} size={56} niveau={niveau} actif={danse}/>
         <div style={{flex:1,minWidth:0}}>
           <p style={{fontSize:16,fontWeight:600,margin:0}}>{nom}</p>
           <p style={{fontSize:12,color:'#777',margin:'2px 0 0'}}>{vie} · {roleOeuvre} <em>{oeuvre}</em></p>
@@ -848,7 +875,7 @@ function DiscussionSarraute({data=SARRAUTE_QR,Avatar=SarrauteAvatar,couleur='#5b
           );
           return(
             <div key={i} className="fade" style={{display:'flex',gap:8,alignItems:'flex-end',maxWidth:'92%'}}>
-              <Avatar size={30}/>
+              <AvatarDansant Avatar={Avatar} size={30} niveau={niveau} actif={danse} intensite={0.7} dephasage={i*0.5}/>
               <div style={{background:'#fff',border:`0.5px solid ${C}40`,padding:'10px 13px',borderRadius:'14px 14px 14px 4px',fontSize:14,lineHeight:1.65,color:'#2a2a28'}}>
                 {d.r.map((p,k)=><p key={k} style={{margin:k?'8px 0 0':0}}><Ital>{p}</Ital></p>)}
                 {d.defi&&(
@@ -862,7 +889,7 @@ function DiscussionSarraute({data=SARRAUTE_QR,Avatar=SarrauteAvatar,couleur='#5b
         })}
         {typing&&(
           <div style={{display:'flex',gap:8,alignItems:'flex-end'}}>
-            <Avatar size={30}/>
+            <AvatarDansant Avatar={Avatar} size={30} niveau={niveau} actif={danse} intensite={0.7}/>
             <div style={{background:'#fff',border:`0.5px solid ${C}40`,padding:'10px 14px',borderRadius:'14px 14px 14px 4px'}}>
               <span className="dot"/><span className="dot"/><span className="dot"/>
             </div>
@@ -1299,6 +1326,7 @@ function ObjetModule({objet,onBack,startTab,startGame}){
   const musicRef=useRef(null);
   const info=OBJETS_INFO[objet.id];
   const Avatar=objet.id==='idees'?LaBoetieAvatar:SarrauteAvatar;
+  const niveauAudio=useCallback(()=>musicRef.current&&musicRef.current.niveau?musicRef.current.niveau():-1,[]);
   const nomAuteur=objet.id==='idees'?'La Boétie':'Sarraute';
   const TABS=[['cours','📖 Cours'],['jeux','🎮 Jeux'],['parler','💬 Parler à '+nomAuteur],['quiz','🎯 Quiz']];
   const niveaux=[['n1','Niveau 1'],['n2','Niveau 2'],['n3','Niveau 3']];
@@ -1342,7 +1370,7 @@ function ObjetModule({objet,onBack,startTab,startGame}){
         </div>
       )}
       <div className="b" style={{background:objet.c,color:'#fff',marginBottom:'1.25rem',display:'flex',gap:16,alignItems:'center'}}>
-        <div style={{background:'var(--yellow)',border:'2px solid var(--ink)',borderRadius:'50%',padding:6,flexShrink:0}}><Avatar size={50}/></div>
+        <div style={{background:'var(--yellow)',border:'2px solid var(--ink)',borderRadius:'50%',padding:6,flexShrink:0}}><AvatarDansant Avatar={Avatar} size={50} niveau={niveauAudio} actif={musicOn}/></div>
         <div style={{minWidth:0}}>
           <span className="kicker" style={{color:'var(--ink)'}}>{objet.label} · {info.date}</span>
           <h2 style={{fontSize:'clamp(24px,4vw,34px)',lineHeight:1.05,margin:'8px 0 4px',fontStyle:'italic'}}>{info.oeuvre}</h2>
@@ -1356,11 +1384,12 @@ function ObjetModule({objet,onBack,startTab,startGame}){
       {tab==='jeux'&&(objet.id==='idees'?<JeuxDiscours initial={startGame}/>:<JeuxPiece initial={startGame}/>)}
       {tab==='parler'&&(objet.id==='idees'
         ?<DiscussionSarraute data={LABOETIE_QR} Avatar={LaBoetieAvatar} couleur={objet.c}
+           niveau={niveauAudio} danse={musicOn}
            nom="Étienne de La Boétie" vie="1530–1563" roleOeuvre="auteur du" oeuvre="Discours de la servitude volontaire"
            themes={LABOETIE_THEMES}
            avertissement="Étienne de La Boétie est mort en 1563 : ses réponses sont imaginées pour ce site, à partir de son Discours et de ce que l'on sait de lui. Ne les cite pas comme de vraies paroles de lui à l'oral !"
            motFin="Vous m'avez tout demandé… Relisez maintenant mon Discours : vous ne lirez plus le mot « volontaire » de la même manière."/>
-        :<DiscussionSarraute/>)}
+        :<DiscussionSarraute niveau={niveauAudio} danse={musicOn}/>)}
       {tab==='quiz'&&<QuizGeneric data={QUIZ_OBJETS[objet.id]} niveaux={niveaux} objetId={objet.id}/>}
     </div>
   );
@@ -2032,6 +2061,54 @@ function SarrauteAvatar({size=56}){
       <path d="M42 36 Q40 38 41 42" fill="none" stroke="#c4a88c" strokeWidth="0.8" strokeLinecap="round"/>
     </svg>
   );
+}
+
+/* ── PERSONNAGES QUI DANSENT SUR LA MUSIQUE ─────────────────────────────────
+   niveau() renvoie l'énergie des graves (0–1), ou -1 si l'analyse audio n'est
+   pas possible : on bascule alors sur un balancement régulier. Une seule boucle
+   d'animation sert tous les avatars, et chacun écrit directement dans son style
+   (pas de rendu React à 60 i/s). Rien ne bouge si la personne a demandé moins
+   d'animations. */
+const DANSEURS=new Set();
+let danseRaf=null, danseSrc=null, danseLisse=0, danseMax=0, danseT0=0;
+function danseBoucle(){
+  const t=(performance.now()-danseT0)/1000;
+  let v=danseSrc?danseSrc():-1;
+  if(v<0||(t>2.5&&danseMax<0.02)) v=0.45+0.45*Math.abs(Math.sin(t*Math.PI*1.1));
+  else if(v>danseMax) danseMax=v;
+  danseLisse+=(v-danseLisse)*0.3;
+  const a=Math.min(1,danseLisse*1.7);
+  DANSEURS.forEach(d=>{
+    const n=d.n, k=d.k, f=d.f;
+    if(!n)return;
+    const amp=a*f;
+    n.style.transform='translateY('+(-9*amp).toFixed(2)+'px) rotate('+(Math.sin(t*5.5+k)*10*amp).toFixed(2)+'deg) scale('+(1+0.10*amp).toFixed(3)+','+(1-0.07*amp).toFixed(3)+')';
+  });
+  danseRaf=requestAnimationFrame(danseBoucle);
+}
+function danseAbonner(d,src){
+  DANSEURS.add(d);
+  danseSrc=src;
+  if(danseRaf===null){danseT0=performance.now();danseLisse=0;danseMax=0;danseRaf=requestAnimationFrame(danseBoucle);}
+}
+function danseDesabonner(d){
+  DANSEURS.delete(d);
+  if(d.n)d.n.style.transform='';
+  if(!DANSEURS.size&&danseRaf!==null){cancelAnimationFrame(danseRaf);danseRaf=null;danseSrc=null;}
+}
+
+function AvatarDansant({Avatar,size=56,niveau,actif,intensite=1,dephasage=0}){
+  const ref=useRef(null);
+  useEffect(()=>{
+    const n=ref.current;
+    if(!n)return;
+    const sobre=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!actif||!niveau||sobre){n.style.transform='';return;}
+    const d={n,f:intensite,k:dephasage};
+    danseAbonner(d,niveau);
+    return()=>danseDesabonner(d);
+  },[actif,niveau,intensite,dephasage]);
+  return <span ref={ref} style={{display:'inline-block',transformOrigin:'50% 92%',willChange:'transform'}}><Avatar size={size}/></span>;
 }
 
 function LaBoetieAvatar({size=56}){
