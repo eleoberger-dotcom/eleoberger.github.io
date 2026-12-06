@@ -158,7 +158,7 @@ function ProcedéText({text, onTermClick}){
 
 /* ── AUDIO (MP3 placé à côté d'index.html) ──────────────────────────────── */
 function createAudio(type){
-  const sources={sarraute:'sarraute.mp3'};
+  const sources={sarraute:'sarraute.mp3',laboetie:'laboetie.mp3'};
   const src=sources[type];
   if(!src)return {stop:()=>{},onError:()=>{}};
   const audio=new Audio(src);
@@ -182,8 +182,63 @@ function createAudio(type){
 }
 
 /* ── DONNÉES ────────────────────────────────────────────────────────────── */
+/* ── LA BOÉTIE : COURS ──────────────────────────────────────────────────── */
+const COURS_IDEES=[
+  {titre:"L'auteur : Étienne de La Boétie (1530–1563)",items:[
+    "Né à Sarlat en 1530 dans la noblesse de robe, orphelin très tôt, élevé par son oncle chanoine qui lui donne une solide formation humaniste.",
+    "Études de droit à Orléans ; conseiller au parlement de Bordeaux à vingt-trois ans, par dispense d'âge.",
+    "Humaniste accompli : il traduit Xénophon et Plutarque, écrit des sonnets. Le grec et le latin nourrissent toute son écriture.",
+    "Son amitié avec Michel de Montaigne est restée célèbre : « Parce que c'était lui, parce que c'était moi » (*Essais*, I, 28, « De l'amitié »).",
+    "Il meurt à trente-deux ans, en 1563. Montaigne hérite de ses manuscrits et veille sur sa mémoire."
+  ]},
+  {titre:"L'œuvre : *Discours de la servitude volontaire*",items:[
+    "Composé vers 1548–1553, alors que La Boétie a une vingtaine d'années : un texte de jeunesse, mais d'une densité rhétorique remarquable.",
+    "Essai de philosophie politique humaniste, parfois appelé *Le Contre-Un*.",
+    "Le titre est un oxymore scandaleux : comment une servitude pourrait-elle être volontaire ?",
+    "Le geste fondateur est un renversement de la question classique : non pas « pourquoi les tyrans oppriment-ils ? », mais « pourquoi les peuples acceptent-ils d'être opprimés ? ».",
+    "Destin éditorial singulier : le texte circule d'abord en manuscrit, paraît en 1574 dans *Le Réveille-Matin des François* (recueil protestant hostile à la monarchie), puis en 1576 ; il ne sera publié de façon indépendante qu'au XIXe siècle.",
+    "Montaigne avait prévu de l'insérer au centre des *Essais* : il y renonce, le texte ayant été récupéré par les protestants."
+  ]},
+  {titre:"Le parcours : « Défendre et entretenir la liberté »",items:[
+    "Deux verbes, deux gestes distincts : *défendre* la liberté, c'est la protéger contre une attaque ; l'*entretenir*, c'est la faire durer, la cultiver au quotidien.",
+    "EL 5 — La Fontaine, « Le Loup et le Chien » : l'apologue met en récit la thèse de La Boétie, le confort contre la liberté.",
+    "Textes complémentaires du parcours : Rostand, *Cyrano de Bergerac* ; Thoreau, *La Désobéissance civile* ; Rousseau, *Du Contrat social* (I) ; Hessel, *Indignez-vous !* ; Voltaire, *Candide* (l'Eldorado) ; Montesquieu, *Lettres persanes* (les Troglodytes) ; Frédéric Gros, *Désobéir*.",
+    "Lectures cursives au choix : Césaire, *Discours sur le colonialisme* ; Baldwin, *La Prochaine fois, le feu* ; Chollet, *Beauté fatale* ; Lafon, *Quand tu écouteras cette chanson* ; Woolf, *Une chambre à soi*."
+  ]},
+  {titre:"Contexte : l'humanisme et le XVIe siècle",items:[
+    "L'humanisme place l'homme au centre et revient aux textes antiques : La Boétie puise chez Platon, Cicéron, Plutarque, Xénophon, Homère.",
+    "L'ordonnance de Villers-Cotterêts (1539) impose le français comme langue du droit ; la Pléiade met cette langue au service de la gloire royale. La Boétie, lui, retourne la langue royale contre la tyrannie.",
+    "Le pouvoir se concentre : la monarchie française avance vers l'absolutisme, et les guerres de Religion approchent (elles éclatent en 1562).",
+    "La Boétie invente des mots pour dire la domination, notamment le néologisme par composition « mange-peuple », et le mot « populace »."
+  ]},
+  {titre:"La structure argumentative du *Discours*",items:[
+    "A. L'étonnement fondateur : une multitude obéit à un seul homme, qui ne tient son pouvoir que d'elle.",
+    "B. La désacralisation du tyran : « ce maître n'a pourtant que deux yeux, deux mains, un corps » — il n'est qu'un homme ordinaire.",
+    "C. Les trois sortes de tyrans : élu par le peuple, imposé par la force des armes, ou installé par succession.",
+    "D. Les causes de la servitude : d'abord la coutume et l'habitude (« la première raison de la servitude volontaire, c'est la coutume »), puis l'éducation, les divertissements (théâtres, jeux, largesses) et la religion.",
+    "E. Le ressort secret (EL « Cinq ou six ») : la pyramide des complices. Cinq ou six tiennent le tyran, six cents tiennent sous eux six mille, et ainsi jusqu'aux millions.",
+    "F. Le remède, simple et radical : « Soyez résolus à ne plus servir, et vous voilà libres. » Le tyran s'effondre alors « tel un grand colosse dont on a brisé la base ».",
+    "G. La clausule : « Certainement le tyran n'aime jamais, et n'est jamais aimé » — la tyrannie exclut jusqu'à l'amitié."
+  ]},
+  {titre:"Les formes du tyran et la servitude aujourd'hui",items:[
+    "Le lexique du mépris construit le portrait du tyran : « monstre de vices », « hommeau », « mange-peuple ».",
+    "La stratégie du dévoilement : montrer que la domination repose sur un consentement, c'est déjà la rendre contestable.",
+    "Prolongement contemporain : Orwell, *1984*, pousse la servitude volontaire à l'extrême avec la dernière phrase du roman, « Il aimait Big Brother ».",
+    "L'expérience de Milgram, rejouée dans l'émission « Le Jeu de la mort », interroge notre propre rapport à l'obéissance.",
+    "Timothy Snyder, *De la tyrannie* (2017), énonce en première leçon « Ne pas obéir à l'avance » : écho direct à la maxime de La Boétie.",
+    "À discuter : à l'heure des réseaux sociaux, des algorithmes et de la surveillance numérique, la formule « Soyez résolus à ne plus servir » est-elle encore opérante ?"
+  ]},
+  {titre:"Points de vigilance pour la dissertation",items:[
+    "Le *Discours* est à la fois un essai argumentatif, une apostrophe oratoire et un réquisitoire : trois genres mêlés.",
+    "Nuance indispensable : La Boétie méprise le peuple qu'il veut éveiller (« bas peuple », « populace », « balourds »). Ce mépris est un choix rhétorique — l'insulte comme électrochoc — mais il fragilise la portée mobilisatrice du texte.",
+    "Autre limite : une arme longtemps inemployée, publiée treize ans après la mort de son auteur, et un diagnostic si pessimiste qu'il contredit en partie son propre appel à l'action.",
+    "Sa force réelle est différée : réimprimé à chaque révolte, traduit par l'anarchiste Gustav Landauer (1907), cité par Simone Weil en 1934, il fournit à chaque génération une grille pour nommer ses propres servitudes."
+  ]}
+];
+
 const OBJETS=[
   {id:'theatre',label:"Théâtre",c:'#5b3cc4',music:'sarraute'},
+  {id:'idees',label:"Littérature d'idées",c:'#1f7a5a',music:'laboetie'},
 ];
 
 const OBJETS_INFO={
@@ -193,12 +248,12 @@ const OBJETS_INFO={
     cours:[
       {titre:"L'autrice : Nathalie Sarraute (1900–1999)",items:[
         "Romancière, dramaturge et essayiste française d'origine russe, figure majeure du Nouveau Roman.",
-        "Premier essai fondateur : Tropismes (1939) — théorise les « mouvements intérieurs » préconscients qui affleurent sous la conversation ordinaire.",
-        "Essai théorique L'Ère du soupçon (1956) : critique du roman traditionnel (personnage, intrigue, psychologie).",
-        "Œuvres majeures : Le Planétarium (1959), Les Fruits d'or (1963), Entre la vie et la mort (1968), Enfance (1983).",
-        "Pour un oui ou pour un non : pièce radiophonique (1981), publiée en 1982. Texte centré sur la parole comme seule matière dramatique."
+        "Premier essai fondateur : *Tropismes* (1939) — théorise les « mouvements intérieurs » préconscients qui affleurent sous la conversation ordinaire.",
+        "Essai théorique *L'Ère du soupçon* (1956) : critique du roman traditionnel (personnage, intrigue, psychologie).",
+        "Œuvres majeures : *Le Planétarium* (1959), *Les Fruits d'or* (1963), *Entre la vie et la mort* (1968), *Enfance* (1983).",
+        "*Pour un oui ou pour un non* : pièce radiophonique (1981), publiée en 1982. Texte centré sur la parole comme seule matière dramatique."
       ]},
-      {titre:"L'œuvre : Pour un oui ou pour un non",items:[
+      {titre:"L'œuvre : *Pour un oui ou pour un non*",items:[
         "Pièce courte (4 scènes) centrée sur le langage : deux amis H1 et H2 tentent d'exprimer pourquoi leur amitié s'est dégradée.",
         "Personnages désignés par H1 et H2 : suppression du personnage traditionnel, concentration sur la parole et les sous-conversations.",
         "Le motif de la dispute : une intonation, un suspens dans la phrase « C'est bien… ça… » suffit à provoquer la rupture.",
@@ -208,19 +263,24 @@ const OBJETS_INFO={
       ]},
       {titre:"Le parcours associé : « Théâtre et dispute »",items:[
         "La dispute comme moteur dramatique : le conflit verbal structure l'action depuis le théâtre classique jusqu'au contemporain.",
-        "Textes du parcours possibles : Rambert, Clôture de l'amour (2011) — dispute conjugale, tirade-fleuve sans ponctuation.",
+        "Textes du parcours possibles : Rambert, *Clôture de l'amour* (2011) — dispute conjugale, tirade-fleuve sans ponctuation.",
         "Questions clés : comment la dispute révèle-t-elle les enjeux profonds des personnages ? Que dit-elle de la société ?",
         "Le théâtre de la parole : la dispute chez Sarraute n'est pas visible — elle se joue dans les sous-conversations, sous la surface polie.",
         "Procédés à maîtriser : stichomythies, didascalies, double énonciation, registres polémique et ironique, aposiopèse."
       ]},
       {titre:"Sarraute : du Nouveau Roman au théâtre de la parole",items:[
-        "Sarraute est une figure majeure du Nouveau Roman (romancière et essayiste, L'Ère du soupçon, 1956). Mais Pour un oui ou pour un non est une pièce de théâtre — elle ne relève pas du Nouveau Roman, mais du théâtre de la parole.",
+        "Sarraute est une figure majeure du Nouveau Roman (romancière et essayiste, *L'Ère du soupçon*, 1956). Mais *Pour un oui ou pour un non* est une pièce de théâtre — elle ne relève pas du Nouveau Roman, mais du théâtre de la parole.",
         "Auteurs proches : Robbe-Grillet, Butor, Simon, Duras — tous questionnent la forme romanesque.",
-        "Sarraute au théâtre : Pour un oui ou pour un non s'inscrit dans un théâtre qui rejette aussi la convention — pas de décor, pas d'action, pas de noms.",
-        "Influence du théâtre de l'Absurde : Beckett (En attendant Godot, Fin de partie), Ionesco — personnages coincés dans des répétitions sans issue.",
+        "Sarraute au théâtre : *Pour un oui ou pour un non* s'inscrit dans un théâtre qui rejette aussi la convention — pas de décor, pas d'action, pas de noms.",
+        "Influence du théâtre de l'Absurde : Beckett (*En attendant Godot*, *Fin de partie*), Ionesco — personnages coincés dans des répétitions sans issue.",
         "La pièce comme texte à lire autant qu'à jouer : les didascalies sont minimalistes, la mise en scène doit être imaginée par le lecteur."
       ]},
     ]
+  },
+  idees:{
+    oeuvre:"Discours de la servitude volontaire",auteur:"Étienne de La Boétie",date:"1576",
+    parcours:"Défendre et entretenir la liberté",
+    cours:COURS_IDEES
   },
 };
 
@@ -289,6 +349,26 @@ const TEXTES=[
      {type:'redige',q:"Dans « il faut du temps pour que ça revienne » (l. 2), analysez la nature et la valeur de la proposition subordonnée introduite par « pour que »."},
      {type:'qcm',q:"Dans la suite « plus sain / plus salutaire / la meilleure solution », quelle est la nature des comparatifs et superlatifs employés ?",o:["Deux comparatifs, puis un superlatif", "Trois superlatifs absolus", "Un comparatif et deux superlatifs", "Deux attributs, puis un nom"],r:0,
       ex:"Comparatif de supériorité : « plus + adjectif ». Superlatif relatif : « le/la + plus + adjectif ». La gradation ascendante (comparatif → comparatif → superlatif) souligne l'accord croissant des personnages sur la nécessité de la rupture."},
+   ]
+  },
+  {id:5,objet:'idees',numero:'EL 5',titre:"« Le Loup et le Chien »",auteur:'Jean de La Fontaine',date:'1668',
+   mouvement:'Classicisme — Fable/apologue (parcours)',
+   extrait:"Un Loup n'avait que les os et la peau,\nTant les chiens faisaient bonne garde.\nCe Loup rencontre un Dogue aussi puissant que beau,\nGras, poli, qui s'était fourvoyé par mégarde.\nL'attaquer, le mettre en quartiers,\nSire Loup l'eût fait volontiers ;\nMais il fallait livrer bataille,\nEt le Mâtin était de taille\nÀ se défendre hardiment.\nLe Loup donc l'aborde humblement,\nEntre en propos, et lui fait compliment\nSur son embonpoint, qu'il admire.\n« Il ne tiendra qu'à vous beau sire,\nD'être aussi gras que moi, lui repartit le Chien.\nQuittez les bois, vous ferez bien :\nVos pareils y sont misérables,\nCancres, hères, et pauvres diables,\nDont la condition est de mourir de faim. […]\nSuivez-moi : vous aurez un bien meilleur destin. »\nLe Loup reprit : « Que me faudra-t-il faire ?\n– Presque rien, dit le Chien, donner la chasse aux gens\nPortants bâtons, et mendiants ;\nFlatter ceux du logis, à son Maître complaire […] »\nLe Loup déjà se forge une félicité\nQui le fait pleurer de tendresse.\nChemin faisant, il vit le col du Chien pelé.\n« Qu'est-ce là ? lui dit-il. – Rien. – Quoi ? rien ? – Peu de chose.\n– Mais encore ? – Le collier dont je suis attaché\nDe ce que vous voyez est peut-être la cause.\n– Attaché ? dit le Loup : vous ne courez donc pas\nOù vous voulez ? – Pas toujours ; mais qu'importe ?\n– Il importe si bien, que de tous vos repas\nJe ne veux en aucune sorte,\nEt ne voudrais pas même à ce prix un trésor. »\nCela dit, maître Loup s'enfuit, et court encor.",
+   problematique:"Comment La Fontaine fait-il, dans cette fable, un éloge de la liberté tout en dénonçant la « servitude volontaire » ?",
+   etapes:[
+     {label:'V. 1–9',titre:"La rencontre : portraits contrastés",procedes:["Hyperbole « les os et la peau » — dénuement extrême du Loup","Subordonnée consécutive « Tant… que » — la maigreur s'explique par la vigilance des chiens","Comparaison d'égalité « aussi puissant que beau » + accumulation d'adjectifs mélioratifs « Gras, poli » — embonpoint presque aristocratique du Dogue","Antithèse Loup/Dogue : sauvage et affamé vs domestique et soigné","Périphrase héroï-comique « Sire Loup » — décalage comique","Conditionnel passé 2e forme « l'eût fait » — irréel du passé, le désir existe mais l'acte n'aura pas lieu","Verbe impersonnel « il fallait » — la prudence l'emporte sur l'instinct"]},
+     {label:'V. 10–32',titre:"L'éloge tentant de la domesticité",procedes:["Adverbe « humblement » + gradation des verbes « aborde, entre en propos, fait compliment » — manœuvre rhétorique, premier signe de servitude","Tournure impersonnelle « Il ne tiendra qu'à vous » — toute la responsabilité du côté du Loup","Apostrophe flatteuse « beau sire » — captatio benevolentiae","Impératif « Quittez » + futur de promesse « vous aurez un bien meilleur destin » — discours d'embauche","Accumulation péjorative « Cancres, hères, et pauvres diables » — dévalorisation de la liberté","Métaphore guerrière « à la pointe de l'épée » — la liberté présentée comme une lutte permanente","Litote « Presque rien » — minimisation des renoncements","Énumération des infinitifs « donner la chasse, flatter, complaire » — système de servitude de courtisan","Anaphore « os de poulets, os de pigeons » — les restes du maître démasqués","Adverbe « déjà » + hyperbole « pleurer de tendresse » — rapidité de la séduction, ironie"]},
+     {label:'V. 33–fin',titre:"Le dénouement : le collier et le choix de la liberté",procedes:["Gérondif « Chemin faisant » + passé simple « il vit » — révélation surgit en plein mouvement","Détail concret « le col du Chien pelé » — la trace physique contredit tout le discours","Stichomythie « Rien. – Quoi ? rien ? – Peu de chose » — méfiance soudaine, gêne du Chien","Voix passive « je suis attaché » + modalisateur « peut-être » — mauvaise foi du Chien","Question rhétorique « vous ne courez donc pas où vous voulez ? » — la liberté de choix comme absolu","Ellipse + concession « Pas toujours ; mais qu'importe ? » — aveu de la servitude volontaire","Polyptote « qu'importe » / « il importe » + consécutive « si bien que » — renversement implacable","Hyperbole « un trésor » + double négation — la liberté comme bien sans équivalent","Périphrase finale « maître Loup » + présent de narration « court encor » — promotion symbolique : en choisissant la liberté, le Loup devient véritablement maître de lui-même"]}
+   ],
+   grammaire:[
+     {type:'qcm',q:"Dans « Sire Loup l'eût fait volontiers » (v. 6), quel est le mode et le temps de « eût fait » et sa valeur ?",o:["Subjonctif plus-que-parfait, valeur de souhait","Conditionnel passé 2e forme (= subjonctif plus-que-parfait à valeur de conditionnel passé), valeur d'irréel du passé","Indicatif passé antérieur, valeur d'antériorité","Conditionnel présent, valeur d'hypothèse"],r:1,
+      ex:"Conditionnel passé 2e forme (forme identique au subjonctif plus-que-parfait, mais à valeur conditionnelle). Exprime l'irréel du passé : ce qui aurait pu se produire mais ne s'est pas produit. Le Loup l'aurait fait s'il l'avait pu — mais le Dogue était trop fort. Cette forme littéraire est typique du classicisme."},
+     {type:'qcm',q:"Dans « Tant les chiens faisaient bonne garde » (v. 2), quelle est la nature de cette proposition par rapport à la précédente ?",o:["Proposition principale juxtaposée","Proposition subordonnée conjonctive circonstancielle de conséquence (introduite par « tant ») ","Proposition subordonnée relative","Proposition subordonnée de cause introduite par « tant »"],r:1,
+      ex:"Subordonnée consécutive : « tant » introduit la conséquence en l'antéposant (forme inversée de « si bien que » ou « tellement que »). La structure complète est : (cause) le Loup n'a que les os et la peau, (conséquence implicite : c'est parce que) tant les chiens font bonne garde. Cette antéposition est un effet stylistique caractéristique de la fable."},
+     {type:'qcm',q:"Dans « Le collier dont je suis attaché » (v. 35), analysez le pronom relatif « dont ».",o:["« dont » = de qui — antécédent « collier », fonction complément d'agent du verbe passif « suis attaché »","« dont » = duquel — antécédent « Loup », fonction complément du nom","« dont » = à qui — antécédent « collier », fonction COI","« dont » est ici une conjonction"],r:0,
+      ex:"Pronom relatif « dont » = équivalent de « de qui / par lequel ». Antécédent : « collier ». Fonction dans la relative : complément d'agent du verbe passif « suis attaché » (je suis attaché par le collier). La voix passive « je suis attaché » est essentielle : le Chien n'est pas sujet, il est objet d'une attache."},
+     {type:'redige',q:"Dans la stichomythie finale « Pas toujours ; mais qu'importe ? – Il importe si bien, que de tous vos repas / Je ne veux en aucune sorte » (v. 37-39), analysez le polyptote « qu'importe / il importe » et la subordonnée consécutive « si bien que ». Quel effet rhétorique ces deux procédés produisent-ils ?"},
+     {type:'redige',q:"Dans « Sire Loup » (v. 6) puis « maître Loup » (v. 41), analysez la nature et la valeur de ces deux périphrases. Quelle évolution symbolique marque le changement de titre ?"},
    ]
   },
 ];
@@ -361,8 +441,53 @@ const QUESTIONS_BAC={
  ]
 };
 
+/* ── LA BOÉTIE : QUIZ ───────────────────────────────────────────────────── */
+const QUIZ_IDEES={
+  n1:{label:"Niveau 1 — Notions d'argumentation",c:'#27ae60',questions:[
+    {q:"Qu'est-ce qu'un apologue ?",o:["Un long discours argumentatif développé en prose", "Un court récit porteur d'une morale ou d'une leçon", "Une préface où l'auteur justifie son entreprise", "Un éloge funèbre prononcé devant l'assemblée"],r:1,ex:"L'apologue est un récit bref et plaisant dont on tire un enseignement : la fable, la parabole, le conte philosophique. « Le Loup et le Chien » en est un exemple."},
+    {q:"Qu'est-ce qu'une apostrophe, en rhétorique ?",o:["Une atténuation volontaire de ce que l'on pense", "Un raisonnement qui part d'un cas particulier", "Le fait d'interpeller brusquement un destinataire", "Une répétition d'un mot en fin de groupe de mots"],r:2,ex:"L'apostrophe interpelle directement un destinataire, présent, absent ou même inanimé. « Pauvres gens misérables » en est l'exemple le plus célèbre du *Discours*."},
+    {q:"La litote consiste à…",o:["Exagérer volontairement une réalité", "Rapprocher deux termes contradictoires", "Répéter un mot en tête de phrase", "Dire moins pour suggérer davantage"],r:3,ex:"Litote : « Il n'en était pas peu fier » = il en était très fier. L'atténuation renforce l'effet au lieu de l'affaiblir."},
+    {q:"Qu'est-ce qu'une concession dans un raisonnement ?",o:["Reconnaître une part de l'argument adverse pour mieux le réfuter", "Abandonner sa propre thèse devant un contradicteur plus habile", "Répéter l'argument de l'adversaire sans jamais le commenter", "Poser une question dont la réponse est connue de tous"],r:0,ex:"La concession donne raison à l'adversaire sur un point, souvent pour mieux retourner l'argument ensuite. Elle rend l'argumentation plus crédible."},
+    {q:"Une question rhétorique est une question…",o:["posée pour obtenir du destinataire une information précise", "qui ouvre un débat contradictoire entre deux positions", "qui n'attend pas de réponse, car la réponse est évidente", "qui porte sur la forme du texte plutôt que sur le fond"],r:2,ex:"Elle sert à imposer une évidence et à impliquer le lecteur. Le *Discours* en est saturé : « Comment dirons-nous que cela s'appelle ? »"},
+    {q:"Qu'est-ce qu'un essai, au sens littéraire ?",o:["Un récit fictif dont le but est de délivrer une morale", "Un texte où l'auteur expose librement sa pensée sur un sujet", "Un poème argumentatif en vers qui soutient une thèse", "Un dialogue philosophique entre deux interlocuteurs"],r:1,ex:"Le genre est fixé par Montaigne, l'ami de La Boétie : une pensée qui se cherche, sans prétention à l'exhaustivité."},
+    {q:"Qu'est-ce que l'humanisme ?",o:["Un courant du XVIIIe siècle fondé sur la raison, le progrès et la critique des dogmes", "Une philosophie de la générosité qui prescrit le secours aux plus démunis", "Un mouvement du XVIe siècle qui place l'homme au centre et revient aux textes antiques", "Une école poétique attachée à enrichir et à illustrer la langue française"],r:2,ex:"L'humanisme de la Renaissance redécouvre les Anciens et fait confiance à l'éducation pour former l'homme. La Boétie en est un pur produit."},
+    {q:"Qu'appelle-t-on un oxymore ?",o:["La répétition d'une même structure de phrase", "Une comparaison privée d'outil de comparaison", "Une accumulation de termes de sens voisin", "L'alliance de deux termes contradictoires"],r:3,ex:"« Servitude volontaire » est un oxymore : la servitude est subie par définition, elle ne peut pas être voulue. Le titre contient déjà tout le scandale du texte."},
+    {q:"La prosopopée consiste à…",o:["Décrire longuement l'apparence d'un personnage", "Faire parler un absent, un mort ou une chose", "Poser une question directe à son auditoire", "Reprendre les mots mêmes de l'adversaire"],r:1,ex:"Figure fréquente dans l'éloquence antique dont La Boétie hérite."},
+    {q:"Qu'est-ce qu'un réquisitoire ?",o:["Un discours qui fait l'éloge et célèbre une personne", "Un discours qui accuse et demande la condamnation", "Un discours qui délibère et conseille sur l'avenir", "Un discours qui raconte des faits sans les juger"],r:1,ex:"Le *Discours* mêle les trois genres antiques : judiciaire (il accuse), délibératif (il exhorte à agir), épidictique (il fait l'éloge de la liberté)."}
+  ]},
+  n2:{label:"Niveau 2 — L'œuvre et le parcours",c:'#e67e22',questions:[
+    {q:"Qu'appelle-t-on la « servitude volontaire » ?",o:["Une servitude imposée au peuple par la force des armes", "Un contrat de service librement signé entre deux parties", "Le fait que le peuple consente lui-même à sa propre domination", "L'obéissance que l'on doit à un souverain légitime"],r:2,ex:"C'est la thèse centrale : le tyran ne tient son pouvoir que du consentement de ceux qu'il opprime. Retirez le consentement, le pouvoir s'écroule."},
+    {q:"Quelle est, selon La Boétie, la première cause de la servitude ?",o:["La peur des armes et de la répression du tyran", "La coutume et l'habitude de servir dès l'enfance", "La pauvreté qui empêche le peuple de se révolter", "L'ignorance des lois et de ses propres droits"],r:1,ex:"« Ainsi la première raison de la servitude volontaire, c'est la coutume. » On naît dans la servitude, on ne connaît rien d'autre, et l'on oublie jusqu'au goût de la liberté."},
+    {q:"Que montre l'image du colosse à la fin du *Discours* ?",o:["Que le tyran reste invincible tant qu'il a une armée", "Que le peuple doit se soulever en armes pour vaincre", "Que la tyrannie est un mal nécessaire à tout État", "Que le tyran s'effondre dès qu'on cesse de le soutenir"],r:3,ex:"« Vous le verrez, tel un grand colosse dont on a brisé la base, fondre sous son poids et se rompre. » Le remède ne demande aucun combat : il suffit de ne plus porter."},
+    {q:"Dans « Cinq ou six », quelle est la progression numérique décrite ?",o:["Six tyrans se partagent le pouvoir à parts égales dans les six provinces", "Cinq ou six tiennent le tyran, six cents sous eux, puis six mille, puis des millions", "Le peuple se divise en six classes, de la plus riche à la plus pauvre", "Six révoltes successives ont échoué avant que le peuple ne renonce"],r:1,ex:"C'est la pyramide de la domination : chaque étage corrompt celui du dessous. Le tyran ne tient pas par les armes, mais par l'intérêt partagé de ses complices."},
+    {q:"Que signifie la maxime « Soyez résolus à ne plus servir, et vous voilà libres » ?",o:["Il faut prendre les armes pour renverser le tyran par la force", "La liberté s'obtient par de bonnes lois et des institutions", "Il suffit de retirer son consentement pour être libre", "Seule l'éducation du peuple peut le conduire à la liberté"],r:2,ex:"Le remède est d'une simplicité radicale : aucun effort, aucune violence, seulement un acte de volonté. La Boétie va plus loin : il suffit même d'essayer de vouloir."},
+    {q:"Dans « Le Loup et le Chien » (EL 5), que révèle le cou pelé du Chien ?",o:["Une maladie contagieuse qui menace les animaux domestiques", "La trace du collier, qui démasque tout son discours flatteur", "Une blessure reçue en défendant le domaine de son maître", "Sa vieillesse et la fatigue d'une vie de travail au logis"],r:1,ex:"Un détail concret suffit à renverser la fable : derrière l'embonpoint vanté, il y a la chaîne. Le confort se paie de la liberté."},
+    {q:"À la fin de la fable, pourquoi le Loup est-il appelé « maître Loup » et non plus « Sire Loup » ?",o:["Parce qu'il a vaincu le Chien dans le combat qui les oppose", "Parce qu'il a vieilli et gagné en sagesse au cours du récit", "Parce qu'en choisissant la liberté, il devient maître de lui-même", "Parce qu'il est devenu le chef incontesté de sa meute"],r:2,ex:"Le changement de titre est tout sauf anodin : la périphrase marque une promotion symbolique. Être maître de soi, voilà la vraie souveraineté."},
+    {q:"Pourquoi le tyran ne peut-il pas avoir d'amis, selon La Boétie ?",o:["Parce que l'amitié suppose l'égalité, et qu'il n'a pas de pairs", "Parce qu'il est trop occupé par les affaires du gouvernement", "Parce qu'il est méchant par nature et rebute ses proches", "Parce que ses sujets le craignent trop pour l'approcher"],r:0,ex:"L'argument est structurel, non moral : même un tyran vertueux ne pourrait pas avoir d'ami. « Certainement le tyran n'aime jamais, et n'est jamais aimé. »"},
+    {q:"Quel ami de La Boétie a hérité de ses manuscrits ?",o:["Michel de Montaigne","Pierre de Ronsard","Joachim Du Bellay","François Rabelais"],r:0,ex:"Montaigne lui consacre le chapitre « De l'amitié » des *Essais* : « Parce que c'était lui, parce que c'était moi. »"},
+    {q:"Quand le *Discours* a-t-il été publié ?",o:["De façon posthume, à partir de 1574-1576","Du vivant de l'auteur, en 1553","Avec les *Essais* de Montaigne, en 1580","Au XVIIIe siècle, par les encyclopédistes"],r:0,ex:"Treize ans après la mort de La Boétie, et d'abord par des protestants qui en font une arme contre la monarchie. Une arme longtemps restée inemployée."},
+    {q:"Comment le titre du *Discours* renverse-t-il la question classique de la tyrannie ?",o:["Il demande comment renverser un tyran par les armes plutôt que par le droit", "Il demande qui, du roi ou du peuple, a le droit légitime de gouverner", "Il demande pourquoi les peuples acceptent, et non pourquoi les tyrans oppriment", "Il demande si la monarchie est une forme de pouvoir légitime ou non"],r:2,ex:"Tout le geste du texte tient dans ce déplacement : le problème n'est plus le tyran, c'est nous."},
+    {q:"Que désigne le néologisme « mange-peuple » forgé par La Boétie ?",o:["Les famines qui déciment régulièrement les campagnes", "Les percepteurs d'impôts qui pressurent les paysans", "Le tyran, qui se nourrit de ceux qu'il gouverne", "Les armées étrangères qui pillent le pays conquis"],r:2,ex:"Composition imagée et violente : la domination est dévoration. La Boétie invente aussi le mot « populace »."}
+  ]},
+  n3:{label:"Niveau 3 — Approfondissement",c:'#8e44ad',questions:[
+    {q:"Pourquoi La Boétie méprise-t-il le peuple qu'il veut pourtant libérer ?",o:["Il ne croit pas vraiment que le peuple soit capable de vivre libre un jour", "L'insulte fonctionne comme un électrochoc destiné à produire une prise de conscience", "Il écrit pour les seuls aristocrates de son temps, et non pour le peuple", "C'est une erreur de jeunesse qu'il corrigera dans ses œuvres plus tardives"],r:1,ex:"« Bas peuple », « populace », « balourds » : le mépris est un choix rhétorique hérité de Platon et de Cicéron. Mais on peut se demander si un texte qui humilie ceux qu'il veut éveiller peut vraiment les mobiliser."},
+    {q:"Quelle limite majeure pèse sur le *Discours* comme instrument de lutte ?",o:["Il a été censuré puis détruit dès l'année même de sa parution", "Il était écrit en latin, et donc inaccessible au peuple", "Son auteur l'a publiquement renié quelques mois avant sa mort", "Il est resté une arme inemployée pendant plus de deux siècles"],r:3,ex:"Texte « de cabinet » réservé selon Montaigne aux « gens sérieux », publié en 1576, édition indépendante seulement au XIXe siècle. Son efficacité est différée, non immédiate."},
+    {q:"En quoi le pessimisme du *Discours* contredit-il son propre appel à l'action ?",o:["La servitude est devenue un intérêt partagé, donc très difficile à défaire", "Le texte affirme que la liberté est impossible à retrouver une fois perdue", "L'auteur renonce à toute solution politique et se replie sur la morale", "Il invite à attendre un sauveur providentiel plutôt qu'à agir soi-même"],r:0,ex:"« Ils se trouvent presque aussi nombreux, ceux auxquels la tyrannie profite, que ceux auxquels la liberté plairait. » Le remède est simple, mais les obstacles sont massifs."},
+    {q:"Qui a traduit le *Discours* en allemand en 1907, en y voyant une force de proposition ?",o:["Friedrich Nietzsche, philosophe de la volonté de puissance", "Hannah Arendt, théoricienne des régimes totalitaires", "Gustav Landauer, philosophe et militant anarchiste", "Karl Marx, théoricien de la lutte des classes"],r:2,ex:"Landauer dégage le texte de sa négativité et montre qu'il annonce Stirner, Proudhon, Bakounine et Tolstoï."},
+    {q:"Quelle phrase de Rousseau fait directement écho à La Boétie ?",o:["« Le pouvoir corrompt, le pouvoir absolu corrompt absolument »", "« L'homme est né libre, et partout il est dans les fers »", "« La liberté consiste à faire tout ce qui ne nuit pas à autrui »", "« Il vaut mieux subir l'injustice que la commettre »"],r:1,ex:"*Du Contrat social*, I, 1. Deux siècles plus tard, même étonnement devant une servitude qui n'a rien de naturel."},
+    {q:"Comment le *Discours* retourne-t-il la langue contre le pouvoir ?",o:["Il écrit en latin savant pour échapper à la censure des autorités royales", "Il invente une langue secrète que seuls les initiés peuvent déchiffrer", "Il emploie le français, langue officielle du droit, pour critiquer la tyrannie", "Il reprend mot pour mot les formules des édits royaux sans les modifier"],r:2,ex:"L'ordonnance de Villers-Cotterêts (1539) fait du français la langue du pouvoir, et la Pléiade la met à la gloire du roi. La Boétie en fait une arme critique. Césaire fera le même geste avec *Discours sur le colonialisme*."},
+    {q:"Quel roman du XXe siècle pousse la servitude volontaire à son terme extrême ?",o:["*Le Meilleur des mondes* d'Aldous Huxley, où le bonheur est fabriqué", "*La Ferme des animaux* de George Orwell, où les cochons prennent le pouvoir", "*Fahrenheit 451* de Ray Bradbury, où les livres sont brûlés par l'État", "*1984* de George Orwell, qui s'achève sur « Il aimait Big Brother »"],r:3,ex:"La dernière phrase du roman est l'aboutissement logique de l'intuition de La Boétie : la servitude la plus solide est celle qu'on aime."},
+    {q:"Que montre l'exemple des Cimmériens, emprunté à l'*Odyssée* ?",o:["On ne regrette pas la liberté qu'on n'a jamais connue", "Les peuples du Nord sont naturellement plus libres", "Les dieux décident seuls du sort réservé aux hommes", "La guerre est le père et le roi de toutes choses"],r:0,ex:"« On ne pleure jamais ce que l'on n'a jamais eu. » Le peuple né dans la servitude n'a pas même la mémoire de la liberté : voilà pourquoi la coutume est si puissante."},
+    {q:"Pourquoi La Boétie souligne-t-il que le Grand Turc se méfie des gens savants ?",o:["Parce que les savants coûtent cher à entretenir à la cour du sultan", "Parce que les livres donnent de quoi reconnaître et haïr la tyrannie", "Parce qu'ils refusent systématiquement de servir le pouvoir en place", "Parce qu'ils contestent la religion officielle de l'Empire ottoman"],r:1,ex:"« Je comprends qu'il n'a en ses terres guère de gens savants, ni n'en demande. » La préservation du savoir est la première condition de la liberté."},
+    {q:"Quelle nuance faut-il apporter à la maxime « Soyez résolus à ne plus servir » ?",o:["Elle ne vaut que pour les monarchies héréditaires, et non pour les régimes où le pouvoir est élu", "Elle suppose une révolution armée préalable, sans laquelle rien ne peut changer durablement", "Elle est nécessaire mais non suffisante : il faut d'abord préserver les conditions de la volonté", "Elle s'adresse uniquement aux courtisans, seuls capables de retirer leur soutien au tyran"],r:2,ex:"Langue, mémoire, éducation : sans elles, la volonté même devient impossible. C'est ce que montre Orwell avec la novlangue."},
+    {q:"En quoi Simone Weil réactive-t-elle le *Discours* en 1934 ?",o:["Elle le traduit en anglais pour le faire connaître aux syndicats britanniques", "Elle le cite dans *Oppression et liberté* pour raviver l'étonnement face à l'obéissance", "Elle en conteste la thèse centrale et défend la nécessité de l'obéissance", "Elle l'oppose à la pensée de Rousseau, qu'elle juge beaucoup plus rigoureuse"],r:1,ex:"Chaque génération réarme le texte : les protestants au XVIe, Lamennais au XIXe, Landauer et Weil au XXe."},
+    {q:"Quel est l'enjeu du mot « miroir » quand La Boétie cite Xénophon ?",o:["Il décrit la vanité des courtisans qui passent leur temps à se contempler", "Il annonce une longue description du peuple et de ses mœurs quotidiennes", "Le texte voudrait être un miroir tendu au pouvoir, mais il reste rangé dans un tiroir", "Il désigne un objet de luxe que seul le tyran peut se permettre d'acquérir"],r:2,ex:"« Plût à Dieu que tous les tyrans qui ont existé l'eussent eu sous les yeux et s'en fussent servi de miroir ! » La Boétie écrit moins un miroir du Prince qu'un miroir du peuple — mais un miroir que personne ne lira avant longtemps."}
+  ]}
+};
+
 /* ── QUIZ SUR L'ŒUVRE (3 niveaux) ───────────────────────────────────────── */
 const QUIZ_OBJETS={
+  idees:QUIZ_IDEES,
   theatre:{
   n1:{label:"Niveau 1 — Notions théâtrales",c:'#27ae60',questions:[
       {q:"Qu'est-ce qu'une didascalie ?",o:["Une indication scénique écrite par l'auteur", "Un monologue intérieur dit à voix basse", "Une réplique adressée au public seul", "Un court entracte entre deux scènes"],r:0,ex:"La didascalie précise le décor, les gestes, le ton, les déplacements. Elle n'est pas prononcée par les acteurs."},
@@ -372,7 +497,7 @@ const QUIZ_OBJETS={
       {q:"Le Nouveau Roman rejette principalement…",o:["Le personnage et l'intrigue traditionnels", "La versification et la rime régulière", "Le dialogue direct entre les personnages", "L'écriture à la première personne du singulier"],r:0,ex:"Robbe-Grillet, Butor, Sarraute… contestent le personnage bien dessiné, l'intrigue linéaire et la psychologie conventionnelle."},
       {q:"La tragédie classique suscite chez le spectateur…",o:["La terreur et la pitié", "Le rire et la légèreté", "L'admiration et l'envie", "L'indifférence et l'ennui"],r:0,ex:"Selon Aristote, la tragédie inspire terreur (ou crainte) et pitié devant un destin inéluctable."},
       {q:"Qu'est-ce qu'un monologue ?",o:["Un personnage seul en scène qui parle", "Une réplique très courte et vive", "Un échange rapide entre trois personnages", "Une indication sur le jeu de l'acteur"],r:0,ex:"Seul, le personnage se parle à lui-même (et au public) : il exprime ses doutes, prend une décision."},
-      {q:"Qu'est-ce qu'une tirade ?",o:["Une longue réplique ininterrompue", "Une longue didascalie sur le décor", "Un échange de répliques très courtes", "Une chanson intercalée dans l'action"],r:0,ex:"Comme les deux grandes tirades de Stan et d'Audrey dans Clôture de l'amour."},
+      {q:"Qu'est-ce qu'une tirade ?",o:["Une longue réplique ininterrompue", "Une longue didascalie sur le décor", "Un échange de répliques très courtes", "Une chanson intercalée dans l'action"],r:0,ex:"Comme les deux grandes tirades de Stan et d'Audrey dans *Clôture de l'amour*."},
       {q:"La scène d'exposition sert à…",o:["Présenter les personnages et l'enjeu", "Résoudre le conflit principal de l'intrigue", "Créer un coup de théâtre avant la fin", "Annoncer la morale finale de la pièce"],r:0,ex:"Elle donne normalement les informations nécessaires… ce que Sarraute ne fait pas vraiment (EL 2) !"},
       {q:"La règle des trois unités impose…",o:["Une seule action, en un lieu, en un jour", "Trois personnages principaux au maximum", "Trois actes séparés par deux entractes", "Trois registres mêlés dans la pièce"],r:0,ex:"Unité d'action, de lieu et de temps (24 heures) : la règle du théâtre classique."},
       {q:"Une didascalie interne est…",o:["Une indication contenue dans les répliques", "Une note de l'auteur placée en préface", "Une didascalie écrite en bas de page", "La liste des personnages au début"],r:0,ex:"Ex. : « lève la tête », chez Rambert, nous apprend que Stan baisse les yeux."},
@@ -386,7 +511,7 @@ const QUIZ_OBJETS={
       {q:"Quel est le véritable motif de la rupture entre H1 et H2 ?",o:["Une intonation dans « C'est bien… ça »", "Une dette d'argent jamais remboursée", "Un rendez-vous important oublié", "Un mensonge découvert lors d'un dîner"],r:0,ex:"Ce n'est pas le sens des mots qui blesse H2, mais le ton, le suspens, la condescendance qu'il y entend."},
       {q:"EL 1 : comment s'appelle la répétition de « une fiction » en fin de groupe ?",o:["Une épiphore", "Une anaphore", "Une épizeuxe", "Un chiasme"],r:0,ex:"Épiphore = répétition en fin de groupe. L'anaphore est en début de groupe ; l'épizeuxe est une répétition immédiate."},
       {q:"Qu'est-ce qu'un tropisme selon Sarraute ?",o:["Un mouvement intérieur sous les mots", "Une figure de comparaison animale", "Un genre théâtral proche du mime", "Une mise en scène fondée sur le silence"],r:0,ex:"Ces « mouvements indéfinissables » glissent aux limites de notre conscience, sous la conversation ordinaire."},
-      {q:"Pour un oui ou pour un non relève…",o:["Du théâtre de la parole", "Du Nouveau Roman", "Du drame romantique", "Du théâtre classique"],r:0,ex:"Sarraute est une figure du Nouveau Roman comme romancière, mais cette pièce relève du théâtre de la parole."},
+      {q:"*Pour un oui ou pour un non* relève…",o:["Du théâtre de la parole", "Du Nouveau Roman", "Du drame romantique", "Du théâtre classique"],r:0,ex:"Sarraute est une figure du Nouveau Roman comme romancière, mais cette pièce relève du théâtre de la parole."},
       {q:"EL 1 : quel effet produit l'absence de ponctuation ?",o:["Un souffle haletant, de colère", "Une confusion, une hésitation", "Un effet comique d'accumulation", "Un ralentissement méditatif"],r:0,ex:"On lit presque sans respirer : l'écriture imite l'urgence et la colère d'Audrey."},
       {q:"EL 1 : « bravo », « jolie », « super » sont…",o:["Des antiphrases", "Des hyperboles", "Des métaphores", "Des litotes"],r:0,ex:"Audrey dit le contraire de ce qu'elle pense : c'est l'ironie, qui trahit aussi son aigreur."},
       {q:"EL 1 : à quoi sert le rythme ternaire « malheur chagrin désespoir » ?",o:["Amplifier ironiquement l'avenir sombre", "Résumer objectivement leur rupture", "Annoncer trois parties de sa tirade", "Créer une pause dans son discours"],r:0,ex:"Associé à « faire des étincelles », il montre qu'ils vont désormais exceller… dans le malheur."},
@@ -405,16 +530,16 @@ const QUIZ_OBJETS={
       {q:"Chez Sarraute, la « sous-conversation » désigne…",o:["Le flux intérieur sous la parole", "Les didascalies lues à voix basse", "Les répliques coupées au montage", "Le résumé placé en exergue"],r:0,ex:"C'est tout ce qui bouillonne sous la conversation polie : ce qu'on ressent sans le dire."},
       {q:"EL 1 : Audrey dit « tu as raison » puis décrit un avenir sombre. C'est…",o:["Une fausse concession", "Un aveu sincère de défaite", "Une captatio benevolentiae", "Une ironie sans enjeu"],r:0,ex:"Elle fait semblant de concéder pour mieux montrer l'absurdité de la position de Stan."},
       {q:"EL 2 : les pronoms sans référent (« ça », « quelque chose ») signalent…",o:["L'impuissance du langage à nommer", "Une négligence de style de l'autrice", "Des objets bien connus du lecteur", "Une imprécision purement comique"],r:0,ex:"On ne sait jamais à quoi ils renvoient : le discours tourne en rond autour de l'indicible."},
-      {q:"Quelles sont les figures majeures du théâtre de l'Absurde ?",o:["Beckett et Ionesco", "Racine et Corneille", "Marivaux et Beaumarchais", "Hugo et Musset"],r:0,ex:"En attendant Godot (Beckett), La Cantatrice chauve (Ionesco)."},
-      {q:"Dans quel essai Sarraute critique-t-elle le roman traditionnel ?",o:["L'Ère du soupçon", "Le Deuxième Sexe", "La Nausée", "Les Mots"],r:0,ex:"L'Ère du soupçon (1956). Les autres : Beauvoir (1949), Sartre (1938 et 1964)."},
+      {q:"Quelles sont les figures majeures du théâtre de l'Absurde ?",o:["Beckett et Ionesco", "Racine et Corneille", "Marivaux et Beaumarchais", "Hugo et Musset"],r:0,ex:"*En attendant Godot* (Beckett), La Cantatrice chauve (Ionesco)."},
+      {q:"Dans quel essai Sarraute critique-t-elle le roman traditionnel ?",o:["*L'Ère du soupçon*", "Le Deuxième Sexe", "La Nausée", "Les Mots"],r:0,ex:"*L'Ère du soupçon* (1956). Les autres : Beauvoir (1949), Sartre (1938 et 1964)."},
       {q:"Conversation et sous-conversation s'opposent comme…",o:["Ce qui se dit et ce qui se tait", "L'écrit et l'oral", "Le registre poli et le familier", "Le dialogue et le monologue"],r:0,ex:"La conversation est la parole audible ; la sous-conversation, le flux intérieur non dit."},
-      {q:"Pour un oui ou pour un non se distingue parce qu'elle…",o:["N'a pas de dénouement classique", "Compte trois actes et dix personnages", "Respecte la règle des trois unités", "Est écrite entièrement en vers"],r:0,ex:"Elle s'achève sur une boucle « Oui » / « Non » plutôt que sur une résolution."},
-      {q:"Pascal Rambert appartient…",o:["Au théâtre contemporain", "Au classicisme", "Au théâtre de boulevard", "À la commedia dell'arte"],r:0,ex:"Clôture de l'amour a été créée au Festival d'Avignon en 2011."},
+      {q:"*Pour un oui ou pour un non* se distingue parce qu'elle…",o:["N'a pas de dénouement classique", "Compte trois actes et dix personnages", "Respecte la règle des trois unités", "Est écrite entièrement en vers"],r:0,ex:"Elle s'achève sur une boucle « Oui » / « Non » plutôt que sur une résolution."},
+      {q:"Pascal Rambert appartient…",o:["Au théâtre contemporain", "Au classicisme", "Au théâtre de boulevard", "À la commedia dell'arte"],r:0,ex:"*Clôture de l'amour* a été créée au Festival d'Avignon en 2011."},
       {q:"Dans le théâtre de l'Absurde, le « cyclique » désigne…",o:["Des situations qui se répètent sans issue", "Le rythme des saisons représenté dans le décor", "Une scène circulaire installée au milieu du public", "Un intermède musical qui revient à chaque acte"],r:0,ex:"Aucune progression, aucune résolution : tout pourrait recommencer."},
       {q:"Chez Sarraute, le silence est…",o:["Une matière dramatique à part entière", "Une simple pause technique", "Une erreur de ponctuation", "Une consigne pour le metteur en scène"],r:0,ex:"Il révèle ce que les mots ne peuvent pas dire (« Un silence », EL 4)."},
       {q:"La nomenclature H1 / H2 rompt avec la tradition car elle…",o:["Efface l'identité psychologique", "Indique la hiérarchie sociale", "Permet de jouer sans décor", "Distingue les deux sexes"],r:0,ex:"Plus de nom, de caractère ou d'histoire : la parole pure."},
-      {q:"Clôture de l'amour met en scène…",o:["Une rupture amoureuse en deux tirades", "Un conflit politique entre deux partis", "Un procès entre deux associés", "Une réconciliation après un deuil"],r:0,ex:"Stan puis Audrey prennent la parole dans deux longues tirades qui s'affrontent."},
-      {q:"Pourquoi Pour un oui ou pour un non a-t-elle d'abord été écrite pour la radio ?",o:["Tout repose sur la voix et l'intonation", "Sarraute manquait de moyens", "Elle était trop courte pour un théâtre", "La radio payait mieux les auteurs"],r:0,ex:"Le cœur de la pièce est une intonation : la radio la fait entendre comme H2 l'a entendue."},
+      {q:"*Clôture de l'amour* met en scène…",o:["Une rupture amoureuse en deux tirades", "Un conflit politique entre deux partis", "Un procès entre deux associés", "Une réconciliation après un deuil"],r:0,ex:"Stan puis Audrey prennent la parole dans deux longues tirades qui s'affrontent."},
+      {q:"Pourquoi *Pour un oui ou pour un non* a-t-elle d'abord été écrite pour la radio ?",o:["Tout repose sur la voix et l'intonation", "Sarraute manquait de moyens", "Elle était trop courte pour un théâtre", "La radio payait mieux les auteurs"],r:0,ex:"Le cœur de la pièce est une intonation : la radio la fait entendre comme H2 l'a entendue."},
   ]},
   },
 };
@@ -659,8 +784,8 @@ const s={
 };
 
 /* ── COMPOSANT : DISCUSSION AVEC SARRAUTE ───────────────────────────────── */
-function DiscussionSarraute(){
-  const C='#5b3cc4';
+function DiscussionSarraute({data=SARRAUTE_QR,Avatar=SarrauteAvatar,couleur='#5b3cc4',nom="Nathalie Sarraute",vie="1900–1999",roleOeuvre="autrice de",oeuvre="Pour un oui ou pour un non",avertissement="Nathalie Sarraute est morte en 1999 : ses réponses sont imaginées pour ce site, à partir de ses œuvres et de ce qu'elle a dit de son travail. Ne les cite pas comme de vraies paroles d'elle à l'oral !",motFin="Vous m'avez tout demandé… Relisez maintenant votre EL 2 : vous n'entendrez plus les points de suspension de la même manière.",themes=SARRAUTE_THEMES}={}){
+  const C=couleur;
   const init=()=>[{from:'s',id:'accueil'}];
   const [msgs,setMsgs]=useState(init);
   const [typing,setTyping]=useState(false);
@@ -690,45 +815,45 @@ function DiscussionSarraute(){
   };
   const reset=()=>{clearTimeout(timer.current);setTyping(false);setMsgs(init());setLastId('accueil');setShowAll(false);};
 
-  let suggestions=(SARRAUTE_QR[lastId].suite||[]).filter(id=>!asked.has(id));
-  if(suggestions.length===0)suggestions=Object.keys(SARRAUTE_QR).filter(id=>id!=='accueil'&&!asked.has(id)).slice(0,3);
-  const toutVu=Object.keys(SARRAUTE_QR).filter(id=>id!=='accueil').every(id=>asked.has(id));
+  let suggestions=(data[lastId].suite||[]).filter(id=>!asked.has(id));
+  if(suggestions.length===0)suggestions=Object.keys(data).filter(id=>id!=='accueil'&&!asked.has(id)).slice(0,3);
+  const toutVu=Object.keys(data).filter(id=>id!=='accueil').every(id=>asked.has(id));
 
   const chip=(id,dim)=>(
     <button key={id} onClick={()=>ask(id)} disabled={typing}
       style={{padding:'8px 12px',fontSize:13,borderRadius:18,border:`1px solid ${dim?'#ddd':C+'70'}`,background:dim?'#f5f4f0':'#fff',color:dim?'#999':C,cursor:typing?'default':'pointer',textAlign:'left',lineHeight:1.35,minHeight:38}}>
-      {dim&&'✓ '}{SARRAUTE_QR[id].q}
+      {dim&&'✓ '}{data[id].q}
     </button>
   );
 
   return(
     <div>
       <div style={{...s.card,display:'flex',gap:14,alignItems:'center',marginBottom:'0.75rem',background:C+'0d',borderColor:C+'40'}}>
-        <SarrauteAvatar size={56}/>
+        <Avatar size={56}/>
         <div style={{flex:1,minWidth:0}}>
-          <p style={{fontSize:16,fontWeight:600,margin:0}}>Nathalie Sarraute</p>
-          <p style={{fontSize:12,color:'#777',margin:'2px 0 0'}}>1900–1999 · autrice de <em>Pour un oui ou pour un non</em></p>
+          <p style={{fontSize:16,fontWeight:600,margin:0}}>{nom}</p>
+          <p style={{fontSize:12,color:'#777',margin:'2px 0 0'}}>{vie} · {roleOeuvre} <em>{oeuvre}</em></p>
         </div>
         <button onClick={reset} style={{...s.btn,fontSize:11,padding:'5px 10px'}}>↺ Recommencer</button>
       </div>
       <p style={{fontSize:11.5,color:'#999',lineHeight:1.5,margin:'0 0 0.75rem',fontStyle:'italic'}}>
-        Nathalie Sarraute est morte en 1999 : ses réponses sont imaginées pour ce site, à partir de ses œuvres et de ce qu'elle a dit de son travail. Ne les cite pas comme de vraies paroles d'elle à l'oral !
+        {avertissement}
       </p>
 
       <div ref={boxRef} style={{...s.card,padding:'1rem',height:'min(460px, 60vh)',overflowY:'auto',display:'flex',flexDirection:'column',gap:10,background:'#fbfaf8'}}>
         {msgs.map((m,i)=>{
-          const d=SARRAUTE_QR[m.id];
+          const d=data[m.id];
           if(m.from==='e') return(
-            <div key={i} className="fade" style={{alignSelf:'flex-end',maxWidth:'82%',background:'#1a1a18',color:'#fff',padding:'8px 12px',borderRadius:'14px 14px 4px 14px',fontSize:14,lineHeight:1.5}}>{d.q}</div>
+            <div key={i} className="fade" style={{alignSelf:'flex-end',maxWidth:'82%',background:'#1a1a18',color:'#fff',padding:'8px 12px',borderRadius:'14px 14px 4px 14px',fontSize:14,lineHeight:1.5}}><Ital>{d.q}</Ital></div>
           );
           return(
             <div key={i} className="fade" style={{display:'flex',gap:8,alignItems:'flex-end',maxWidth:'92%'}}>
-              <SarrauteAvatar size={30}/>
+              <Avatar size={30}/>
               <div style={{background:'#fff',border:`0.5px solid ${C}40`,padding:'10px 13px',borderRadius:'14px 14px 14px 4px',fontSize:14,lineHeight:1.65,color:'#2a2a28'}}>
-                {d.r.map((p,k)=><p key={k} style={{margin:k?'8px 0 0':0}}>{p}</p>)}
+                {d.r.map((p,k)=><p key={k} style={{margin:k?'8px 0 0':0}}><Ital>{p}</Ital></p>)}
                 {d.defi&&(
                   <p style={{margin:'10px 0 0',padding:'7px 10px',background:'#fffaf0',borderLeft:'2px solid #e67e22',borderRadius:'0 6px 6px 0',fontSize:13,color:'#7d4f10'}}>
-                    <strong>À toi :</strong> {d.defi}
+                    <strong>À toi :</strong> <Ital>{d.defi}</Ital>
                   </p>
                 )}
               </div>
@@ -737,7 +862,7 @@ function DiscussionSarraute(){
         })}
         {typing&&(
           <div style={{display:'flex',gap:8,alignItems:'flex-end'}}>
-            <SarrauteAvatar size={30}/>
+            <Avatar size={30}/>
             <div style={{background:'#fff',border:`0.5px solid ${C}40`,padding:'10px 14px',borderRadius:'14px 14px 14px 4px'}}>
               <span className="dot"/><span className="dot"/><span className="dot"/>
             </div>
@@ -747,7 +872,7 @@ function DiscussionSarraute(){
 
       <div style={{marginTop:'0.75rem'}}>
         {toutVu?(
-          <p style={{fontSize:13,color:C,fontWeight:500,margin:'0 0 8px'}}>Vous m'avez tout demandé… Relisez maintenant votre EL 2 : vous n'entendrez plus les points de suspension de la même manière.</p>
+          <p style={{fontSize:13,color:C,fontWeight:500,margin:'0 0 8px'}}>{motFin}</p>
         ):(
           <>
             <span style={s.label}>Pose-lui une question</span>
@@ -757,11 +882,11 @@ function DiscussionSarraute(){
           </>
         )}
         <button onClick={()=>setShowAll(v=>!v)} style={{...s.btn,marginTop:10,fontSize:12,width:'100%',textAlign:'left'}}>
-          📋 Toutes les questions ({asked.size}/{Object.keys(SARRAUTE_QR).length-1}) {showAll?'▲':'▼'}
+          📋 Toutes les questions ({asked.size}/{Object.keys(data).length-1}) {showAll?'▲':'▼'}
         </button>
         {showAll&&(
           <div className="fade" style={{marginTop:8,display:'flex',flexDirection:'column',gap:12}}>
-            {SARRAUTE_THEMES.map(t=>(
+            {themes.map(t=>(
               <div key={t.titre}>
                 <span style={{...s.label,color:C}}>{t.titre}</span>
                 <div style={{display:'flex',gap:6,flexWrap:'wrap'}}>{t.ids.map(id=>chip(id,asked.has(id)))}</div>
@@ -784,7 +909,9 @@ function Entretien(){
   const [posees,setPosees]=useState([]);
   const angleRef=useRef(0);
   const animRef=useRef();
-  const oeuvre={c:'#5b3cc4',info:OBJETS_INFO.theatre};
+  const [oid,setOid]=useState('theatre');
+  const objCour=OBJETS.find(x=>x.id===oid)||OBJETS[0];
+  const oeuvre={c:objCour.c,info:OBJETS_INFO[objCour.id]};
 
   const N=QUESTIONS_ORAL.length;
   const colors=['#5b3cc4','#27ae60','#e67e22','#2980b9','#c0392b','#16a085','#d35400','#7f8c8d'];
@@ -850,6 +977,9 @@ function Entretien(){
       <div style={{...s.card,marginBottom:'1rem',padding:'0.85rem 1rem',borderColor:oeuvre.c+'60',background:oeuvre.c+'0d'}}>
         <span style={{fontSize:11,textTransform:'uppercase',letterSpacing:'0.05em',color:oeuvre.c,fontWeight:600}}>Œuvre travaillée</span>
         <p style={{fontSize:14,margin:'2px 0 0'}}>{oeuvre.info.auteur}, <em>{oeuvre.info.oeuvre}</em></p>
+        <div style={{display:'flex',gap:6,flexWrap:'wrap',marginTop:8}}>
+          {OBJETS.map(ob=><button key={ob.id} onClick={()=>setOid(ob.id)} style={s.lvl(oid===ob.id,ob.c)}>{ob.label}</button>)}
+        </div>
       </div>
 
       <button onClick={()=>setTipsOpen(o=>!o)} style={{...s.btn,marginBottom:'1rem',width:'100%',textAlign:'left',fontSize:13}}>
@@ -972,7 +1102,7 @@ function QuizGeneric({data,niveaux,objetId}){
               <span style={{fontSize:12,color:'#888'}}>Score : {score}</span>
             </div>
             <div style={{background:'#f5f4f0',borderRadius:8,padding:'0.75rem 1rem',marginBottom:'1rem'}}>
-              <p style={{fontSize:15,fontWeight:500,lineHeight:1.5}}>{q.q}</p>
+              <p style={{fontSize:15,fontWeight:500,lineHeight:1.5}}><Ital>{q.q}</Ital></p>
             </div>
             {opts?(
               <>
@@ -980,12 +1110,12 @@ function QuizGeneric({data,niveaux,objetId}){
                   {opts.map((opt,i)=>{
                     let bg='#fff',bc='#ddd',col='#1a1a18';
                     if(ans!==null){if(i===correctIdx){bg='#eafaf1';bc='#27ae60';col='#1a6b3a';}else if(i===ans){bg='#fdf0ef';bc='#e74c3c';col='#a93226';}}
-                    return<button key={i} onClick={()=>handleQCM(i)} style={{textAlign:'left',padding:'10px 14px',fontSize:14,borderRadius:8,border:`0.5px solid ${bc}`,background:bg,color:col,cursor:ans===null?'pointer':'default',lineHeight:1.5,minHeight:44}}>{opt}</button>;
+                    return<button key={i} onClick={()=>handleQCM(i)} style={{textAlign:'left',padding:'10px 14px',fontSize:14,borderRadius:8,border:`0.5px solid ${bc}`,background:bg,color:col,cursor:ans===null?'pointer':'default',lineHeight:1.5,minHeight:44}}><Ital>{opt}</Ital></button>;
                   })}
                 </div>
                 {ans!==null&&(
                   <div className="fade" style={{marginTop:'0.75rem',padding:'0.75rem 1rem',background:ans===correctIdx?'var(--mint)':'#ffd9d1',borderRadius:12,border:'2px solid var(--ink)',fontSize:14,lineHeight:1.6}}>
-                    <strong>{ans===correctIdx?'✓ Bonne réponse.':`✗ La bonne réponse : ${opts[correctIdx]}.`}</strong>{q.ex&&<> {q.ex}</>}
+                    <strong>{ans===correctIdx?'✓ Bonne réponse.':<>✗ La bonne réponse : <Ital>{opts[correctIdx]}</Ital>.</>}</strong>{q.ex&&<> <Ital>{q.ex}</Ital></>}
                   </div>
                 )}
                 {ans!==null&&(
@@ -1168,7 +1298,9 @@ function ObjetModule({objet,onBack,startTab,startGame}){
   const [musicError,setMusicError]=useState(null);
   const musicRef=useRef(null);
   const info=OBJETS_INFO[objet.id];
-  const TABS=[['cours','📖 Cours'],['jeux','🎮 Jeux'],['sarraute','💬 Parler à Sarraute'],['quiz','🎯 Quiz']];
+  const Avatar=objet.id==='idees'?LaBoetieAvatar:SarrauteAvatar;
+  const nomAuteur=objet.id==='idees'?'La Boétie':'Sarraute';
+  const TABS=[['cours','📖 Cours'],['jeux','🎮 Jeux'],['parler','💬 Parler à '+nomAuteur],['quiz','🎯 Quiz']];
   const niveaux=[['n1','Niveau 1'],['n2','Niveau 2'],['n3','Niveau 3']];
 
   const toggleMusic=()=>{
@@ -1209,11 +1341,11 @@ function ObjetModule({objet,onBack,startTab,startGame}){
           <button onClick={()=>setMusicError(null)} style={{background:'none',border:'none',color:'#a93226',cursor:'pointer',fontSize:14}}>×</button>
         </div>
       )}
-      <div className="b" style={{background:'var(--violet)',color:'#fff',marginBottom:'1.25rem',display:'flex',gap:16,alignItems:'center'}}>
-        <div style={{background:'var(--yellow)',border:'2px solid var(--ink)',borderRadius:'50%',padding:6,flexShrink:0}}><SarrauteAvatar size={50}/></div>
+      <div className="b" style={{background:objet.c,color:'#fff',marginBottom:'1.25rem',display:'flex',gap:16,alignItems:'center'}}>
+        <div style={{background:'var(--yellow)',border:'2px solid var(--ink)',borderRadius:'50%',padding:6,flexShrink:0}}><Avatar size={50}/></div>
         <div style={{minWidth:0}}>
           <span className="kicker" style={{color:'var(--ink)'}}>{objet.label} · {info.date}</span>
-          <h2 style={{fontSize:'clamp(24px,4vw,34px)',lineHeight:1.05,margin:'8px 0 4px'}}>{info.oeuvre}</h2>
+          <h2 style={{fontSize:'clamp(24px,4vw,34px)',lineHeight:1.05,margin:'8px 0 4px',fontStyle:'italic'}}>{info.oeuvre}</h2>
           <p style={{fontSize:13.5,opacity:0.9}}>{info.auteur} · Parcours « {info.parcours} »</p>
         </div>
       </div>
@@ -1221,11 +1353,24 @@ function ObjetModule({objet,onBack,startTab,startGame}){
         {TABS.map(([k,l])=><button key={k} style={s.tab(tab===k)} onClick={()=>setTab(k)}>{l}</button>)}
       </div>
       {tab==='cours'&&<CoursObjet info={info} c={objet.c}/>}
-      {tab==='jeux'&&<JeuxPiece initial={startGame}/>}
-      {tab==='sarraute'&&<DiscussionSarraute/>}
+      {tab==='jeux'&&(objet.id==='idees'?<JeuxDiscours initial={startGame}/>:<JeuxPiece initial={startGame}/>)}
+      {tab==='parler'&&(objet.id==='idees'
+        ?<DiscussionSarraute data={LABOETIE_QR} Avatar={LaBoetieAvatar} couleur={objet.c}
+           nom="Étienne de La Boétie" vie="1530–1563" roleOeuvre="auteur du" oeuvre="Discours de la servitude volontaire"
+           themes={LABOETIE_THEMES}
+           avertissement="Étienne de La Boétie est mort en 1563 : ses réponses sont imaginées pour ce site, à partir de son Discours et de ce que l'on sait de lui. Ne les cite pas comme de vraies paroles de lui à l'oral !"
+           motFin="Vous m'avez tout demandé… Relisez maintenant mon Discours : vous ne lirez plus le mot « volontaire » de la même manière."/>
+        :<DiscussionSarraute/>)}
       {tab==='quiz'&&<QuizGeneric data={QUIZ_OBJETS[objet.id]} niveaux={niveaux} objetId={objet.id}/>}
     </div>
   );
+}
+
+function Ital({children}){
+  const parts=String(children==null?'':children).split(/(\*[^*]+\*)/);
+  return <>{parts.map((p,k)=>(p.length>2&&p.startsWith('*')&&p.endsWith('*'))
+    ?<em key={k}>{p.slice(1,-1)}</em>
+    :<React.Fragment key={k}>{p}</React.Fragment>)}</>;
 }
 
 function CoursObjet({info,c}){
@@ -1235,13 +1380,13 @@ function CoursObjet({info,c}){
       {info.cours.map((bloc,i)=>(
         <div key={i} style={{...s.card,padding:0,overflow:'hidden'}}>
           <button onClick={()=>setOpen(open===i?-1:i)} style={{width:'100%',textAlign:'left',padding:'1rem 1.25rem',background:'none',border:'none',cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-            <span style={{fontSize:14,fontWeight:500}}>{bloc.titre}</span>
+            <span style={{fontSize:14,fontWeight:500}}><Ital>{bloc.titre}</Ital></span>
             <span style={{color:'#888'}}>{open===i?'▲':'▼'}</span>
           </button>
           {open===i&&(
             <div style={{padding:'0 1.25rem 1.25rem',borderTop:'0.5px solid #eee'}}>
               <ul style={{margin:'0.75rem 0 0 16px',fontSize:13,lineHeight:1.85,color:'#444'}}>
-                {bloc.items.map((it,k)=><li key={k}>{it}</li>)}
+                {bloc.items.map((it,k)=><li key={k}><Ital>{it}</Ital></li>)}
               </ul>
             </div>
           )}
@@ -1350,6 +1495,7 @@ function GrammaireBac(){
 
 /* ── COMPTE À REBOURS ───────────────────────────────────────────────────── */
 // Dates du bac 2027 (écrit de français et début des oraux).
+const DATE_BLANC='2027-01-28T08:00:00', LABEL_BLANC='28 janvier';
 const DATE_ECRIT='2027-06-15T08:00:00', LABEL_ECRIT='15 juin';
 const DATE_ORAL='2027-06-21T08:00:00', LABEL_ORAL='dès le 21 juin';
 const DATES_PROVISOIRES=false;
@@ -1357,18 +1503,28 @@ const DATES_PROVISOIRES=false;
 function Countdown(){
   const now=new Date();
   const msDay=1000*60*60*24;
+  const dBlanc=Math.ceil((new Date(DATE_BLANC)-now)/msDay);
   const dEcrit=Math.ceil((new Date(DATE_ECRIT)-now)/msDay);
   const dOral=Math.ceil((new Date(DATE_ORAL)-now)/msDay);
   if(dOral<0) return null;
+  const blancAVenir=dBlanc>0;
   const ecritDone=dEcrit<=0;
-  const urgence=!ecritDone&&dEcrit<=7;
-  const tres_urgent=!ecritDone&&dEcrit<=3;
+  // l'échéance qui compte : le bac blanc tant qu'il n'est pas passé, sinon l'écrit
+  const jours=blancAVenir?dBlanc:dEcrit;
+  const urgence=!ecritDone&&jours<=7;
+  const tres_urgent=!ecritDone&&jours<=3;
   const messages=tres_urgent
-    ?["☠️ Alerte maximale. Plus le temps de procrastiner.","🚨 Chaque heure compte MAINTENANT.","😱 Ferme TikTok. Ouvre tes fiches."]
+    ?(blancAVenir
+      ?["☠️ Bac blanc imminent. Plus le temps de procrastiner.","🚨 Chaque heure compte MAINTENANT.","😱 Ferme TikTok. Ouvre tes fiches."]
+      :["☠️ Alerte maximale. Plus le temps de procrastiner.","🚨 Chaque heure compte MAINTENANT.","😱 Ferme TikTok. Ouvre tes fiches."])
     :urgence
-    ?["🔥 Le sprint final est lancé. On lâche rien.","😬 Le commentaire et la dissertation n'attendent pas.","😤 C'est maintenant que ça se gagne."]
+    ?(blancAVenir
+      ?["🔥 Le bac blanc, c'est la répétition générale.","😬 Le commentaire et la dissertation n'attendent pas.","😤 Une vraie copie en 4 h, ça se prépare."]
+      :["🔥 Le sprint final est lancé. On lâche rien.","😬 Le commentaire et la dissertation n'attendent pas.","😤 C'est maintenant que ça se gagne."])
     :ecritDone
     ?["✅ L'écrit, c'est fait ! Place aux oraux.","🎤 Tu connais toutes tes EL ?","🎯 Focalise-toi sur tes points faibles."]
+    :blancAVenir
+    ?["📝 Le bac blanc d'abord : c'est le meilleur entraînement.","✨ Une méthode travaillée en janvier, c'est des points en juin.","🎯 Révise comme si c'était le vrai."]
     :dEcrit>30
     ?["📚 Largement le temps de tout réviser !","✨ Commence maintenant, tu te remercieras en juin.","🎯 Le moment idéal pour s'y mettre."]
     :["⏳ La ligne droite approche !","💪 Tes fiches de méthode sont à jour ?","😤 Ne relâche pas l'effort."];
@@ -1385,8 +1541,10 @@ function Countdown(){
     </div>
   );
   return(
-    <div className={tres_urgent?'shake':''} role="timer" aria-label={`Écrit dans ${dEcrit} jours, oraux dans ${dOral} jours`}
+    <div className={tres_urgent?'shake':''} role="timer" aria-label={`${blancAVenir?`Bac blanc dans ${dBlanc} jours, `:''}écrit dans ${dEcrit} jours, oraux dans ${dOral} jours`}
       style={{display:'inline-flex',flexWrap:'wrap',alignItems:'stretch',maxWidth:'100%',background:tres_urgent?'#8a1f0e':'var(--ink)',color:'#fff',borderRadius:18,border:'2px solid var(--ink)',boxShadow:'4px 4px 0 var(--coral)',transform:'rotate(-1deg)',marginBottom:'1.5rem',overflow:'hidden'}}>
+      {blancAVenir&&seg('📝 Bac blanc',dBlanc,LABEL_BLANC,'var(--mint)',null)}
+      {blancAVenir&&<div aria-hidden="true" style={{borderLeft:'2px dashed rgba(255,255,255,0.35)',margin:'10px 0'}}/>}
       {seg('✍️ Écrit',dEcrit,LABEL_ECRIT,'var(--yellow)',ecritDone?'C\'est fait ✓':null)}
       <div aria-hidden="true" style={{borderLeft:'2px dashed rgba(255,255,255,0.35)',margin:'10px 0'}}/>
       {seg('🎤 Oraux',dOral,LABEL_ORAL,'var(--pink)',dOral<=0?'En cours !':null)}
@@ -1876,6 +2034,35 @@ function SarrauteAvatar({size=56}){
   );
 }
 
+function LaBoetieAvatar({size=56}){
+  return(
+    <svg viewBox="0 0 56 64" style={{width:size,height:size*64/56,flexShrink:0}}>
+      <ellipse cx="28" cy="59" rx="21" ry="9" fill="#1f2d28"/>
+      <path d="M12 58 Q28 50 44 58 L44 64 L12 64 Z" fill="#26332e"/>
+      <ellipse cx="28" cy="49" rx="14" ry="6.5" fill="#f4f1ea"/>
+      <ellipse cx="28" cy="48" rx="11" ry="4.5" fill="#fffdf7"/>
+      <rect x="24" y="42" width="8" height="8" rx="3" fill="#dcc3a8"/>
+      <ellipse cx="28" cy="30" rx="13.5" ry="17" fill="#e8cfb3"/>
+      <path d="M15 27 Q14 13 28 12 Q42 13 41 27 Q41 19 28 18 Q15 19 15 27 Z" fill="#2a2a34"/>
+      <ellipse cx="28" cy="13" rx="17" ry="6" fill="#2a2a34"/>
+      <ellipse cx="28" cy="12" rx="17" ry="5" fill="#35353f"/>
+      <path d="M40 10 Q48 6 50 11 Q45 12 42 14 Z" fill="#8b2e3c"/>
+      <ellipse cx="22" cy="29" rx="2.4" ry="2.1" fill="#3a2a18"/>
+      <ellipse cx="34" cy="29" rx="2.4" ry="2.1" fill="#3a2a18"/>
+      <circle cx="21.2" cy="28.3" r="0.8" fill="#fff" opacity="0.85"/>
+      <circle cx="33.2" cy="28.3" r="0.8" fill="#fff" opacity="0.85"/>
+      <path d="M18 24.5 Q22 22.8 26 24.5" fill="none" stroke="#4a3a22" strokeWidth="1.3" strokeLinecap="round"/>
+      <path d="M30 24.5 Q34 22.8 38 24.5" fill="none" stroke="#4a3a22" strokeWidth="1.3" strokeLinecap="round"/>
+      <path d="M28 31 L26.6 35 L29.4 35 Z" fill="#d9b997"/>
+      <path d="M19 37 Q28 34 37 37 Q37 45 28 46 Q19 45 19 37 Z" fill="#6b5338"/>
+      <path d="M22 36.6 Q28 35.2 34 36.6 Q31 39 28 39 Q25 39 22 36.6 Z" fill="#8a6c49"/>
+      <path d="M23 38.6 Q28 40 33 38.6" fill="none" stroke="#4a3522" strokeWidth="1.1" strokeLinecap="round"/>
+      <ellipse cx="14.8" cy="31.5" rx="2.1" ry="3" fill="#e8cfb3"/>
+      <ellipse cx="41.2" cy="31.5" rx="2.1" ry="3" fill="#e8cfb3"/>
+    </svg>
+  );
+}
+
 /* ── TIRAGE AU SORT ─────────────────────────────────────────────────────── */
 function TirageEL({onBack}){
   const [el,setEl]=useState(null);
@@ -2239,7 +2426,267 @@ function tirageSujet(pool,mode,exclude){
   return cand[Math.floor(Math.random()*cand.length)];
 }
 
+/* ── JEU : REMETS LE PLAN DANS L'ORDRE ──────────────────────────────────────
+   Plans authentiques, tirés des corrigés de Mme Berger (devoirs de dissertation
+   sur Pour un oui ou pour un non et séance 4 sur le Discours de la servitude
+   volontaire). */
+const PLANS_DISSERT=[
+  {id:'s1',objet:'theatre',oeuvre:"Pour un oui ou pour un non",auteur:"Nathalie Sarraute",
+   sujet:"« Les personnages se sont mis à dire ce que d'ordinaire on ne dit pas », écrit Nathalie Sarraute à propos de son théâtre dans « Le Gant retourné ». Dans quelle mesure cette affirmation éclaire-t-elle votre lecture de *Pour un oui ou pour un non* ?",
+   type:"Sujet sur citation",
+   parties:[
+    {t:"Une pièce où l'on dit enfin ce que l'on tait : la sous-conversation devient conversation",
+     sous:[
+      "Tout part d'un « rien » que, d'ordinaire, personne ne relèverait",
+      "Les personnages osent formuler ce que l'on garde d'ordinaire pour soi",
+      "Dire devient la seule action : la parole remplace l'intrigue"]},
+    {t:"Une parole qui bute, cherche ses mots et scandalise",
+     sous:[
+      "L'indicible résiste",
+      "Les mots de tous les jours ne suffisent pas",
+      "Dire ce que l'on tait est une faute aux yeux de la société"]},
+    {t:"Au-delà des personnages : la pièce fait entendre les tropismes, et les limites du langage",
+     sous:[
+      "Ceux qui parlent ne sont pas vraiment des « personnages »",
+      "Tout dire ne permet pas de se comprendre",
+      "Le théâtre devient le lieu d'une recherche sur le langage"]}],
+   mouvement:"On part de la citation pour la valider (I), on en montre la résistance — dire est difficile et coûteux (II), puis on la dépasse : ce qui parle, ce ne sont pas des personnages mais des tropismes (III)."},
+
+  {id:'s2',objet:'theatre',oeuvre:"Pour un oui ou pour un non",auteur:"Nathalie Sarraute",
+   sujet:"Dans *Pour un oui ou pour un non*, la dispute a-t-elle un vainqueur ?",
+   type:"Question directe",
+   parties:[
+    {t:"Une dispute vécue comme un combat, qui semble appeler un vainqueur",
+     sous:[
+      "Deux camps et une lutte « pour la survie »",
+      "Chacun marque des points",
+      "On cherche des juges"]},
+    {t:"Pourtant, aucun des deux ne l'emporte : une dispute sans issue",
+     sous:[
+      "Une dispute sans objet ne peut pas se gagner",
+      "Les juges se dérobent",
+      "Un dénouement sans verdict"]},
+    {t:"Le vrai vainqueur n'est pas un personnage",
+     sous:[
+      "Deux perdants",
+      "Le langage, vainqueur du combat",
+      "Une recherche plutôt qu'un combat"]}],
+   mouvement:"Oui, tout ressemble à un duel (I) ; non, personne ne gagne (II) ; le dépassement déplace la question : le vainqueur n'est pas un personnage, c'est le langage lui-même (III)."},
+
+  {id:'lb',objet:'idees',oeuvre:"Discours de la servitude volontaire",auteur:"Étienne de La Boétie",
+   sujet:"Dans quelle mesure le *Discours de la servitude volontaire* peut-il être un instrument de lutte pour la liberté ?",
+   type:"Question directe",
+   parties:[
+    {t:"Le *Discours* est conçu comme une véritable arme intellectuelle au service de la liberté",
+     sous:[
+      "Retourner la langue contre le pouvoir",
+      "Une rhétorique de combat : convaincre, frapper, ébranler",
+      "Une stratégie de dévoilement : libérer en faisant voir"]},
+    {t:"Mais sa portée comme instrument de lutte connaît d'importantes limites",
+     sous:[
+      "Une arme longtemps inemployée",
+      "Un diagnostic plus qu'un mode d'emploi : le pessimisme du *Discours*",
+      "Une posture critiquable : l'élitisme et le mépris du peuple"]},
+    {t:"La véritable force du *Discours* réside dans sa fécondité comme outil critique permanent",
+     sous:[
+      "Une arme régulièrement réarmée par l'histoire",
+      "Un texte que sa richesse rend inépuisable et transmissible",
+      "Un instrument toujours opérant face aux servitudes contemporaines ?"]}],
+   mouvement:"Arme intellectuelle et rhétorique de libération des esprits (I) → portée pratique limitée, diagnostic plus que mode d'emploi (II) → force de combat dans sa fécondité réactivable à travers les siècles : un outil plus qu'une arme (III)."},
+];
+
+const ROM=['I','II','III','IV'];
+const LET=['A','B','C','D'];
+
+function OrdrePlan(){
+  const [plan,setPlan]=useState(null);
+  const [niveau,setNiveau]=useState(null);
+  const [etape,setEtape]=useState(0);
+  const [pool,setPool]=useState([]);
+  const [placed,setPlaced]=useState([]);
+  const [checked,setChecked]=useState(false);
+  const [bilan,setBilan]=useState([]);
+  const [fini,setFini]=useState(false);
+
+  const attendu=(p,et)=>et===0
+    ? p.parties.map((x,k)=>({id:'p'+k,t:x.t}))
+    : p.parties[et-1].sous.map((x,k)=>({id:'s'+(et-1)+'-'+k,t:x}));
+
+  const melange=its=>{
+    let sh;
+    if(its.length<2) return [...its];
+    do{sh=[...its].sort(()=>Math.random()-0.5);}while(sh.every((e,k)=>e.id===its[k].id));
+    return sh;
+  };
+
+  const lancer=(p,nv)=>{
+    const its=attendu(p,0);
+    setPlan(p);setNiveau(nv);setEtape(0);setPool(melange(its));setPlaced([]);
+    setChecked(false);setBilan([]);setFini(false);
+  };
+  const rejouer=()=>lancer(plan,niveau);
+  const quitter=()=>{setPlan(null);setNiveau(null);setFini(false);setBilan([]);};
+
+  const place=e=>{if(checked)return;setPool(q=>q.filter(x=>x.id!==e.id));setPlaced(q=>[...q,e]);};
+  const retire=e=>{if(checked)return;setPlaced(q=>q.filter(x=>x.id!==e.id));setPool(q=>[...q,e]);};
+
+  const items=plan?attendu(plan,etape):[];
+  const ids=items.map(e=>e.id);
+  const nbOk=placed.filter((e,k)=>e.id===ids[k]).length;
+
+  const verifier=()=>{
+    setChecked(true);
+    setBilan(b=>[...b,{etape,titre:etape===0?"Les grandes parties":"Partie "+ROM[etape-1],total:items.length,ok:nbOk}]);
+  };
+  const suite=()=>{
+    const derniere=niveau==='court'||etape===3;
+    if(derniere){setFini(true);return;}
+    const et=etape+1;
+    setEtape(et);setPool(melange(attendu(plan,et)));setPlaced([]);setChecked(false);
+  };
+
+  /* ── choix du sujet ───────────────────────────────────────────────────── */
+  if(!plan) return(
+    <div>
+      <div className="b" style={{background:'var(--yellow)',textAlign:'center',padding:'2rem 1.25rem',marginBottom:16}}>
+        <div style={{fontSize:44}}>🗂</div>
+        <h3 style={{fontSize:'clamp(26px,5vw,38px)',margin:'8px 0'}}>Remets le plan dans l'ordre</h3>
+        <p style={{maxWidth:520,margin:'0 auto',fontSize:15,lineHeight:1.6}}>Trois corrigés de la classe, mélangés. Retrouve l'ordre des grandes parties, puis celui des sous-parties : c'est la meilleure façon de comprendre comment un plan progresse.</p>
+      </div>
+      <p style={s.label}>Choisis un sujet</p>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(270px,1fr))',gap:16,marginTop:10}}>
+        {PLANS_DISSERT.map(p=>{
+          const ob=OBJETS.find(x=>x.id===p.objet);
+          return(
+            <div key={p.id} className="b" style={{background:'var(--surface)',display:'flex',flexDirection:'column',gap:10}}>
+              <span className="chip" style={{alignSelf:'flex-start',background:ob?ob.c:'var(--lilac)',color:'#fff'}}>{p.auteur}</span>
+              <p style={{fontSize:14,lineHeight:1.5,flex:1}}><Ital>{p.sujet}</Ital></p>
+              <span style={{fontSize:11.5,color:'var(--muted)',fontWeight:600}}>{p.type}</span>
+              <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+                <button onClick={()=>lancer(p,'court')} style={{...s.btn,fontSize:13}}>Les 3 grandes parties</button>
+                <button onClick={()=>lancer(p,'long')} style={{...s.btn,fontSize:13,background:'var(--ink)',color:'#fff'}}>Le plan complet</button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  /* ── bilan final ──────────────────────────────────────────────────────── */
+  if(fini){
+    const tot=bilan.reduce((a,b)=>a+b.total,0), ok=bilan.reduce((a,b)=>a+b.ok,0);
+    const stars=ok===tot?3:ok>=tot*0.7?2:ok>=tot*0.4?1:0;
+    return(
+      <div>
+        <div className="b" style={{background:ok===tot?'var(--mint)':'var(--yellow)',textAlign:'center',marginBottom:16}}>
+          <Stars n={stars}/>
+          <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:48,lineHeight:1,margin:'8px 0 4px'}}>{ok}/{tot}</p>
+          <p style={{fontWeight:600}}>{ok===tot?"Plan reconstitué à la perfection !":"Relis le plan corrigé ci-dessous, puis retente."}</p>
+          <div style={{display:'flex',gap:10,justifyContent:'center',flexWrap:'wrap',marginTop:14}}>
+            <button onClick={rejouer} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>🔄 Rejouer ce sujet</button>
+            <button onClick={quitter} style={{...s.btn}}>Changer de sujet</button>
+          </div>
+        </div>
+        <div className="b" style={{background:'var(--surface)'}}>
+          <span className="kicker" style={{background:'var(--lilac)'}}>Le plan corrigé</span>
+          <p style={{fontSize:14,lineHeight:1.5,margin:'12px 0 16px',fontStyle:'italic'}}><Ital>{plan.sujet}</Ital></p>
+          {plan.parties.map((pa,k)=>(
+            <div key={k} style={{marginBottom:14}}>
+              <p style={{fontWeight:700,fontSize:14.5,lineHeight:1.45,margin:'0 0 6px'}}>{ROM[k]}. <Ital>{pa.t}</Ital></p>
+              <ul style={{margin:0,paddingLeft:22,fontSize:13.5,lineHeight:1.6}}>
+                {pa.sous.map((so,j)=><li key={j} style={{marginBottom:2}}><strong>{LET[j]}.</strong> <Ital>{so}</Ital></li>)}
+              </ul>
+            </div>
+          ))}
+          <div style={{background:'var(--paper)',border:'2px solid var(--ink)',borderRadius:14,padding:'12px 14px',marginTop:6}}>
+            <span className="kicker">Le mouvement du plan</span>
+            <p style={{fontSize:13.5,lineHeight:1.6,margin:'8px 0 0'}}>{plan.mouvement}</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ── manche en cours ──────────────────────────────────────────────────── */
+  const complet=pool.length===0;
+  const consigne=etape===0
+    ? "Clique les trois grandes parties dans l'ordre du plan."
+    : "Clique les trois sous-parties de la partie "+ROM[etape-1]+" dans l'ordre.";
+  const total=niveau==='court'?1:4;
+  return(
+    <div>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:8,flexWrap:'wrap'}}>
+        <span className="chip" style={{background:'var(--yellow)'}}>Manche {etape+1}/{total} · {placed.length}/{items.length} placées</span>
+        <button onClick={quitter} style={{...s.btn,fontSize:12}}>Changer de sujet</button>
+      </div>
+      <div className="b" style={{background:'var(--sky)',marginBottom:16}}>
+        <span className="kicker">Sujet</span>
+        <p style={{fontSize:14,lineHeight:1.5,margin:'8px 0 0'}}><Ital>{plan.sujet}</Ital></p>
+        {etape>0&&(
+          <p style={{fontSize:13.5,lineHeight:1.5,margin:'10px 0 0',fontWeight:700}}>{ROM[etape-1]}. <Ital>{plan.parties[etape-1].t}</Ital></p>
+        )}
+      </div>
+
+      {checked&&(
+        <div className={'b fade'+(nbOk===items.length?'':' shake')} style={{background:nbOk===items.length?'var(--mint)':'var(--pink)',textAlign:'center',marginBottom:16}}>
+          <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:36,lineHeight:1,margin:'0 0 4px'}}>{nbOk}/{items.length}</p>
+          <p style={{fontWeight:600}}>{nbOk===items.length?"Parfait, c'est bien l'ordre du corrigé.":"Les éléments en rouge ne sont pas à leur place."}</p>
+          <button onClick={suite} style={{...s.btn,marginTop:14,background:'var(--ink)',color:'#fff'}}>
+            {(niveau==='court'||etape===3)?'Voir le bilan →':'Manche suivante →'}
+          </button>
+        </div>
+      )}
+
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:16,alignItems:'start'}}>
+        {!checked&&(
+          <div className="b" style={{background:'var(--lilac)'}}>
+            <span className="kicker">À placer</span>
+            <p style={{fontSize:12.5,margin:'8px 0 0',lineHeight:1.5}}>{consigne}</p>
+            <div style={{display:'flex',flexDirection:'column',gap:10,marginTop:14}}>
+              {pool.map(e=>(
+                <button key={e.id} className="fade" onClick={()=>place(e)} style={{textAlign:'left',padding:'11px 13px',fontSize:14,lineHeight:1.45,border:'2px solid var(--ink)',borderRadius:14,background:'#fff',boxShadow:'2px 2px 0 var(--ink)'}}><Ital>{e.t}</Ital></button>
+              ))}
+              {complet&&<p style={{fontSize:14,fontWeight:600}}>Tout est placé ! Vérifie ton plan →</p>}
+            </div>
+          </div>
+        )}
+        <div className="b" style={{background:'var(--surface)',gridColumn:checked?'1 / -1':'auto'}}>
+          <span className="kicker" style={{background:'var(--yellow)'}}>Ton plan</span>
+          <ol style={{listStyle:'none',display:'flex',flexDirection:'column',gap:10,marginTop:14}}>
+            {items.map((_,k)=>{
+              const e=placed[k];
+              const num=etape===0?ROM[k]+'.':LET[k]+'.';
+              if(!e) return(
+                <li key={'v'+k} style={{display:'flex',gap:10,alignItems:'center',padding:'11px 13px',border:'2px dashed rgba(22,18,29,0.3)',borderRadius:14,color:'var(--faint)',fontSize:13.5}}>
+                  <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:17,width:30,textAlign:'center'}}>{num}</span>{k===placed.length?'← clique un élément':''}
+                </li>
+              );
+              const good=e.id===ids[k];
+              const bg=checked?(good?'var(--mint)':'#ffd0c6'):'var(--paper)';
+              return(
+                <li key={e.id}>
+                  <button onClick={()=>retire(e)} disabled={checked} style={{width:'100%',display:'flex',gap:10,alignItems:'flex-start',textAlign:'left',padding:'11px 13px',fontSize:14,lineHeight:1.45,border:'2px solid var(--ink)',borderRadius:14,background:bg,cursor:checked?'default':'pointer'}}>
+                    <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:17,width:30,textAlign:'center',flexShrink:0}}>{num}</span>
+                    <span style={{flex:1}}>
+                      <Ital>{e.t}</Ital>
+                      {checked&&!good&&<span style={{display:'block',fontSize:12.5,fontWeight:700,marginTop:4}}>↳ en réalité, c'est le {etape===0?ROM[ids.indexOf(e.id)]:LET[ids.indexOf(e.id)]}</span>}
+                    </span>
+                    {checked&&<span aria-hidden="true">{good?'✅':'❌'}</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          {complet&&!checked&&<button onClick={verifier} style={{...s.btn,marginTop:16,width:'100%',padding:'12px',fontSize:15,background:'var(--violet)',color:'#fff'}}>Vérifier</button>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function DissertGenerator({onBack}){
+  const [jeu,setJeu]=useState('generateur');
   const oid='theatre';
   const [mode,setMode]=useState('all');
   const [sujet,setSujet]=useState(null);
@@ -2250,8 +2697,14 @@ function DissertGenerator({onBack}){
   const gen=()=>setSujet(prev=>tirageSujet(pool,mode,prev));
   const pickM=m=>{setMode(m);setSujet(null);};
   const MODES=[['all','Aléatoire'],['question','Question'],['citation','Sur citation']];
+  const JEUX=[['generateur','🎲 Générateur de sujets'],['plan','🗂 Remets le plan dans l\'ordre']];
   return(
     <div>
+      <div style={s.tabbar}>
+        {JEUX.map(([k,l])=><button key={k} style={s.tab(jeu===k)} onClick={()=>setJeu(k)}>{l}</button>)}
+      </div>
+      {jeu==='plan'&&<OrdrePlan/>}
+      {jeu==='generateur'&&<div>
       <h2 style={{fontSize:18,fontWeight:600,margin:'0 0 4px'}}>📝 Générateur de sujets de dissertation</h2>
       <p style={{fontSize:13,color:'#888',margin:'0 0 1.5rem'}}>Questions directes et sujets sur citation sur <em>{info.oeuvre}</em> et le parcours « {info.parcours} ».</p>
       <p style={s.label}>Type de sujet</p>
@@ -2278,6 +2731,7 @@ function DissertGenerator({onBack}){
       )}
       {!sujet&&<p style={{fontSize:12.5,color:'#aaa',textAlign:'center',marginTop:'1.4rem',fontStyle:'italic'}}>Choisis un type, puis lance le tirage.</p>}
       <p style={{fontSize:11.5,color:'#bbb',textAlign:'center',marginTop:'2.5rem',lineHeight:1.6}}>Astuce : avant de rédiger, reformule la problématique et cherche un plan en deux ou trois parties.</p>
+      </div>}
     </div>
   );
 }
@@ -3277,18 +3731,28 @@ function ProcedesModule(){
 /* ── MODULE EXPLICATIONS LINÉAIRES (EL + atelier + flash) ───────────────── */
 function ExplicationsLineaires({startTab,onBack}){
   const [tab,setTab]=useState(startTab||'el');
+  const [oid,setOid]=useState('theatre');
   const TABS=[['el','📝 Les EL'],['atelier','🧠 Atelier'],['flash','🃏 Flash'],['tirage','🎲 Tirage']];
+  const objCour=OBJETS.find(x=>x.id===oid)||OBJETS[0];
   return(
     <div>
       <div className="b" style={{background:'var(--lilac)',marginBottom:'1.25rem'}}>
-        <span className="kicker">Pour un oui ou pour un non · Théâtre et dispute</span>
+        <span className="kicker">Les 5 textes du descriptif</span>
         <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>Explications linéaires</h2>
         <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:640}}>Revois chaque EL (texte, problématique, mouvements, procédés), entraîne-toi à l'expliquer passage par passage dans l'atelier, puis teste-toi avec les cartes flash et le tirage au sort, en conditions d'examen.</p>
       </div>
       <div style={s.tabbar}>
         {TABS.map(([k,l])=><button key={k} style={s.tab(tab===k)} onClick={()=>setTab(k)}>{l}</button>)}
       </div>
-      {tab==='el'&&<ELObjet objetId="theatre" c={OBJETS[0].c}/>}
+      {tab==='el'&&(
+        <div style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:'1rem'}}>
+          {OBJETS.map(ob=>{
+            const inf=OBJETS_INFO[ob.id];const n=TEXTES.filter(t=>t.objet===ob.id).length;
+            return <button key={ob.id} onClick={()=>setOid(ob.id)} style={{...s.btn,fontWeight:oid===ob.id?700:400,background:oid===ob.id?ob.c:'#f5f4f0',color:oid===ob.id?'#fff':'inherit',border:`0.5px solid ${oid===ob.id?ob.c:'#ddd'}`}}><em>{inf.oeuvre}</em> · {n} EL</button>;
+          })}
+        </div>
+      )}
+      {tab==='el'&&<ELObjet key={oid} objetId={oid} c={objCour.c}/>}
       {tab==='atelier'&&<AtelierEL/>}
       {tab==='flash'&&<FlashMode onBack={onBack}/>}
       {tab==='tirage'&&<TirageEL onBack={onBack}/>}
@@ -3298,6 +3762,127 @@ function ExplicationsLineaires({startTab,onBack}){
 
 /* ── JEU 1 : QUI PARLE ? ───────────────────────────────────────────────────
    Courtes répliques de la pièce (citations brèves, usage pédagogique). p = 1 (H1) ou 2 (H2). */
+/* ── PARLER À LA BOÉTIE ─────────────────────────────────────────────────── */
+const LABOETIE_QR={
+  accueil:{r:[
+    "Bonjour. Étienne de La Boétie, pour vous servir — si tant est que servir soit encore un mot que j'aime employer.",
+    "Vous étudiez mon *Discours de la servitude volontaire*. Posez vos questions : j'ai écrit ce texte à votre âge, ou presque."
+  ],suite:['qui','titre','these','loup']},
+
+  qui:{q:"Qui êtes-vous ?",r:[
+    "Je suis né à Sarlat en 1530, dans une famille de la noblesse de robe. Orphelin très tôt, c'est mon oncle chanoine qui m'a élevé et donné le goût du grec et du latin.",
+    "J'ai étudié le droit à Orléans, et je suis devenu conseiller au parlement de Bordeaux à vingt-trois ans — il a fallu une dispense d'âge.",
+    "Je traduis Xénophon et Plutarque, j'écris des sonnets. Et je suis mort à trente-deux ans, en 1563. C'est mon ami Montaigne qui a recueilli mes papiers."
+  ],suite:['montaigne','these','ecriture']},
+
+  montaigne:{q:"Parlez-moi de Montaigne.",r:[
+    "Michel. Nous nous sommes rencontrés au parlement de Bordeaux, et cela a été immédiat — une amitié dont il a dit, bien après ma mort : « Parce que c'était lui, parce que c'était moi. »",
+    "Il voulait placer mon *Discours* au centre exact de ses *Essais*, comme un tableau dans son cadre. Il y a renoncé : les protestants s'en étaient emparés pour en faire un pamphlet contre le roi, et le texte était devenu trop dangereux.",
+    "Il a mis à la place vingt-neuf sonnets de moi. Puis il les a retirés aussi. Reste le chapitre « De l'amitié » — un tombeau plus durable que le marbre."
+  ],defi:"Cherchez le chapitre « De l'amitié ». En quoi l'amitié y est-elle, comme dans mon *Discours*, une affaire politique ?",suite:['publication','these','tyran']},
+
+  titre:{q:"Pourquoi ce titre, « servitude volontaire » ?",r:[
+    "Parce qu'il est scandaleux, et qu'il doit l'être. Une servitude, par définition, on la subit. Dire qu'elle est volontaire, c'est accuser celui qui la souffre.",
+    "Tout mon geste tient dans ce renversement. On demande toujours : pourquoi les tyrans oppriment-ils ? Mauvaise question. Je demande : pourquoi les peuples acceptent-ils d'être opprimés ?",
+    "On a aussi appelé ce texte *Le Contre-Un*. Cela dit bien de quoi il s'agit : contre l'autorité d'un seul."
+  ],defi:"Relevez l'oxymore du titre et expliquez en deux phrases pourquoi il contient déjà toute la thèse.",suite:['these','tyran','remede']},
+
+  these:{q:"Quelle est votre thèse, en une phrase ?",r:[
+    "Le tyran n'a de pouvoir que celui que vous lui donnez. Il ne vous prend rien : vous le lui tendez.",
+    "Regardez-le : « ce maître n'a pourtant que deux yeux, deux mains, un corps, et rien de plus que n'a le dernier des habitants ». D'où lui viennent donc ses mille yeux, ses mille mains ? De vous.",
+    "C'est pourquoi le remède ne demande ni armée ni bataille : « Soyez résolus à ne plus servir, et vous voilà libres. »"
+  ],defi:"Comparez cette désacralisation du tyran avec la fin de *1984* d'Orwell : « Il aimait Big Brother. »",suite:['remede','causes','cinqsix']},
+
+  causes:{q:"Pourquoi les peuples acceptent-ils de servir ?",r:[
+    "D'abord la coutume. « Ainsi la première raison de la servitude volontaire, c'est la coutume. » On naît dans la servitude, on n'a jamais rien connu d'autre, et l'on finit par trouver cela naturel.",
+    "Songez aux Cimmériens d'Homère, ce peuple qui vit dans une nuit perpétuelle : « On ne pleure jamais ce que l'on n'a jamais eu, et le regret ne vient qu'après le plaisir. »",
+    "Ensuite viennent les divertissements — théâtres, jeux, largesses. Les tyrans distribuaient un quart de blé, une mesure de vin, et les balourds criaient « Vive le roi ! » sans voir qu'on leur rendait une part de ce qu'on leur avait pris."
+  ],defi:"Cherchez des « divertissements » contemporains qui joueraient le même rôle. Le parallèle tient-il vraiment ?",suite:['cinqsix','remede','aujourdhui']},
+
+  cinqsix:{q:"Comment un seul homme tient-il des millions de personnes ?",r:[
+    "Il ne les tient pas. Ce sont cinq ou six qui le tiennent, lui — et qui tiennent tout le reste par ricochet.",
+    "Ces cinq ou six en ont six cents sous eux, qu'ils corrompent comme ils ont corrompu le tyran. Ces six cents en tiennent six mille, qu'ils élèvent en dignité. Et ainsi de suite, par cette chaîne ininterrompue, jusqu'aux millions.",
+    "Voilà le ressort secret. La tyrannie n'est pas une force qui écrase d'en haut : c'est un intérêt partagé. Et c'est bien pire, car « ils se trouvent presque aussi nombreux, ceux auxquels la tyrannie profite, que ceux auxquels la liberté plairait »."
+  ],defi:"Dessinez la pyramide : 5-6 → 600 → 6000 → millions. À quel étage vous situez-vous ?",suite:['remede','tyran','aujourdhui']},
+
+  tyran:{q:"Le tyran est-il heureux ?",r:[
+    "Non. Et c'est peut-être ma conclusion la plus sûre : « Certainement le tyran n'aime jamais, et n'est jamais aimé. »",
+    "L'amitié est une chose sainte, elle ne naît qu'entre gens de bien et ne tient que dans l'égalité. Or le tyran est au-dessus de tous et n'a pas de pairs : il est, par position, au-delà des bornes de l'amitié.",
+    "Entre méchants, quand ils s'assemblent, c'est un complot et non une société. Ils ne s'aiment pas, ils se craignent. Ils ne sont pas amis, mais complices."
+  ],defi:"L'argument est-il moral ou structurel ? Un tyran vertueux pourrait-il avoir un ami ?",suite:['remede','montaigne','aujourdhui']},
+
+  remede:{q:"Que faut-il faire, concrètement ?",r:[
+    "Rien. C'est tout le paradoxe, et toute la difficulté.",
+    "« Soyez résolus à ne plus servir, et vous voilà libres. » Je ne vous demande pas de le pousser, ni de l'ébranler : seulement de cesser de le soutenir. Et vous le verrez, « tel un grand colosse dont on a brisé la base, fondre sous son poids et se rompre ».",
+    "Je vais plus loin : il ne s'agit même pas de vouloir, mais seulement d'essayer de vouloir. Simple, n'est-ce pas ? Et pourtant presque personne n'y parvient."
+  ],defi:"Si le remède est si simple, pourquoi échoue-t-il ? Cherchez la réponse du côté de la pyramide et de la coutume.",suite:['cinqsix','aujourdhui','publication']},
+
+  loup:{q:"Pourquoi étudie-t-on « Le Loup et le Chien » avec vous ?",r:[
+    "Parce que La Fontaine, un siècle après moi, a mis ma thèse en récit — et bien mieux que je ne l'avais dite.",
+    "Son Chien est gras, poli, bien nourri. Il vante sa condition. Et puis le Loup aperçoit son cou pelé : la trace du collier. Tout le beau discours s'effondre sur ce détail.",
+    "Voyez la fin : « maître Loup s'enfuit, et court encor ». Il n'était que « Sire Loup » au début, par dérision. En choisissant la liberté, il devient véritablement maître — de lui-même."
+  ],defi:"Relevez dans la fable tout ce qui, chez le Chien, relève de la servitude volontaire plutôt que de la contrainte.",suite:['these','aujourdhui','ecriture']},
+
+  ecriture:{q:"Comment écrivez-vous ? Pourquoi ce ton ?",r:[
+    "J'écris en français, et ce n'est pas un détail. L'ordonnance de Villers-Cotterêts venait de faire du français la langue du droit et du pouvoir ; la Pléiade la mettait à la gloire du roi. Je l'ai retournée contre la tyrannie.",
+    "Je mêle les trois genres du discours antique : j'accuse, j'exhorte, je fais l'éloge de la liberté. C'est une machine à persuader.",
+    "Et oui, je vous insulte. « Pauvres gens misérables », « peuples insensés », « populace ». C'est un électrochoc : pour réveiller quelqu'un, il faut parfois le secouer rudement."
+  ],defi:"Ce mépris affaiblit-il le texte ? Un écrit qui humilie ceux qu'il veut éveiller peut-il les mobiliser ?",suite:['publication','aujourdhui','titre']},
+
+  publication:{q:"Pourquoi votre texte a-t-il mis si longtemps à paraître ?",r:[
+    "Parce qu'il était dangereux, et parce que je ne l'ai jamais publié moi-même. Il a circulé en manuscrit, de main en main.",
+    "Il paraît pour la première fois en 1574, dans *Le Réveille-Matin des François*, un recueil protestant qui en fait une arme contre la monarchie — treize ans après ma mort. Édition indépendante : il faudra attendre le XIXe siècle.",
+    "Un miroir que l'on tend au monde, mais qui reste rangé dans un tiroir deux siècles durant. Vous me direz : quelle arme est-ce là ? Et vous aurez raison de poser la question."
+  ],defi:"Argument pour la dissertation : une arme inemployée est-elle encore une arme ?",suite:['aujourdhui','montaigne','ecriture']},
+
+  aujourdhui:{q:"Votre texte parle-t-il encore d'aujourd'hui ?",r:[
+    "On me réimprime à chaque révolte, c'est ma manière à moi de survivre. Lamennais au XIXe siècle, l'anarchiste Gustav Landauer qui me traduit en allemand en 1907, Simone Weil qui me cite en 1934 pour raviver l'étonnement devant l'obéissance.",
+    "Timothy Snyder ouvre *De la tyrannie* par cette leçon : « Ne pas obéir à l'avance. » Je n'aurais pas dit autrement.",
+    "Mais méfiez-vous d'une chose : ma formule est nécessaire, elle n'est pas suffisante. Pour vouloir, encore faut-il en avoir les moyens — la langue, la mémoire, les livres. Je l'avais pressenti : le Grand Turc, écrivais-je, ne veut pas de gens savants sur ses terres."
+  ],defi:"À l'heure des algorithmes et de la surveillance numérique, « Soyez résolus à ne plus servir » veut-il encore dire quelque chose ?",suite:['these','remede','cinqsix']}
+};
+
+/* ── JEU : REMETTRE LE DISCOURS DANS L'ORDRE ────────────────────────────── */
+const LABOETIE_THEMES=[
+  {titre:"Qui est-il ?",ids:['qui','montaigne','ecriture']},
+  {titre:"L'œuvre",ids:['titre','these','publication']},
+  {titre:"Le raisonnement",ids:['causes','cinqsix','tyran','remede']},
+  {titre:"Pour le bac",ids:['loup','aujourdhui']},
+];
+
+const ORDRE_DISCOURS=[
+  {id:1,t:"L'étonnement fondateur : comment tant d'hommes peuvent-ils endurer un seul tyran ?"},
+  {id:2,t:"La désacralisation : ce maître n'a « que deux yeux, deux mains, un corps »."},
+  {id:3,t:"La typologie des trois tyrans : élu, imposé par les armes, ou installé par succession."},
+  {id:4,t:"La première cause de la servitude : la coutume, qui fait oublier jusqu'au goût de la liberté."},
+  {id:5,t:"L'exemple des Cimmériens : on ne regrette pas ce que l'on n'a jamais connu."},
+  {id:6,t:"Les ruses du pouvoir : théâtres, jeux et largesses endorment le peuple."},
+  {id:7,t:"Le ressort secret : cinq ou six tiennent le tyran, six cents les suivent, puis six mille."},
+  {id:8,t:"La chaîne ininterrompue : la tyrannie devient un intérêt partagé par des millions."},
+  {id:9,t:"Le remède : « Soyez résolus à ne plus servir, et vous voilà libres. »"},
+  {id:10,t:"L'image finale du colosse qui, privé de sa base, « fond sous son poids et se rompt »."},
+  {id:11,t:"La clausule : « le tyran n'aime jamais, et n'est jamais aimé » — même l'amitié lui est interdite."}
+];
+const ORDRE_DISCOURS_COURT=[1,4,7,9,11];
+
+/* ── JEU : QUI L'A DIT ? ────────────────────────────────────────────────── */
+const QUI_LA_DIT=[
+  {t:"Soyez résolus à ne plus servir, et vous voilà libres.",p:1,ex:"La Boétie. La maxime centrale du *Discours* : le remède tient dans un acte de volonté, sans combat ni violence."},
+  {t:"L'homme est né libre, et partout il est dans les fers.",p:2,ex:"Rousseau, *Du Contrat social* (1762). Deux siècles après La Boétie, le même étonnement devant une servitude qui n'a rien de naturel."},
+  {t:"Ce maître n'a pourtant que deux yeux, deux mains, un corps.",p:1,ex:"La Boétie. La désacralisation du tyran : il n'est qu'un homme ordinaire, et son pouvoir ne vient que de nous."},
+  {t:"Il aimait Big Brother.",p:2,ex:"Orwell, dernière phrase de *1984* (1949). L'aboutissement extrême de la servitude volontaire : non plus subir, mais aimer."},
+  {t:"Ainsi la première raison de la servitude volontaire, c'est la coutume.",p:1,ex:"La Boétie. L'habitude est le premier ressort : on sert parce qu'on a toujours servi."},
+  {t:"Créer, c'est résister. Résister, c'est créer.",p:2,ex:"Stéphane Hessel, *Indignez-vous !* (2010). Un héritier contemporain du parcours, qui transforme l'indignation en mot d'ordre."},
+  {t:"Certainement le tyran n'aime jamais, et n'est jamais aimé.",p:1,ex:"La Boétie. L'amitié suppose l'égalité : le tyran, qui n'a pas de pairs, en est structurellement exclu."},
+  {t:"Renoncer à sa liberté, c'est renoncer à sa qualité d'homme.",p:2,ex:"Rousseau, *Du Contrat social*. Formule très proche de La Boétie : la servitude est une déchéance, non un simple malheur."},
+  {t:"On ne pleure jamais ce que l'on n'a jamais eu, et le regret ne vient qu'après le plaisir.",p:1,ex:"La Boétie, à propos des Cimmériens d'Homère. Sans mémoire de la liberté, pas de désir de liberté."},
+  {t:"Il n'est pas souhaitable de cultiver pour la loi le même respect que pour le droit.",p:2,ex:"Thoreau, *La Désobéissance civile* (1849). La loi n'est pas la justice : il peut être juste de désobéir."},
+  {t:"Vous semez vos champs pour qu'il les dévaste, vous meublez vos maisons pour fournir ses pilleries.",p:1,ex:"La Boétie. L'anaphore accablante du réquisitoire : le peuple travaille à sa propre dépossession."},
+  {t:"Une femme doit avoir de l'argent et une chambre à soi si elle veut écrire.",p:2,ex:"Virginia Woolf, *Une chambre à soi* (1929). Même geste de dévoilement : une domination « naturalisée » tient à des conditions matérielles."},
+  {t:"Il ne s'agit pas même de vouloir, mais seulement d'essayer de vouloir.",p:1,ex:"La Boétie. Le remède est ramené au plus petit effort imaginable — et pourtant il échoue."},
+  {t:"Ne pas obéir à l'avance.",p:2,ex:"Timothy Snyder, première leçon de *De la tyrannie* (2017). Écho direct à la maxime boétienne, pour le XXIe siècle."}
+];
+
 const QUI_PARLE=[
   {t:"Qu'est-ce que tu as contre moi ?",p:1,ex:"C'est la toute première réplique : H1 vient demander des comptes à H2, qui s'est éloigné. C'est lui qui lance l'enquête."},
   {t:"Je prends rarement l'initiative, j'ai peur de déranger.",p:2,ex:"H2 esquive : il justifie son silence par la discrétion, sans avouer ce qui s'est passé."},
@@ -3329,7 +3914,7 @@ function Stars({n}){
   return <span aria-label={`${n} étoile${n>1?'s':''} sur 3`} style={{fontSize:34,letterSpacing:4}}>{[0,1,2].map(k=><span key={k} className="pop" style={{animationDelay:`${k*0.15}s`,display:'inline-block',color:k<n?'#f5a300':'rgba(22,18,29,0.18)'}}>★</span>)}</span>;
 }
 
-function QuiParle(){
+function QuiParle({data=QUI_PARLE,labels=['H1','H2'],kicker="Qui parle ?",icone="🎭",unite="Réplique",amorce="Une réplique de la pièce s'affiche. À toi de dire si c'est",motParfait="Tu connais H1 et H2 par cœur !",motRate="Relis la pièce et retente ta chance !"}={}){
   const N=10;
   const [phase,setPhase]=useState('intro');
   const [deck,setDeck]=useState([]);
@@ -3342,7 +3927,7 @@ function QuiParle(){
   const q=deck[i];
 
   const start=()=>{
-    setDeck([...QUI_PARLE].sort(()=>Math.random()-0.5).slice(0,N));
+    setDeck([...data].sort(()=>Math.random()-0.5).slice(0,N));
     setI(0);setAns(null);setScore(0);setStreak(0);setBest(0);setMisses([]);setPhase('play');
   };
   const answer=p=>{
@@ -3366,9 +3951,9 @@ function QuiParle(){
 
   if(phase==='intro') return(
     <div className="b" style={{background:'var(--lilac)',textAlign:'center',padding:'2.25rem 1.25rem'}}>
-      <div style={{fontSize:44}}>🎭</div>
-      <h3 style={{fontSize:'clamp(28px,5vw,40px)',margin:'8px 0'}}>Qui parle ?</h3>
-      <p style={{maxWidth:460,margin:'0 auto',fontSize:15,lineHeight:1.6}}>Une réplique de la pièce s'affiche. À toi de dire si c'est <strong>H1</strong> ou <strong>H2</strong> qui la prononce. {N} répliques, tirées au hasard à chaque partie.</p>
+      <div style={{fontSize:44}}>{icone}</div>
+      <h3 style={{fontSize:'clamp(28px,5vw,40px)',margin:'8px 0'}}>{kicker}</h3>
+      <p style={{maxWidth:460,margin:'0 auto',fontSize:15,lineHeight:1.6}}>{amorce} <strong>{labels[0]}</strong> ou <strong>{labels[1]}</strong> qui la prononce. {N} {unite.toLowerCase()}s, tirées au hasard à chaque partie.</p>
       <p style={{fontSize:12.5,marginTop:10,opacity:0.75}}>Astuce : touches 1 et 2 du clavier, Entrée pour continuer.</p>
       <button onClick={start} style={{...s.btn,marginTop:18,padding:'12px 26px',fontSize:15,background:'var(--ink)',color:'#fff'}}>Jouer →</button>
     </div>
@@ -3376,7 +3961,7 @@ function QuiParle(){
 
   if(phase==='end'){
     const stars=score>=9?3:score>=7?2:score>=5?1:0;
-    const mot=stars===3?'Tu connais H1 et H2 par cœur !':stars===2?'Très bien, tu as l\'oreille !':stars===1?'Pas mal, relis les passages ratés.':'Relis la pièce et retente ta chance !';
+    const mot=stars===3?motParfait:stars===2?'Très bien, tu as l\'oreille !':stars===1?'Pas mal, relis les passages ratés.':motRate;
     return(
       <div>
         <div className="b" style={{background:'var(--yellow)',textAlign:'center',padding:'2rem 1.25rem'}}>
@@ -3392,7 +3977,7 @@ function QuiParle(){
             <ul style={{listStyle:'none',marginTop:12,display:'flex',flexDirection:'column',gap:12}}>
               {misses.map((m,k)=>(
                 <li key={k} style={{borderTop:k?'1px solid var(--line)':'none',paddingTop:k?12:0}}>
-                  <p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:16}}>« {m.t} » <strong style={{fontFamily:'var(--sans)',fontStyle:'normal'}}>: H{m.p}</strong></p>
+                  <p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:16}}>« {m.t} » <strong style={{fontFamily:'var(--sans)',fontStyle:'normal'}}>: {labels[m.p-1]}</strong></p>
                   <p style={{fontSize:13.5,color:'var(--muted)',marginTop:3,lineHeight:1.55}}>{m.ex}</p>
                 </li>
               ))}
@@ -3407,7 +3992,7 @@ function QuiParle(){
   return(
     <div>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:10,gap:8,flexWrap:'wrap'}}>
-        <span className="chip">Réplique {i+1} / {deck.length}</span>
+        <span className="chip">{unite} {i+1} / {deck.length}</span>
         <span style={{display:'flex',gap:8}}>
           {streak>=2&&<span className="chip pop" key={streak} style={{background:'var(--coral)'}}>🔥 {streak} d'affilée</span>}
           <span className="chip" style={{background:'var(--yellow)'}}>Score : {score}</span>
@@ -3417,7 +4002,7 @@ function QuiParle(){
         <div style={{height:'100%',width:`${((i+(ans!==null?1:0))/deck.length)*100}%`,background:'var(--violet)',transition:'width .3s'}}/>
       </div>
       <div className="b" style={{background:'var(--surface)',padding:'2rem 1.5rem',textAlign:'center'}}>
-        <span className="kicker" style={{background:'var(--lilac)'}}>Qui parle ?</span>
+        <span className="kicker" style={{background:'var(--lilac)'}}>{kicker}</span>
         <p key={i} className="fade" style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:'clamp(21px,3.6vw,30px)',lineHeight:1.35,margin:'1rem auto 0',maxWidth:620}}>« {q.t} »</p>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:14,marginTop:16}}>
@@ -3426,7 +4011,7 @@ function QuiParle(){
           if(ans!==null){bg=p===q.p?'var(--mint)':p===ans?'#ff9b8a':'#eeeaf2';}
           return(
             <button key={p} className="b" onClick={()=>answer(p)} disabled={ans!==null} style={{background:bg,textAlign:'center',padding:'1.1rem',cursor:ans===null?'pointer':'default'}}>
-              <span style={{display:'block',fontFamily:'var(--display)',fontWeight:800,fontSize:40,lineHeight:1}}>H{p}</span>
+              <span style={{display:'block',fontFamily:'var(--display)',fontWeight:800,fontSize:labels[p-1].length>4?21:40,lineHeight:1.05}}>{labels[p-1]}</span>
               <span style={{fontSize:12,opacity:0.7}}>{ans!==null&&p===q.p?'✓ bonne réponse':`touche ${p}`}</span>
             </button>
           );
@@ -3434,9 +4019,9 @@ function QuiParle(){
       </div>
       {ans!==null&&(
         <div className={'b fade'+(ok?'':' shake')} style={{marginTop:16,background:ok?'var(--mint)':'#ffd9d1'}}>
-          <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:20}}>{ok?'✓ Bien vu !':`✗ Raté : c'est H${q.p}.`}</p>
+          <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:20}}>{ok?'✓ Bien vu !':`✗ Raté : c'est ${labels[q.p-1]}.`}</p>
           <p style={{fontSize:14.5,marginTop:6,lineHeight:1.6}}>{q.ex}</p>
-          <button onClick={next} style={{...s.btn,marginTop:14,background:'var(--ink)',color:'#fff'}}>{i+1>=deck.length?'Voir mon score →':'Réplique suivante →'}</button>
+          <button onClick={next} style={{...s.btn,marginTop:14,background:'var(--ink)',color:'#fff'}}>{i+1>=deck.length?'Voir mon score →':unite+' suivante →'}</button>
         </div>
       )}
     </div>
@@ -3460,16 +4045,16 @@ const ORDRE_PIECE=[
 ];
 const ORDRE_COURT=[1,2,5,8,10,12];
 
-function OrdrePiece(){
+function OrdrePiece({tous=ORDRE_PIECE,court=ORDRE_COURT,titre="Remets la pièce dans l'ordre",icone="🧩",intro="Les étapes de la dispute sont mélangées. Clique-les dans l'ordre où elles arrivent dans la pièce. Clique sur une étape déjà placée pour la retirer.",labelCourt="Les grandes étapes",labelLong="Toute la pièce",motParfait="Parfait, tu connais la pièce sur le bout des doigts !"}={}){
   const [niveau,setNiveau]=useState(null);
   const [pool,setPool]=useState([]);
   const [placed,setPlaced]=useState([]);
   const [checked,setChecked]=useState(false);
-  const items=niveau?ORDRE_PIECE.filter(e=>niveau==='court'?ORDRE_COURT.includes(e.id):true):[];
+  const items=niveau?tous.filter(e=>niveau==='court'?court.includes(e.id):true):[];
   const expected=items.map(e=>e.id);
 
   const start=nv=>{
-    const its=ORDRE_PIECE.filter(e=>nv==='court'?ORDRE_COURT.includes(e.id):true);
+    const its=tous.filter(e=>nv==='court'?court.includes(e.id):true);
     let sh;
     do{sh=[...its].sort(()=>Math.random()-0.5);}while(sh.every((e,k)=>e.id===its[k].id));
     setNiveau(nv);setPool(sh);setPlaced([]);setChecked(false);
@@ -3481,11 +4066,11 @@ function OrdrePiece(){
   if(!niveau) return(
     <div className="b" style={{background:'var(--yellow)',textAlign:'center',padding:'2.25rem 1.25rem'}}>
       <div style={{fontSize:44}}>🧩</div>
-      <h3 style={{fontSize:'clamp(28px,5vw,40px)',margin:'8px 0'}}>Remets la pièce dans l'ordre</h3>
-      <p style={{maxWidth:480,margin:'0 auto',fontSize:15,lineHeight:1.6}}>Les étapes de la dispute sont mélangées. Clique-les dans l'ordre où elles arrivent dans la pièce. Clique sur une étape déjà placée pour la retirer.</p>
+      <h3 style={{fontSize:'clamp(28px,5vw,40px)',margin:'8px 0'}}><Ital>{titre}</Ital></h3>
+      <p style={{maxWidth:480,margin:'0 auto',fontSize:15,lineHeight:1.6}}>{intro}</p>
       <div style={{display:'flex',gap:10,justifyContent:'center',flexWrap:'wrap',marginTop:18}}>
-        <button onClick={()=>start('court')} style={{...s.btn,padding:'12px 20px',fontSize:14}}>Les grandes étapes ({ORDRE_COURT.length})</button>
-        <button onClick={()=>start('long')} style={{...s.btn,padding:'12px 20px',fontSize:14,background:'var(--ink)',color:'#fff'}}>Toute la pièce ({ORDRE_PIECE.length})</button>
+        <button onClick={()=>start('court')} style={{...s.btn,padding:'12px 20px',fontSize:14}}>{labelCourt} ({court.length})</button>
+        <button onClick={()=>start('long')} style={{...s.btn,padding:'12px 20px',fontSize:14,background:'var(--ink)',color:'#fff'}}>{labelLong} ({tous.length})</button>
       </div>
     </div>
   );
@@ -3495,7 +4080,7 @@ function OrdrePiece(){
   return(
     <div>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14,gap:8,flexWrap:'wrap'}}>
-        <span className="chip" style={{background:'var(--yellow)'}}>{niveau==='court'?'Les grandes étapes':'Toute la pièce'} · {placed.length}/{items.length} placées</span>
+        <span className="chip" style={{background:'var(--yellow)'}}>{niveau==='court'?labelCourt:labelLong} · {placed.length}/{items.length} placées</span>
         <button onClick={()=>setNiveau(null)} style={{...s.btn,fontSize:12}}>Changer de niveau</button>
       </div>
 
@@ -3503,7 +4088,7 @@ function OrdrePiece(){
         <div className={'b fade'+(nbOk===items.length?'':' shake')} style={{background:nbOk===items.length?'var(--mint)':'var(--pink)',textAlign:'center',marginBottom:16}}>
           <Stars n={stars}/>
           <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:40,lineHeight:1,margin:'8px 0 4px'}}>{nbOk}/{items.length}</p>
-          <p style={{fontWeight:600}}>{nbOk===items.length?'Parfait, tu connais la pièce sur le bout des doigts !':'Les étapes en rouge ne sont pas à leur place. Regarde l\'indication, puis réessaie.'}</p>
+          <p style={{fontWeight:600}}>{nbOk===items.length?motParfait:'Les étapes en rouge ne sont pas à leur place. Regarde l\'indication, puis réessaie.'}</p>
           <button onClick={()=>start(niveau)} style={{...s.btn,marginTop:14,background:'var(--ink)',color:'#fff'}}>🔄 Nouvelle partie</button>
         </div>
       )}
@@ -3579,6 +4164,42 @@ function JeuxPiece({initial}){
   );
 }
 
+function JeuxDiscours({initial}){
+  const [jeu,setJeu]=useState(initial||null);
+  if(jeu) return(
+    <div>
+      <button onClick={()=>setJeu(null)} style={{...s.btn,marginBottom:'1rem',fontSize:12}}>← Tous les jeux</button>
+      {jeu==='qui'
+        ?<QuiParle data={QUI_LA_DIT} labels={["La Boétie","Un autre auteur"]}
+           kicker="Qui l'a dit ?" icone="🗣" unite="Citation"
+           amorce="Une citation du parcours s'affiche. À toi de dire si elle est de"
+           motParfait="Tu reconnais la voix de La Boétie entre toutes !"
+           motRate="Relis le Discours et les textes complémentaires, puis retente ta chance !"/>
+        :<OrdrePiece tous={ORDRE_DISCOURS} court={ORDRE_DISCOURS_COURT}
+           titre="Remets le *Discours* dans l'ordre" icone="🧩"
+           intro="Les étapes du raisonnement de La Boétie sont mélangées. Clique-les dans l'ordre où elles se suivent dans le Discours. Clique sur une étape déjà placée pour la retirer."
+           labelCourt="Les grandes étapes" labelLong="Tout le raisonnement"
+           motParfait="Parfait, tu suis le raisonnement de La Boétie pas à pas !"/>}
+    </div>
+  );
+  return(
+    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:16}}>
+      <button className="b" onClick={()=>setJeu('qui')} style={{background:'var(--mint)',cursor:'pointer'}}>
+        <div style={{fontSize:40}}>🗣</div>
+        <h3 style={{fontSize:28,margin:'8px 0 6px'}}>Qui l'a dit ?</h3>
+        <p style={{fontSize:14,lineHeight:1.55}}>La Boétie ou un autre auteur du parcours ? Reconnais les voix qui défendent la liberté.</p>
+        <span className="chip" style={{marginTop:14}}>{QUI_LA_DIT.length} citations · Jouer →</span>
+      </button>
+      <button className="b" onClick={()=>setJeu('ordre')} style={{background:'var(--yellow)',cursor:'pointer'}}>
+        <div style={{fontSize:40}}>🧩</div>
+        <h3 style={{fontSize:28,margin:'8px 0 6px'}}>Remets le <em>Discours</em> dans l'ordre</h3>
+        <p style={{fontSize:14,lineHeight:1.55}}>Reconstitue le raisonnement, du renversement de la question initiale à l'appel final à la liberté.</p>
+        <span className="chip" style={{marginTop:14}}>2 niveaux · Jouer →</span>
+      </button>
+    </div>
+  );
+}
+
 /* ── RÉVISION DU JOUR ─────────────────────────────────────────────────────────
    5 questions par jour (les mêmes pour tout le monde le même jour), tirées des
    quiz du site. La série de jours est comptée en plumes ✒️, chaque jour ajoute un
@@ -3614,7 +4235,7 @@ function questionsDuJour(cle){
   const rnd=rngDe('revision-'+cle);
   const lv=d=>Object.values(d).flatMap(n=>n.questions);
   const pool={
-    oeuvre:lv(QUIZ_OBJETS.theatre).filter(q=>q.o),
+    oeuvre:Object.keys(QUIZ_OBJETS).flatMap(k=>lv(QUIZ_OBJETS[k])).filter(q=>q.o),
     grammaire:lv(QUIZ_GRAM).filter(q=>q.o),
     methode:[...lv(QUIZ_METHODE),...lv(QUIZ_COMMENTAIRE),...lv(QUIZ_DISSERTATION)].filter(q=>q.o),
     figure:FIGURES.map(f=>({q:`Quelle figure de style dans : « ${f.ex} » ?`,o:[f.nom,...melanger(FIGURES.filter(x=>x.nom!==f.nom),rnd).slice(0,3).map(x=>x.nom)],r:0,ex:`${f.nom} : ${f.def} Effet : ${f.effet}`})),
@@ -3683,7 +4304,7 @@ function CarteRevisionAccueil({onOpen}){
   const data=lireRevision();const jours=data.jours||{};const auj=cleJour();
   const n=serieDe(jours,auj);const fait=jours[auj]!==undefined;const rang=rangDe(n);
   return(
-    <button className="b span-2 full-m" onClick={onOpen} style={{background:'var(--yellow)',display:'flex',flexDirection:'column',gap:10}}>
+    <button className="b span-6 full-m" onClick={onOpen} style={{background:'var(--yellow)',display:'flex',flexDirection:'column',gap:10}}>
       <span className="kicker" style={{alignSelf:'flex-start'}}>📅 Révision du jour</span>
       <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:24,lineHeight:1.05}}>{fait?'Faite aujourd\'hui ✓':'5 questions, 2 minutes'}</span>
       <span style={{fontSize:13.5,fontWeight:600}}>✒️ {n} jour{n>1?'s':''} d'affilée · {rang[1]}</span>
@@ -3892,6 +4513,429 @@ function RevisionDuJour({onBack}){
 }
 
 /* ── APP ────────────────────────────────────────────────────────────────── */
+/* ── CITATIONS À RETENIR ────────────────────────────────────────────────────
+   Corpus repris des fiches de Mme Berger (fiche citations Sarraute, séances 1 à 4
+   sur le Discours, EL 5). Les citations sont reproduites telles quelles.
+   t      = la citation (sans les guillemets, ajoutés à l'affichage)
+   qui    = locuteur ou auteur
+   ref    = œuvre d'où elle vient
+   objet  = 'theatre' | 'idees' | 'parcours'
+   idee   = ce qu'elle sert à prouver, en une formule courte (mode « de mémoire »)
+   prouve = le commentaire complet
+   trou   = false pour les citations trop morcelées pour le texte à trou        */
+const CITATIONS=[
+  /* ── Pour un oui ou pour un non ─────────────────────────────────────── */
+  {id:'s1',objet:'theatre',ref:"Pour un oui ou pour un non",qui:"H.1",
+   t:"C'est bien… ça",
+   idee:"Tout se joue dans l'intonation, pas dans les mots",
+   prouve:"Ce n'est pas le sens explicite des mots qui compte, mais leur charge affective et leur réception. La dispute repose ici sur une interprétation des signes et des inflexions de voix, que le théâtre peut justement retranscrire."},
+  {id:'s2',objet:'theatre',ref:"Pour un oui ou pour un non",qui:"H.2",
+   t:"C'est... c'est plutôt que ce n'est rien ... ce qui s'appelle rien... ce qu'on appelle ainsi...",
+   idee:"La dispute tourne autour d'un « rien » indicible",
+   prouve:"La pièce met en scène un affrontement qui tourne autour d'un vide indicible, d'un « rien », Sarraute est en cela proche du théâtre de l'absurde."},
+  {id:'s3',objet:'theatre',ref:"Pour un oui ou pour un non",qui:"H.2",trou:false,
+   t:"« poursuivi », « déboutés », condamné à être « celui qui rompt pour un oui ou pour un non »",
+   idee:"La dispute devient une parodie de procès",
+   prouve:"La dispute théâtralisée devient une parodie de tribunal, où chacun endosse un rôle comme sur scène."},
+  {id:'s4',objet:'theatre',ref:"Pour un oui ou pour un non",qui:"H.2",
+   t:"Des gens normaux, des gens de bon sens, comme les jurés des cours d'assises, des citoyens dont on peut garantir la respectabilité...",
+   idee:"Le spectateur est pris à témoin comme un juge",
+   prouve:"Sarraute brise ici le quatrième mur et renvoie le spectateur à sa propre position d'arbitre. Le public est appelé à juger les protagonistes."},
+  {id:'s5',objet:'theatre',ref:"Pour un oui ou pour un non",qui:"H.2",trou:false,
+   t:"Le mot “condescendant” [...]. Je n'avais pas pensé à ce mot",
+   idee:"C'est l'adversaire qui fournit le mot juste",
+   prouve:"Le personnage parvient à désigner ce qu'il reproche à H1, mais c'est H1 lui-même qui prononce le mot juste."},
+  {id:'s6',objet:'theatre',ref:"Pour un oui ou pour un non",qui:"H.2",
+   t:"Alors il m'a tendu un piège, il a disposé une souricière",
+   idee:"La dispute prend une dimension comique",
+   prouve:"La dispute prend une dimension quasi comique, H2 se sent traqué comme un animal. Mais H1 et les voisins, tournent en dérision cette métaphore."},
+  {id:'s7',objet:'theatre',ref:"Pour un oui ou pour un non",qui:"H.1 et H.2",trou:false,
+   t:"- H.1 : Quels guillemets? - H.2 : [...]« “Poésie” » [...]« “Poétique”. » Cette distance, cette ironie... ce mépris…",
+   idee:"Les guillemets transforment un mot en arme",
+   prouve:"L'intonation et la mise en scène des mots transforment leur portée. Ce qui semble anodin devient une arme dans la dispute."},
+  {id:'s8',objet:'theatre',ref:"Pour un oui ou pour un non",qui:"H.2",
+   t:"Nous sommes dans deux camps adverses, Deux soldats de deux camps ennemis qui s'affrontent",
+   idee:"La dispute épouse la structure de la tragédie",
+   prouve:"La dispute s'inscrit dans la structure de la tragédie, où l'affrontement entre deux forces irréconciliables conduit à une issue fatale."},
+  {id:'s9',objet:'theatre',ref:"Pour un oui ou pour un non",qui:"H.2",
+   t:"si on introduisait une demande... à nous deux, cette fois",
+   idee:"La rupture choisie à deux met fin à la dispute",
+   prouve:"À la fin de la pièce, H2 propose à son ami de retenter la procédure de rupture amicale. S'ils sont tous les deux d'accord pour choisir la rupture, alors il n'y a plus de dispute."},
+
+  /* ── Discours de la servitude volontaire ────────────────────────────── */
+  {id:'b1',objet:'idees',ref:"Discours de la servitude volontaire",qui:"Étienne de La Boétie",
+   t:"Soyez résolus à ne plus servir, et vous voilà libres",
+   idee:"Il suffit de retirer son consentement",
+   prouve:"La maxime centrale du Discours : la tyrannie ne tient que par le consentement de ceux qui la subissent. La libération n'exige ni armes ni révolte, seulement le refus de servir."},
+  {id:'b2',objet:'idees',ref:"Discours de la servitude volontaire",qui:"Étienne de La Boétie",
+   t:"un grand colosse auquel on a dérobé la base",
+   idee:"Le tyran s'effondre dès qu'on cesse de le soutenir",
+   prouve:"L'image qui clôt la démonstration : le pouvoir du tyran n'a pas de fondement propre, il repose entièrement sur l'appui du peuple. Retirez la base, le colosse tombe de lui-même."},
+  {id:'b3',objet:'idees',ref:"Discours de la servitude volontaire",qui:"Étienne de La Boétie",
+   t:"Ainsi la première raison de la servitude volontaire c'est la coutume",
+   idee:"On sert par habitude, pas par contrainte",
+   prouve:"La coutume est la première des causes : on obéit parce qu'on est né dans l'obéissance. L'habitude fait passer pour naturel ce qui n'est qu'historique."},
+  {id:'b4',objet:'idees',ref:"Discours de la servitude volontaire",qui:"Étienne de La Boétie",
+   t:"Le tyran n'aime jamais et n'est jamais aimé",
+   idee:"Le tyran est condamné à la solitude",
+   prouve:"L'amitié suppose l'égalité et la confiance, que la tyrannie rend impossibles. Le tyran n'a que des complices, et vit dans la défiance de tous."},
+  {id:'b5',objet:'idees',ref:"Discours de la servitude volontaire",qui:"Étienne de La Boétie",
+   t:"un hommeau, souvent le plus lâche et le plus efféminé de la nation",
+   idee:"Le tyran n'a par lui-même aucune force",
+   prouve:"Le néologisme dépréciatif « hommeau » rapetisse le tyran : il n'est rien, physiquement ni moralement. Toute sa puissance lui vient de ceux qui la lui prêtent."},
+  {id:'b6',objet:'idees',ref:"Discours de la servitude volontaire",qui:"Étienne de La Boétie",
+   t:"Pauvres et misérables peuples insensés...",
+   idee:"L'apostrophe au peuple comme électrochoc",
+   prouve:"L'apostrophe accumule les termes dépréciatifs, non par mépris gratuit, mais pour provoquer une prise de conscience : l'insulte doit réveiller celui qui dort."},
+  {id:'b7',objet:'idees',ref:"Discours de la servitude volontaire",qui:"Étienne de La Boétie",
+   t:"Mais Ô Dieu, qu'est-ce que cela peut-être ? Comment dirons-nous que cela s'appelle ? Quel malheur est-ce là ?",
+   idee:"Les questions rhétoriques installent l'étonnement",
+   prouve:"L'accumulation de questions rhétoriques mime la stupeur de l'auteur et oblige le lecteur à s'étonner avec lui : la servitude volontaire est si contre-nature que la langue refuse de la nommer."},
+  {id:'b8',objet:'idees',ref:"Discours de la servitude volontaire",qui:"Étienne de La Boétie",
+   t:"Volontiers le peuple, du mal qu'il souffre, n'en accuse point le tyran, mais ceux qui exercent son gouvernement",
+   idee:"Le peuple accuse les exécutants, jamais le tyran",
+   prouve:"Le mécanisme est toujours actuel : on s'en prend aux intermédiaires, aux ministres, aux petits chefs, et le sommet reste intact. La structure de la domination se protège ainsi elle-même."},
+  {id:'b9',objet:'idees',ref:"Discours de la servitude volontaire",qui:"Étienne de La Boétie",
+   t:"On ne pleure jamais ce que l'on a jamais eu, et le regret ne vient qu'après le plaisir ; la connaissance du mal arrive toujours avec la réminiscence de la joie passée",
+   idee:"On ne regrette pas la liberté qu'on n'a pas connue",
+   prouve:"C'est la leçon de l'exemple des Cimmériens : celui qui est né dans la servitude n'a aucune idée de ce qui lui manque. D'où la nécessité de transmettre la mémoire de la liberté."},
+  {id:'b10',objet:'idees',ref:"Discours de la servitude volontaire",qui:"Étienne de La Boétie",
+   t:"on en arrive à ce point qu'ils se trouvent presque aussi nombreux, ceux auxquels la tyrannie profite, que ceux auxquels la liberté plairait",
+   idee:"La servitude devient un intérêt partagé",
+   prouve:"La limite du remède : la servitude n'est pas seulement subie, elle profite à toute une chaîne de complices. C'est ce qui rend le simple refus de servir beaucoup plus difficile qu'il n'y paraît."},
+  {id:'b11',objet:'idees',ref:"Discours de la servitude volontaire",qui:"Étienne de La Boétie",
+   t:"l'amour même de la liberté ne semble désormais plus si naturel",
+   idee:"L'habitude finit par dénaturer le désir de liberté",
+   prouve:"L'aveu pessimiste du Discours : à force de servir, les hommes ne désirent même plus être libres. La nature elle-même semble avoir cédé devant la coutume."},
+  {id:'b12',objet:'idees',ref:"Essais, I, 28, « De l'amitié »",qui:"Michel de Montaigne",
+   t:"Parce que c'était lui, parce que c'était moi",
+   idee:"L'amitié entre égaux, contraire de la tyrannie",
+   prouve:"Montaigne dit ainsi son amitié pour La Boétie. L'amitié parfaite suppose l'égalité : elle est exactement ce que le tyran ne peut pas connaître."},
+
+  /* ── « Le Loup et le Chien » (EL 5) ─────────────────────────────────── */
+  {id:'f1',objet:'idees',ref:"« Le Loup et le Chien », La Fontaine",qui:"Le narrateur",
+   t:"Un Loup n'avait que les os et la peau, / Tant les chiens faisaient bonne garde",
+   idee:"La liberté a d'abord le visage de la misère",
+   prouve:"Le premier vers installe le paradoxe de la fable : le libre est affamé, le servile est gras. L'apologue ne cache pas le prix de la liberté."},
+  {id:'f2',objet:'idees',ref:"« Le Loup et le Chien », La Fontaine",qui:"Le Chien",
+   t:"Cancres, hères, et pauvres diables, / Dont la condition est de mourir de faim",
+   idee:"Le serviteur méprise ceux qui restent libres",
+   prouve:"Le Chien reprend le discours du maître : l'accumulation dépréciative sert à disqualifier la liberté pour mieux vanter la domesticité."},
+  {id:'f3',objet:'idees',ref:"« Le Loup et le Chien », La Fontaine",qui:"Le narrateur",
+   t:"Chemin faisant, il vit le col du Chien pelé",
+   idee:"La marque du collier démasque le discours",
+   prouve:"Un seul détail physique renverse toute l'argumentation du Chien : le corps trahit ce que la parole dissimulait."},
+  {id:'f4',objet:'idees',ref:"« Le Loup et le Chien », La Fontaine",qui:"Le Chien",
+   t:"Le collier dont je suis attaché / De ce que vous voyez est peut-être la cause",
+   idee:"Le serviteur minimise lui-même sa chaîne",
+   prouve:"L'euphémisme (« peut-être la cause ») montre un être qui a intériorisé sa servitude au point de ne plus la percevoir comme telle."},
+  {id:'f5',objet:'idees',ref:"« Le Loup et le Chien », La Fontaine",qui:"Le narrateur",
+   t:"Cela dit, maître Loup s'enfuit, et court encor",
+   idee:"La liberté choisie fait du Loup son propre maître",
+   prouve:"Le Loup, d'abord « Sire Loup », devient « maître Loup » : en refusant le collier, il devient maître de lui-même. Le présent « court encor » donne à sa fuite une valeur de vérité générale."},
+
+  /* ── Textes du parcours ─────────────────────────────────────────────── */
+  {id:'p1',objet:'parcours',ref:"Du contrat social",qui:"Jean-Jacques Rousseau",
+   t:"L'homme est né libre, et partout il est dans les fers",
+   idee:"La liberté est naturelle, la servitude acquise",
+   prouve:"Deux siècles après La Boétie, Rousseau reprend l'étonnement fondateur : la servitude est un fait universel, jamais un état de nature."},
+  {id:'p2',objet:'parcours',ref:"La Désobéissance civile",qui:"Henry David Thoreau",
+   t:"Sous un gouvernement qui emprisonne quiconque injustement, la véritable place d'un homme juste est en prison",
+   idee:"Désobéir est un devoir moral",
+   prouve:"Thoreau passe du refus intérieur à l'acte : la désobéissance civile donne au « ne plus servir » de La Boétie une forme politique concrète."},
+  {id:'p3',objet:'parcours',ref:"Indignez-vous !",qui:"Stéphane Hessel",
+   t:"La pire des attitudes est l'indifférence, dire « je n'y peux rien, je me débrouille »",
+   idee:"L'indifférence est la servitude d'aujourd'hui",
+   prouve:"Hessel actualise le diagnostic : ce n'est plus la peur qui fait obéir, mais le repli sur soi et le sentiment d'impuissance."},
+  {id:'p4',objet:'parcours',ref:"De la tyrannie",qui:"Timothy Snyder",
+   t:"Ne pas obéir à l'avance",
+   idee:"La tyrannie s'installe par anticipation",
+   prouve:"Première leçon de Snyder : la plupart des pouvoirs autoritaires reçoivent, sans même l'exiger, l'obéissance anticipée de leurs sujets. C'est la servitude volontaire au présent."},
+  {id:'p5',objet:'parcours',ref:"Cyrano de Bergerac",qui:"Edmond Rostand",
+   t:"Ne pas monter bien haut, peut-être, mais tout seul !",
+   idee:"Préférer l'indépendance à la réussite servile",
+   prouve:"La tirade des « non, merci ! » oppose la liberté du refus à la facilité du protecteur : exactement le choix du Loup devant le collier."},
+  {id:'p6',objet:'parcours',ref:"Bartleby le scribe",qui:"Herman Melville",
+   t:"I would prefer not to",
+   idee:"Le refus passif désarme toute autorité",
+   prouve:"La formule de Bartleby n'oppose ni violence ni argument : elle se contente de ne pas consentir. Le pouvoir, privé d'obéissance, se trouve sans prise."},
+];
+
+const CIT_GROUPES=[
+  ['theatre',"Pour un oui ou pour un non"],
+  ['idees',"Le Discours et la fable"],
+  ['parcours',"Les textes du parcours"],
+];
+
+/* ── mémorisation espacée ──────────────────────────────────────────────── */
+const CIT_PALIERS=[1,3,7,21,60];
+function litSRS(){try{return JSON.parse(localStorage.getItem('citations_srs')||'{}');}catch(e){return {};}}
+function ecritSRS(d){try{localStorage.setItem('citations_srs',JSON.stringify(d));}catch(e){}}
+function noteCitation(id,reussi){
+  const d=litSRS();
+  const e=d[id]||{p:0};
+  e.p=reussi?Math.min(e.p+1,CIT_PALIERS.length):0;
+  const j=new Date();j.setDate(j.getDate()+(reussi?CIT_PALIERS[Math.min(e.p,CIT_PALIERS.length)-1]:1));
+  e.du=cleJour(j);
+  d[id]=e;ecritSRS(d);
+  return e;
+}
+function statutCitation(id,d){
+  const e=(d||litSRS())[id];
+  if(!e||!e.p) return 'nouvelle';
+  if(e.du&&e.du<=cleJour()) return 'arevoir';
+  return e.p>=3?'acquise':'encours';
+}
+const CIT_STATUTS={nouvelle:['Nouvelle','var(--sky)'],arevoir:['À revoir','var(--coral)'],encours:['En cours','var(--yellow)'],acquise:['Acquise','var(--mint)']};
+
+/* ── comparaison souple (accents, casse, ponctuation) ──────────────────── */
+function normMot(x){
+  return String(x||'').toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g,'')
+    .replace(/[’']/g,"'")
+    .replace(/[^a-z0-9']/g,'');
+}
+function motsDe(t){return String(t).split(/\s+/).filter(Boolean);}
+const CIT_VIDES=new Set(['le','la','les','un','une','des','de','du','et','ou','a','au','aux','en','que','qui','ne','pas','ce','cela','il','on','je','tu','nous','vous','ils','se','sa','son','ses','est','sont','plus','pour','par','dans','sur','si','mais','donc','y','d','l','n','c','s','j','qu','me','te','lui','leur','tout','tous']);
+
+/* ── 1. LES FICHES ─────────────────────────────────────────────────────── */
+function CitFiches({corpus,srs}){
+  const [ouvert,setOuvert]=useState(null);
+  return(
+    <div style={{display:'flex',flexDirection:'column',gap:10}}>
+      {corpus.map(c=>{
+        const st=statutCitation(c.id,srs);
+        const [lbl,bg]=CIT_STATUTS[st];
+        const o=ouvert===c.id;
+        return(
+          <div key={c.id} className="b" style={{padding:0,overflow:'hidden'}}>
+            <button onClick={()=>setOuvert(o?null:c.id)} style={{width:'100%',textAlign:'left',padding:'14px 16px',background:'none',border:'none',cursor:'pointer',display:'flex',gap:12,alignItems:'flex-start'}}>
+              <span style={{flex:1,minWidth:0}}>
+                <span style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:15,lineHeight:1.5,display:'block'}}>« {c.t} »</span>
+                <span style={{fontSize:12,color:'var(--muted)',fontWeight:600,display:'block',marginTop:6}}>{c.qui} · <em>{c.ref}</em></span>
+              </span>
+              <span className="chip" style={{background:bg,flexShrink:0,fontSize:10.5}}>{lbl}</span>
+            </button>
+            {o&&(
+              <div className="fade" style={{padding:'0 16px 16px',borderTop:'2px dashed rgba(22,18,29,0.15)'}}>
+                <p style={{fontSize:12,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.08em',color:'var(--muted)',margin:'12px 0 6px'}}>Ce qu'elle sert à prouver</p>
+                <p style={{fontSize:14,lineHeight:1.6,margin:0}}>{c.prouve}</p>
+                <p style={{fontSize:13,lineHeight:1.5,margin:'10px 0 0',padding:'8px 12px',background:'var(--paper)',border:'2px solid var(--ink)',borderRadius:12}}><strong>En un mot :</strong> {c.idee}</p>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ── 2. TEXTE À TROU ───────────────────────────────────────────────────── */
+function CitTrous({corpus,onNote}){
+  const pool=corpus.filter(c=>c.trou!==false);
+  const [niv,setNiv]=useState(null);
+  const [file,setFile]=useState([]);
+  const [i,setI]=useState(0);
+  const [saisies,setSaisies]=useState({});
+  const [verifie,setVerifie]=useState(false);
+  const [score,setScore]=useState({bon:0,total:0});
+
+  const c=file[i];
+  const mots=c?motsDe(c.t):[];
+  // quels mots masquer : les mots pleins, répartis dans la citation
+  const cibles=React.useMemo(()=>{
+    if(!c)return [];
+    const cand=mots.map((m,k)=>[m,k]).filter(([m])=>{const n=normMot(m);return n.length>=4&&!CIT_VIDES.has(n);});
+    if(!cand.length)return [];
+    const part=niv==='1'?Math.min(1,cand.length):niv==='2'?Math.min(3,cand.length):Math.ceil(cand.length*0.6);
+    const pas=cand.length/part;
+    const out=[];
+    for(let k=0;k<part;k++) out.push(cand[Math.floor(k*pas)][1]);
+    return [...new Set(out)];
+  },[c&&c.id,niv]);
+
+  const lancer=nv=>{
+    const sh=[...pool].sort(()=>Math.random()-0.5).slice(0,8);
+    setNiv(nv);setFile(sh);setI(0);setSaisies({});setVerifie(false);setScore({bon:0,total:0});
+  };
+  const bonMot=k=>normMot(saisies[k])===normMot(mots[k]);
+  const toutBon=cibles.every(bonMot);
+  const valider=()=>{
+    setVerifie(true);
+    setScore(s=>({bon:s.bon+(toutBon?1:0),total:s.total+1}));
+    onNote&&onNote(c.id,toutBon);
+  };
+  const suivant=()=>{if(i+1>=file.length){setNiv(null);}else{setI(i+1);setSaisies({});setVerifie(false);}};
+
+  if(!niv) return(
+    <div className="b" style={{background:'var(--sky)',textAlign:'center',padding:'2rem 1.25rem'}}>
+      <div style={{fontSize:44}}>🫥</div>
+      <h3 style={{fontSize:'clamp(26px,5vw,36px)',margin:'8px 0'}}>Texte à trou</h3>
+      <p style={{maxWidth:480,margin:'0 auto',fontSize:15,lineHeight:1.6}}>Des mots disparaissent de la citation : à toi de les retrouver. Les accents et les majuscules ne comptent pas. Huit citations par série.</p>
+      {score.total>0&&<p style={{fontSize:14,fontWeight:700,marginTop:12}}>Série terminée : {score.bon}/{score.total} citations exactes.</p>}
+      <div style={{display:'flex',gap:10,justifyContent:'center',flexWrap:'wrap',marginTop:18}}>
+        <button onClick={()=>lancer('1')} style={{...s.btn,padding:'12px 18px'}}>1 mot</button>
+        <button onClick={()=>lancer('2')} style={{...s.btn,padding:'12px 18px'}}>3 mots</button>
+        <button onClick={()=>lancer('3')} style={{...s.btn,padding:'12px 18px',background:'var(--ink)',color:'#fff'}}>La moitié</button>
+      </div>
+    </div>
+  );
+
+  return(
+    <div>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:8,flexWrap:'wrap'}}>
+        <span className="chip" style={{background:'var(--yellow)'}}>Citation {i+1}/{file.length} · {score.bon} exactes</span>
+        <button onClick={()=>setNiv(null)} style={{...s.btn,fontSize:12}}>Changer de niveau</button>
+      </div>
+      <div className="b" style={{background:'var(--surface)'}}>
+        <span className="kicker">{c.qui} · <em>{c.ref}</em></span>
+        <p style={{fontFamily:'var(--serif)',fontSize:17,lineHeight:2.1,margin:'14px 0 0'}}>
+          «{' '}
+          {mots.map((m,k)=>{
+            if(!cibles.includes(k)) return <span key={k}>{m}{' '}</span>;
+            const ok=bonMot(k);
+            return(
+              <input key={k} value={saisies[k]||''} disabled={verifie}
+                onChange={e=>setSaisies(v=>({...v,[k]:e.target.value}))}
+                onKeyDown={e=>{if(e.key==='Enter'&&!verifie)valider();}}
+                placeholder={'·'.repeat(Math.min(normMot(m).length,10))}
+                style={{width:Math.max(70,m.length*11),padding:'2px 7px',margin:'0 3px',fontFamily:'var(--serif)',fontSize:16,fontStyle:'italic',
+                  border:'2px solid var(--ink)',borderRadius:8,textAlign:'center',
+                  background:verifie?(ok?'var(--mint)':'#ffd0c6'):'#fff'}}/>
+            );
+          })}
+          »
+        </p>
+        {verifie&&!toutBon&&(
+          <p className="fade" style={{marginTop:14,padding:'10px 14px',background:'var(--paper)',border:'2px solid var(--ink)',borderRadius:12,fontFamily:'var(--serif)',fontStyle:'italic',fontSize:15,lineHeight:1.6}}>« {c.t} »</p>
+        )}
+        {verifie&&(
+          <p className="fade" style={{fontSize:13.5,lineHeight:1.6,marginTop:12}}><strong>{toutBon?'✅ Exact.':'❌ Pas tout à fait.'}</strong> {c.idee}.</p>
+        )}
+        <button onClick={verifie?suivant:valider} style={{...s.btn,marginTop:16,width:'100%',padding:'12px',fontSize:15,background:'var(--violet)',color:'#fff'}}>
+          {verifie?(i+1>=file.length?'Terminer la série':'Citation suivante →'):'Vérifier'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ── 3. DE MÉMOIRE ─────────────────────────────────────────────────────── */
+function CitMemoire({corpus,onNote}){
+  const [file,setFile]=useState(null);
+  const [i,setI]=useState(0);
+  const [txt,setTxt]=useState('');
+  const [montre,setMontre]=useState(false);
+  const [bilan,setBilan]=useState({su:0,total:0});
+
+  const lancer=()=>{setFile([...corpus].sort(()=>Math.random()-0.5).slice(0,6));setI(0);setTxt('');setMontre(false);setBilan({su:0,total:0});};
+  const c=file&&file[i];
+
+  const juger=su=>{
+    onNote&&onNote(c.id,su);
+    setBilan(b=>({su:b.su+(su?1:0),total:b.total+1}));
+    if(i+1>=file.length) setFile(null); else {setI(i+1);setTxt('');setMontre(false);}
+  };
+
+  // proximité indicative entre la saisie et le modèle
+  const proximite=()=>{
+    const a=motsDe(txt).map(normMot).filter(Boolean);
+    const b=motsDe(c.t).map(normMot).filter(Boolean);
+    if(!a.length||!b.length)return 0;
+    const reste=[...b];
+    let n=0;
+    a.forEach(m=>{const k=reste.indexOf(m);if(k>=0){n++;reste.splice(k,1);}});
+    return Math.round(100*n/b.length);
+  };
+
+  if(!file) return(
+    <div className="b" style={{background:'var(--lilac)',textAlign:'center',padding:'2rem 1.25rem'}}>
+      <div style={{fontSize:44}}>🧠</div>
+      <h3 style={{fontSize:'clamp(26px,5vw,36px)',margin:'8px 0'}}>De mémoire</h3>
+      <p style={{maxWidth:500,margin:'0 auto',fontSize:15,lineHeight:1.6}}>On te donne l'idée à prouver : écris la citation de mémoire, puis compare-toi au modèle. C'est l'exercice le plus exigeant, et de loin le plus efficace.</p>
+      {bilan.total>0&&<p style={{fontSize:14,fontWeight:700,marginTop:12}}>Série terminée : {bilan.su}/{bilan.total} citations sues.</p>}
+      <button onClick={lancer} style={{...s.btn,marginTop:18,padding:'12px 26px',fontSize:15,background:'var(--ink)',color:'#fff'}}>Commencer →</button>
+    </div>
+  );
+
+  const pr=montre?proximite():0;
+  return(
+    <div>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:8,flexWrap:'wrap'}}>
+        <span className="chip" style={{background:'var(--yellow)'}}>Citation {i+1}/{file.length}</span>
+        <button onClick={()=>setFile(null)} style={{...s.btn,fontSize:12}}>Arrêter</button>
+      </div>
+      <div className="b" style={{background:'var(--surface)'}}>
+        <span className="kicker" style={{background:'var(--lilac)'}}>L'idée à prouver</span>
+        <p style={{fontSize:17,lineHeight:1.5,fontWeight:600,margin:'12px 0 4px'}}>{c.idee}</p>
+        <p style={{fontSize:12.5,color:'var(--muted)',fontWeight:600,margin:0}}>{c.qui} · <em>{c.ref}</em></p>
+        <textarea value={txt} onChange={e=>setTxt(e.target.value)} disabled={montre}
+          placeholder="Écris la citation de mémoire…"
+          style={{width:'100%',minHeight:90,marginTop:14,padding:'12px 14px',fontFamily:'var(--serif)',fontStyle:'italic',fontSize:15,lineHeight:1.6,
+            border:'2px solid var(--ink)',borderRadius:14,background:'#fff',resize:'vertical',boxSizing:'border-box'}}/>
+        {!montre
+          ?<button onClick={()=>setMontre(true)} style={{...s.btn,marginTop:12,width:'100%',padding:'12px',fontSize:15,background:'var(--violet)',color:'#fff'}}>Voir la citation</button>
+          :(
+          <div className="fade">
+            <div style={{marginTop:14,padding:'12px 14px',background:'var(--paper)',border:'2px solid var(--ink)',borderRadius:14}}>
+              <span className="kicker">Le modèle</span>
+              <p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:16,lineHeight:1.6,margin:'8px 0 0'}}>« {c.t} »</p>
+            </div>
+            <p style={{fontSize:13,color:'var(--muted)',fontWeight:600,margin:'10px 0 0'}}>Tu as retrouvé environ {pr} % des mots.</p>
+            <p style={{fontSize:13.5,lineHeight:1.6,margin:'8px 0 0'}}>{c.prouve}</p>
+            <p style={{...s.label,marginTop:16}}>Comment ça s'est passé ?</p>
+            <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+              <button onClick={()=>juger(true)} style={{...s.btn,background:'var(--mint)'}}>✅ Je la savais</button>
+              <button onClick={()=>juger(false)} style={{...s.btn,background:'var(--yellow)'}}>🤔 Presque</button>
+              <button onClick={()=>juger(false)} style={{...s.btn,background:'var(--coral)',color:'#fff'}}>❌ À revoir</button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ── LE MODULE ─────────────────────────────────────────────────────────── */
+function CitationsModule(){
+  const [mode,setMode]=useState('fiches');
+  const [filtre,setFiltre]=useState('tout');
+  const [srs,setSrs]=useState(()=>litSRS());
+  const onNote=(id,ok)=>{noteCitation(id,ok);setSrs(litSRS());};
+
+  const corpus=filtre==='tout'?CITATIONS
+    :filtre==='arevoir'?CITATIONS.filter(c=>{const st=statutCitation(c.id,srs);return st==='arevoir'||st==='nouvelle';})
+    :CITATIONS.filter(c=>c.objet===filtre);
+
+  const nb=st=>CITATIONS.filter(c=>statutCitation(c.id,srs)===st).length;
+  const MODES=[['fiches','📖 Les fiches'],['trous','🫥 Texte à trou'],['memoire','🧠 De mémoire']];
+  const FILTRES=[['tout','Toutes ('+CITATIONS.length+')'],['arevoir','À revoir ('+(nb('nouvelle')+nb('arevoir'))+')'],...CIT_GROUPES.map(([k,l])=>[k,l])];
+
+  return(
+    <div>
+      <div className="b" style={{background:'var(--pink)',marginBottom:'1.25rem'}}>
+        <span className="kicker">{CITATIONS.length} citations · {nb('acquise')} acquises</span>
+        <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>Réviser les citations</h2>
+        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:660}}>Peu de citations, mais sues par cœur et surtout bien rangées : chacune est classée par <strong>ce qu'elle sert à prouver</strong>. Lis la fiche, puis entraîne-toi à la restituer — c'est l'effort de rappel qui fixe la mémoire, pas la relecture. Le site te repropose de lui-même celles qui arrivent à échéance.</p>
+      </div>
+      <div style={s.tabbar}>
+        {MODES.map(([k,l])=><button key={k} style={s.tab(mode===k)} onClick={()=>setMode(k)}>{l}</button>)}
+      </div>
+      <div style={{display:'flex',gap:6,flexWrap:'wrap',marginBottom:'1.1rem'}}>
+        {FILTRES.map(([k,l])=><button key={k} onClick={()=>setFiltre(k)} style={s.lvl(filtre===k,'var(--violet)')}>{l}</button>)}
+      </div>
+      {corpus.length===0
+        ?<div className="b" style={{background:'var(--mint)',textAlign:'center',padding:'2rem'}}>
+           <p style={{fontSize:16,fontWeight:700,margin:0}}>Rien à revoir aujourd'hui 🎉</p>
+           <p style={{fontSize:14,margin:'8px 0 0'}}>Reviens demain, ou choisis une autre sélection.</p>
+         </div>
+        :mode==='fiches'?<CitFiches corpus={corpus} srs={srs}/>
+        :mode==='trous'?<CitTrous key={filtre} corpus={corpus} onNote={onNote}/>
+        :<CitMemoire key={filtre} corpus={corpus} onNote={onNote}/>}
+    </div>
+  );
+}
+
 const OUTILS=[
   {id:'entretien',ico:'🎡',titre:'Entretien',desc:'La roue des questions du jury',bg:'var(--yellow)'},
   {id:'methode',ico:'📐',titre:'Méthode',desc:"L'oral, le commentaire et la dissertation",bg:'var(--sky)'},
@@ -3899,7 +4943,8 @@ const OUTILS=[
   {id:'grammaire',ico:'📌',titre:'Grammaire',desc:'Fiches et quiz pour la question de grammaire',bg:'var(--pink)'},
   {id:'els',ico:'🔎',titre:'Explications linéaires',desc:"Les EL, l'atelier, les cartes flash et le tirage au sort",bg:'var(--lilac)'},
   {id:'mouvements',ico:'📜',titre:'Mouvements',desc:'Les 13 mouvements littéraires',bg:'var(--mint)'},
-  {id:'dissert',ico:'📝',titre:'Dissertation',desc:'Générateur de sujets',bg:'var(--blue)'},
+  {id:'dissert',ico:'📝',titre:'Dissertation',desc:'Générateur de sujets et plans à remettre dans l\'ordre',bg:'var(--blue)'},
+  {id:'citations',ico:'💬',titre:'Citations',desc:'Fiches, texte à trou et restitution de mémoire',bg:'var(--pink)'},
 ];
 
 function Beckett({compact}){
@@ -3930,12 +4975,9 @@ function App(){
   const home=()=>{setView('home');setCur(null);window.scrollTo(0,0);};
   const go=v=>{setView(v);window.scrollTo(0,0);};
   const openObjet=(o,tab,game)=>{setCur(o);setStartTab(tab||'cours');setStartGame(game||null);setView('objet');window.scrollTo(0,0);};
-  const o=OBJETS[0];
-  const info=OBJETS_INFO[o.id];
-  let prog={n1:false,n2:false,n3:false};
-  try{const p=JSON.parse(localStorage.getItem('quiz_progress')||'{}');if(p[o.id])prog={...prog,...p[o.id]};}catch(e){}
-  const done=[prog.n1,prog.n2,prog.n3].filter(Boolean).length;
   const stop=f=>e=>{e.stopPropagation();f();};
+  let progAll={};
+  try{progAll=JSON.parse(localStorage.getItem('quiz_progress')||'{}');}catch(e){}
   return(
     <div style={{maxWidth:1000,margin:'0 auto',padding:'1rem 1rem 6rem'}}>
       <nav style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,marginBottom:view==='home'?'1.5rem':'1.25rem'}}>
@@ -3963,19 +5005,26 @@ function App(){
           </header>
 
           <div className="bento">
-            <div className="b click span-4" onClick={()=>openObjet(o)} style={{background:'var(--violet)',color:'#fff',display:'flex',flexDirection:'column',gap:14}}>
-              <div className="deco" aria-hidden="true" style={{position:'absolute',right:-70,top:-70,width:170,height:170,borderRadius:'50%',background:'var(--pink)',border:'2px solid var(--ink)'}}/>
+            {OBJETS.map((o,oi)=>{
+              const info=OBJETS_INFO[o.id];
+              const prog={n1:false,n2:false,n3:false,...(progAll[o.id]||{})};
+              const done=[prog.n1,prog.n2,prog.n3].filter(Boolean).length;
+              const Avatar=o.id==='idees'?LaBoetieAvatar:SarrauteAvatar;
+              const nom=o.id==='idees'?'La Boétie':'Sarraute';
+              return(
+            <div key={o.id} className="b click span-3" onClick={()=>openObjet(o)} style={{background:o.c,color:'#fff',display:'flex',flexDirection:'column',gap:14}}>
+              <div className="deco" aria-hidden="true" style={{position:'absolute',right:-70,top:-70,width:170,height:170,borderRadius:'50%',background:oi===0?'var(--pink)':'var(--sky)',border:'2px solid var(--ink)'}}/>
               <div className="deco" aria-hidden="true" style={{position:'absolute',right:22,top:92,width:30,height:30,borderRadius:'50%',background:'var(--yellow)',border:'2px solid var(--ink)'}}/>
-              <span className="kicker" style={{color:'var(--ink)',background:'var(--yellow)',alignSelf:'flex-start',position:'relative'}}>L'œuvre du moment</span>
-              <div style={{display:'flex',gap:16,alignItems:'center',position:'relative',flexWrap:'wrap'}}>
-                <div style={{background:'#fff',border:'2px solid var(--ink)',borderRadius:'50%',padding:8,boxShadow:'3px 3px 0 var(--ink)'}}><SarrauteAvatar size={62}/></div>
-                <div style={{flex:'1 1 200px',minWidth:0}}>
-                  <h3 style={{fontSize:'clamp(30px,5vw,48px)',lineHeight:0.98,paddingRight:36}}>Pour un oui ou pour un non</h3>
-                  <p style={{fontSize:14.5,marginTop:8,opacity:0.92}}>{info.auteur} · {info.date}<br/><span style={{opacity:0.85}}>Parcours « {info.parcours} »</span></p>
+              <span className="kicker" style={{color:'var(--ink)',background:'var(--yellow)',alignSelf:'flex-start',position:'relative'}}>{o.label}</span>
+              <div style={{display:'flex',gap:14,alignItems:'center',position:'relative',flexWrap:'wrap'}}>
+                <div style={{background:'#fff',border:'2px solid var(--ink)',borderRadius:'50%',padding:8,boxShadow:'3px 3px 0 var(--ink)'}}><Avatar size={56}/></div>
+                <div style={{flex:'1 1 160px',minWidth:0}}>
+                  <h3 style={{fontSize:'clamp(26px,3.4vw,36px)',lineHeight:1,paddingRight:28,fontStyle:'italic'}}>{info.oeuvre}</h3>
+                  <p style={{fontSize:14,marginTop:8,opacity:0.92}}>{info.auteur} · {info.date}<br/><span style={{opacity:0.85}}>Parcours « {info.parcours} »</span></p>
                 </div>
               </div>
               <div style={{display:'flex',gap:6,flexWrap:'wrap',position:'relative'}}>
-                {[['cours','📖 Cours'],['jeux','🎮 Jeux'],['sarraute','💬 Parler à Sarraute'],['quiz','🎯 Quiz']].map(([k,t])=>(
+                {[['cours','📖 Cours'],['jeux','🎮 Jeux'],['parler','💬 Parler à '+nom],['quiz','🎯 Quiz']].map(([k,t])=>(
                   <button key={k} className="chip" onClick={stop(()=>openObjet(o,k))} style={{cursor:'pointer'}}>{t}</button>
                 ))}
                 <button className="chip" onClick={stop(()=>openEls('el'))} style={{cursor:'pointer',background:'var(--yellow)'}}>🔎 Explications linéaires →</button>
@@ -3992,6 +5041,8 @@ function App(){
                 </div>
               </div>
             </div>
+              );
+            })}
 
             <CarteRevisionAccueil onOpen={()=>go('revision')}/>
           </div>
@@ -4017,6 +5068,7 @@ function App(){
       {view==='els'&&<ExplicationsLineaires key={elsTab} startTab={elsTab} onBack={home}/>}
       {view==='mouvements'&&<MouvementsModule onBack={home}/>}
       {view==='dissert'&&<DissertGenerator onBack={home}/>}
+      {view==='citations'&&<CitationsModule/>}
       {view==='entretien'&&<Entretien/>}
       {view==='methode'&&<Methode/>}
       {view==='revision'&&<RevisionDuJour onBack={home}/>}
