@@ -6878,8 +6878,8 @@ function CarnetModule(){
       <div className="b" style={{background:'var(--surface)',marginTop:18}}>
         <span className="kicker" style={{background:'var(--t-rose)'}}>Séquence I · les lectures cursives</span>
         <ul style={{margin:'12px 0 0 18px',fontSize:13.5,lineHeight:1.9}}>
-          <li><em>Le Soleil et ses fleurs</em>, Rupi Kaur</li>
-          <li><em>Lait et Miel</em>, Rupi Kaur</li>
+          <li><em>le soleil et ses fleurs</em>, Rupi Kaur</li>
+          <li><em>lait et miel</em>, Rupi Kaur</li>
           <li><em>Les Ronces</em>, Cécile Coulon</li>
           <li><em>Bleu laguna</em>, Thomas Flahaut</li>
         </ul>
@@ -7036,11 +7036,11 @@ function AppSeconde({onRetour}){
   const go=v=>{setVue(v);window.scrollTo(0,0);};
   const ouvrir=g=>{setGenre(g);setVue('genre');window.scrollTo(0,0);};
   const OUTILS_2DE=[
-    {id:'mouvements',ico:'🗺',titre:'Mouvements littéraires',desc:"Les grands mouvements, leurs repères et leurs textes",bg:'var(--lilac)'},
-    {id:'procedes',ico:'🎨',titre:'Figures de style',desc:"La fiche, les cartes, le memory et le quiz",bg:'var(--coral)'},
-    {id:'syntaxe',ico:'🛠',titre:'Travailler sa syntaxe',desc:"Six exercices sur les textes de l'année",bg:'var(--sky)'},
-    {id:'commentaire',ico:'✍️',titre:'Le commentaire',desc:"La méthode en huit étapes, et six exercices",bg:'var(--violet)'},
-    {id:'carnet',ico:'📔',titre:'Mon carnet de lecture',desc:"Des questions pour t'aider à le remplir",bg:'var(--pink)'},
+    {id:'mouvements',ico:'🗺',titre:'Mouvements littéraires',desc:"Les grands mouvements, leurs repères et leurs textes",bg:'var(--t-lilas)'},
+    {id:'procedes',ico:'🎨',titre:'Figures de style',desc:"La fiche, les cartes, le memory et le quiz",bg:'var(--t-corail)'},
+    {id:'syntaxe',ico:'🛠',titre:'Travailler sa syntaxe',desc:"Six exercices sur les textes de l'année",bg:'var(--t-ciel)'},
+    {id:'commentaire',ico:'✍️',titre:'Le commentaire',desc:"La méthode en huit étapes, et six exercices",bg:'var(--t-sable)'},
+    {id:'carnet',ico:'📔',titre:'Mon carnet de lecture',desc:"Des questions pour t'aider à le remplir",bg:'var(--t-rose)'},
   ];
   return(
     <div style={{maxWidth:1000,margin:'0 auto',padding:'1rem 1rem 6rem'}}>
