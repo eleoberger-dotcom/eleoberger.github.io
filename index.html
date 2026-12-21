@@ -16,6 +16,10 @@
   --line:rgba(22,18,29,0.12);--line-strong:#16121d;
   --plum:#5b3cc4;--plum-deep:#2d1b69;--plum-soft:#ece6ff;
   --violet:#6c4ce0;--yellow:#ffd23f;--mint:#9ee6b8;--coral:#ff7a59;--pink:#ffb3d1;--blue:#8fc4ff;--lilac:#d9ccff;--sky:#cfe6ff;
+  /* teintes douces des modules de seconde : pensées pour l'aplat plein, avec du texte sombre */
+  --t-rose:#f9d4de;--t-ciel:#cfe3f7;--t-lilas:#ddd3f5;--t-abricot:#fadfbb;
+  --t-menthe:#c8e8d6;--t-corail:#fbcdc0;--t-lagune:#c3e4e1;--t-sable:#f0e3c6;
+  --t-prune:#8d3a63;--t-nuit:#2d5a7b;
   --shadow:3px 3px 0 var(--ink);--shadow-lg:5px 5px 0 var(--ink);
   --display:"Bricolage Grotesque","Inter",sans-serif;
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
@@ -5251,8 +5255,8 @@ function CitationsModule(){
    ══════════════════════════════════════════════════════════════════════════ */
 
 const GENRES_2DE=[
-  {id:'poesie',label:"Poésie",c:'#b03a6e',ico:'🪶'},
-  {id:'theatre2',label:"Théâtre",c:'#1f5f8b',ico:'🎭'},
+  {id:'poesie',label:"Poésie",c:'var(--t-prune)',ico:'🪶'},
+  {id:'theatre2',label:"Théâtre",c:'var(--t-nuit)',ico:'🎭'},
 ];
 
 const FICHES_2DE={
@@ -6159,17 +6163,17 @@ function ExoImiter({onQuitter}){
 
 /* ── LE MODULE SYNTAXE ─────────────────────────────────────────────────── */
 const EXOS_SYNT=[
-  {id:'noyau',ico:'🎯',titre:"Trouver le noyau",bg:'var(--sky)',
+  {id:'noyau',ico:'🎯',titre:"Trouver le noyau",bg:'var(--t-ciel)',
    desc:"Le sujet et le verbe, dans des vers où l'ordre est bousculé. L'exercice à faire en premier si tu es perdu."},
-  {id:'ordre',ico:'🔀',titre:"Remettre en ordre",bg:'var(--yellow)',
+  {id:'ordre',ico:'🔀',titre:"Remettre en ordre",bg:'var(--t-abricot)',
    desc:"Un vers inversé, à remettre dans l'ordre de la prose. C'est le geste qui permet ensuite de comprendre n'importe quel texte."},
-  {id:'relier',ico:'🔗',titre:"Relier deux phrases",bg:'var(--lilac)',
+  {id:'relier',ico:'🔗',titre:"Relier deux phrases",bg:'var(--t-lilas)',
    desc:"Juxtaposer, coordonner, subordonner : trois façons de joindre deux idées, et trois sens différents."},
-  {id:'liaison',ico:'🧩',titre:"Le bon mot de liaison",bg:'var(--pink)',
+  {id:'liaison',ico:'🧩',titre:"Le bon mot de liaison",bg:'var(--t-rose)',
    desc:"Pronoms relatifs et connecteurs logiques, dans de vraies phrases de Marot, Du Bellay et Corneille."},
-  {id:'ponctuer',ico:'❓',titre:"Ponctuer",bg:'var(--coral)',
+  {id:'ponctuer',ico:'❓',titre:"Ponctuer",bg:'var(--t-corail)',
    desc:"La ponctuation a disparu : à toi de la remettre. On découvre que ponctuer, c'est déjà interpréter."},
-  {id:'imiter',ico:'✍️',titre:"Imiter une phrase",bg:'var(--mint)',
+  {id:'imiter',ico:'✍️',titre:"Imiter une phrase",bg:'var(--t-menthe)',
    desc:"Écrire la sienne sur le patron d'un vers. Le versant productif : c'est en construisant qu'on comprend la construction."},
 ];
 
@@ -6315,19 +6319,19 @@ function ExoRemettre({data,kicker,fond,consigne,onQuitter}){
 }
 
 const EXOS_COMM=[
-  {id:'fiches',ico:'📐',titre:"La méthode, étape par étape",bg:'var(--yellow)',
+  {id:'fiches',ico:'📐',titre:"La méthode, étape par étape",bg:'var(--t-sable)',
    desc:"Les huit étapes de l'analyse : situer, l'énonciation, le lexique, la syntaxe, les verbes, puis ce qui change selon le genre."},
-  {id:'paraphrase',ico:'🔎',titre:"Paraphrase ou analyse ?",bg:'var(--coral)',
+  {id:'paraphrase',ico:'🔎',titre:"Paraphrase ou analyse ?",bg:'var(--t-corail)',
    desc:"L'erreur numéro un du commentaire. Dix phrases : laquelle redit le texte, laquelle l'explique ?"},
-  {id:'procede',ico:'🏷',titre:"Nommer le procédé",bg:'var(--sky)',
+  {id:'procede',ico:'🏷',titre:"Nommer le procédé",bg:'var(--t-ciel)',
    desc:"Une citation des textes de l'année : comment s'appelle ce qui s'y passe ?"},
-  {id:'interpret',ico:'💡',titre:"Trouver l'interprétation",bg:'var(--mint)',
+  {id:'interpret',ico:'💡',titre:"Trouver l'interprétation",bg:'var(--t-menthe)',
    desc:"La citation et le procédé te sont donnés. Reste le plus difficile et le plus payant : dire ce que ça produit."},
-  {id:'axe',ico:'🗂',titre:"Ranger dans le bon axe",bg:'var(--pink)',
+  {id:'axe',ico:'🗂',titre:"Ranger dans le bon axe",bg:'var(--t-rose)',
    desc:"Une remarque, deux axes possibles. Apprendre à classer ses analyses avant de rédiger."},
-  {id:'paragraphe',ico:'📝',titre:"Le paragraphe dans l'ordre",bg:'var(--lilac)',
+  {id:'paragraphe',ico:'📝',titre:"Le paragraphe dans l'ordre",bg:'var(--t-lilas)',
    desc:"Idée directrice, citation, procédé, interprétation, conclusion : remets un vrai paragraphe dans l'ordre."},
-  {id:'intro',ico:'🚪',titre:"L'introduction dans l'ordre",bg:'#ffe1d6',
+  {id:'intro',ico:'🚪',titre:"L'introduction dans l'ordre",bg:'var(--t-lagune)',
    desc:"Accroche, présentation, situation de l'extrait, problématique, annonce du plan."},
 ];
 
@@ -6586,28 +6590,38 @@ function VocabModule({liste,c}){
    soi-même de la poésie », et de la fiche « Carnet de lecture et d'écriture ».
    Les réponses restent dans le navigateur de l'élève.
    ══════════════════════════════════════════════════════════════════════════ */
+const CARNET_GENRES=[
+  {id:'poesie',ico:'🪶',label:"Un recueil de poésie"},
+  {id:'roman',ico:'📖',label:"Un roman"},
+  {id:'theatre',ico:'🎭',label:"Une pièce de théâtre"},
+];
+/* Dans les questions, « q » et « aide » peuvent être une chaîne (valable pour
+   les trois genres) ou un objet {poesie, roman, theatre}. « pour » limite une
+   question à certains genres. */
+function txtGenre(v,g){return typeof v==='string'?v:(v[g]||v.poesie);}
+
 const CARNET_SECTIONS=[
-  {id:'couv',ico:'🎨',titre:"La couverture",c:'var(--pink)',
+  {id:'couv',ico:'🎨',titre:"La couverture",c:'var(--t-rose)',
    intro:"Avant même d'ouvrir le livre, il dit déjà quelque chose.",
    q:[
-    {id:'c1',q:"Décris la couverture de ton recueil. Qu'annonce-t-elle du livre ?",
+    {id:'c1',q:"Décris la couverture de ton livre. Qu'annonce-t-elle de l'œuvre ?",
      aide:"Les couleurs, l'image, la typographie du titre. Et surtout : à quoi t'attends-tu en la regardant ?"},
-    {id:'c2',q:"Imagine ta propre couverture, celle qui te donnerait envie de lire ce recueil. Décris-la.",
+    {id:'c2',q:"Imagine ta propre couverture, celle qui te donnerait envie de lire ce livre. Décris-la.",
      aide:"Tu peux aussi la dessiner dans ton carnet. L'idée est de montrer ce que tu as retenu de l'œuvre."},
     {id:'c3',q:"Fais un nuage de mots à partir de la quatrième de couverture. Quels mots reviennent, lesquels t'intriguent ?",
      aide:"Note-les en vrac, puis entoure les trois qui te paraissent les plus importants."},
    ]},
-  {id:'repere',ico:'🧭',titre:"Se repérer dans l'œuvre",c:'var(--sky)',
+  {id:'repere',ico:'🧭',titre:"Se repérer dans l'œuvre",c:'var(--t-ciel)',
    intro:"Un recueil n'est pas un roman : il faut d'abord en reconnaître l'architecture.",
    q:[
-    {id:'r1',q:"Le recueil est-il divisé en sections ? Comment s'appellent-elles ?",
-     aide:"S'il y en a, les titres des sections sont souvent la meilleure porte d'entrée dans l'œuvre."},
-    {id:'r2',q:"Combien de poèmes contient-il ? Sont-ils longs, courts, réguliers ?",
+    {id:'r1',q:{poesie:"Le recueil est-il divisé en sections ? Comment s'appellent-elles ?",roman:"Le roman est-il divisé en parties, en chapitres ? Portent-ils des titres ?",theatre:"Combien la pièce compte-t-elle d'actes et de scènes ?"},
+     aide:{poesie:"S'il y en a, les titres des sections sont souvent la meilleure porte d'entrée dans l'œuvre.",roman:"Les titres de chapitres, quand il y en a, annoncent souvent la construction du roman.",theatre:"Regarde aussi la longueur de chaque acte : elle dit où se concentre l'action."}},
+    {id:'r2',pour:['poesie'],q:"Combien de poèmes le recueil contient-il ? Sont-ils longs, courts, réguliers ?",
      aide:"Un coup d'œil à la table des matières suffit."},
     {id:'r3',q:"Comment l'as-tu lu : d'une traite, par morceaux, au hasard ? Qu'est-ce que ça a changé ?",
      aide:"Le conseil de départ était de l'ouvrir au hasard pour s'en imprégner. Est-ce que ça a marché pour toi ?"},
    ]},
-  {id:'histoire',ico:'🏛',titre:"L'œuvre dans l'histoire",c:'var(--lilac)',
+  {id:'histoire',ico:'🏛',titre:"L'œuvre dans l'histoire",c:'var(--t-lilas)',
    intro:"Trois informations suffisent, à condition qu'elles soient justes et utiles.",
    q:[
     {id:'h1',q:"De quand date le recueil ? Que se passait-il à cette époque ?",
@@ -6617,44 +6631,44 @@ const CARNET_SECTIONS=[
     {id:'h3',q:"À quel mouvement littéraire peux-tu le rattacher ? À quoi le vois-tu ?",
      aide:"Si tu ne sais pas, dis-le, et explique plutôt à quoi le recueil te fait penser."},
    ]},
-  {id:'ton',ico:'🎭',titre:"Les tonalités et la forme",c:'var(--yellow)',
+  {id:'ton',ico:'🎭',titre:"Les tonalités et la forme",c:'var(--t-abricot)',
    intro:"Un registre se reconnaît à ce qu'il cherche à produire sur le lecteur.",
    q:[
-    {id:'t1',q:"Note un poème pour chaque tonalité que tu repères : lyrique, comique, tragique, satirique…",
-     aide:"Un titre ou un vers suffit pour chacune. Tu n'es pas obligé de toutes les trouver."},
-    {id:'t2',q:"Les poèmes sont-ils en vers réguliers, en vers libres, en prose ?",
-     aide:"Et si cela change d'un poème à l'autre : à quel moment, et pourquoi à ton avis ?"},
-    {id:'t3',q:"Reconnais-tu une forme fixe ? Un sonnet, un blason, une chanson ?",
+    {id:'t1',q:{poesie:"Note un poème pour chaque tonalité que tu repères : lyrique, comique, tragique, satirique…",roman:"Note un passage pour chaque tonalité que tu repères : lyrique, comique, tragique, satirique…",theatre:"Note une scène pour chaque tonalité que tu repères : comique, tragique, pathétique, satirique…"},
+     aide:"Une référence suffit pour chacune. Tu n'es pas obligé de toutes les trouver."},
+    {id:'t2',pour:['poesie','theatre'],q:{poesie:"Les poèmes sont-ils en vers réguliers, en vers libres, en prose ?",theatre:"La pièce est-elle en vers ou en prose ? Si elle est en vers, lesquels ?"},
+     aide:{poesie:"Et si cela change d'un poème à l'autre : à quel moment, et pourquoi à ton avis ?",theatre:"La tragédie classique est en alexandrins. Un écart est toujours significatif."}},
+    {id:'t3',pour:['poesie'],q:"Reconnais-tu une forme fixe ? Un sonnet, un blason, une chanson ?",
      aide:"Compte les vers et les strophes d'un poème qui revient souvent."},
    ]},
-  {id:'theme',ico:'💭',titre:"Les thèmes et le fond",c:'var(--mint)',
+  {id:'theme',ico:'💭',titre:"Les thèmes et le fond",c:'var(--t-menthe)',
    intro:"Ce que l'œuvre dit du monde, et ce que tu en penses.",
    q:[
-    {id:'f1',q:"Quels thèmes reviennent d'un poème à l'autre ?",
-     aide:"Deux ou trois suffisent, à condition de pouvoir citer un poème pour chacun."},
+    {id:'f1',q:{poesie:"Quels thèmes reviennent d'un poème à l'autre ?",roman:"Quels thèmes traversent le roman d'un bout à l'autre ?",theatre:"Quels thèmes reviennent d'une scène à l'autre ?"},
+     aide:"Deux ou trois suffisent, à condition de pouvoir citer un passage pour chacun."},
     {id:'f2',q:"L'œuvre a-t-elle une visée philosophique, esthétique, humoristique, politique ?",
      aide:"Plusieurs réponses sont possibles. Dis laquelle domine."},
     {id:'f3',q:"Partages-tu cette vision du monde, ou y es-tu au contraire tout à fait opposé ?",
      aide:"C'est une vraie question, pas une politesse. Un désaccord argumenté vaut mieux qu'un accord mou."},
    ]},
-  {id:'avis',ico:'⭐',titre:"Ton avis personnel",c:'var(--coral)',
+  {id:'avis',ico:'⭐',titre:"Ton avis personnel",c:'var(--t-corail)',
    intro:"La partie qui compte le plus. Aucune impression n'est illégitime ou inintéressante.",
    q:[
-    {id:'a1',q:"Quels points communs entre les poèmes qui t'ont paru faciles ou agréables à lire ? Qu'est-ce qui te plaît le plus quand tu lis un poème ?",
+    {id:'a1',q:{poesie:"Quels points communs entre les poèmes qui t'ont paru faciles ou agréables à lire ? Qu'est-ce qui te plaît le plus quand tu lis un poème ?",roman:"Quels points communs entre les passages qui t'ont paru faciles ou agréables à lire ? Qu'est-ce qui te plaît le plus quand tu lis un roman ?",theatre:"Quels points communs entre les scènes qui t'ont paru faciles ou agréables à lire ? Qu'est-ce qui te plaît le plus quand tu lis du théâtre ?"},
      aide:"Le rythme ? les images ? la brièveté ? le sujet ? Essaie d'être précis."},
     {id:'a2',q:"Et ceux qui t'ont déplu : peux-tu en dégager les caractéristiques ?",
      aide:"« Je n'ai pas aimé » n'est pas une réponse. « Je n'ai pas aimé parce que » en est une."},
-    {id:'a3',q:"Quelles difficultés rencontres-tu dans la lecture des poèmes ? Qu'est-ce qui te décourage parfois ?",
+    {id:'a3',q:{poesie:"Quelles difficultés rencontres-tu dans la lecture des poèmes ? Qu'est-ce qui te décourage parfois ?",roman:"Quelles difficultés rencontres-tu dans la lecture de ce roman ? Qu'est-ce qui te décourage parfois ?",theatre:"Quelles difficultés rencontres-tu dans la lecture d'une pièce ? Qu'est-ce qui te décourage parfois ?"},
      aide:"Sois honnête : c'est précisément ce qu'on te demande ici."},
-    {id:'a4',q:"Quels poèmes as-tu sautés ? Lesquels as-tu lus avec difficulté ? avec plaisir ? à voix haute ?",
-     aide:"Lire à voix haute change tout, surtout en poésie. Essaie, si ce n'est pas déjà fait."},
+    {id:'a4',q:{poesie:"Quels poèmes as-tu sautés ? Lesquels as-tu lus avec difficulté ? avec plaisir ? à voix haute ?",roman:"Quels passages as-tu sautés ? Lesquels as-tu lus avec difficulté ? avec plaisir ?",theatre:"Quelles scènes as-tu lues avec difficulté ? avec plaisir ? à voix haute ?"},
+     aide:"Lire à voix haute change tout. Essaie, si ce n'est pas déjà fait."},
     {id:'a5',q:"Relie une de tes émotions à un procédé : pourquoi as-tu ressenti cela ? La construction du texte ? le style ? la surprise ? la longueur du passage ?",
      aide:"C'est l'exercice le plus difficile, et celui qui prépare le mieux l'oral : passer de l'impression à son explication."},
-    {id:'a6',q:"Quel poème t'a marqué, et pourquoi ?",
+    {id:'a6',q:{poesie:"Quel poème t'a marqué, et pourquoi ?",roman:"Quel passage t'a marqué, et pourquoi ?",theatre:"Quelle scène t'a marqué, et pourquoi ?"},
      aide:"Question classique le jour du bac. Prépare une réponse que tu pourras tenir deux minutes."},
-    {id:'a7',q:"Quel autre titre imaginerais-tu pour ce recueil ?",
-     aide:"Autre question d'entretien. Elle teste si tu as saisi l'unité du recueil."},
-    {id:'a8',q:"Quelle musique, quelle peinture, quelle œuvre d'art associerais-tu à ce recueil ? Explique pourquoi.",
+    {id:'a7',q:"Quel autre titre imaginerais-tu pour cette œuvre ?",
+     aide:"Autre question d'entretien. Elle teste si tu as saisi l'unité de l'œuvre."},
+    {id:'a8',q:"Quelle musique, quelle peinture, quelle œuvre d'art associerais-tu à cette œuvre ? Explique pourquoi.",
      aide:"Le pourquoi compte plus que le choix. C'est là que tu montres ta lecture."},
     {id:'a9',q:"Note trois citations que tu pourras apprendre par cœur.",
      aide:"Courtes. Une citation qu'on ne peut pas restituer exactement ne sert à rien."},
@@ -6662,7 +6676,7 @@ const CARNET_SECTIONS=[
 ];
 
 const CARNET_BAC={
-  id:'bac',ico:'🎤',titre:"Les questions du jury",c:'var(--sky)',
+  id:'bac',ico:'🎤',titre:"Les questions du jury",c:'var(--t-lagune)',
   intro:"Celles qu'on pose vraiment à l'entretien. Les travailler maintenant, c'est s'avancer de deux ans.",
   q:[
     {id:'b1',q:"Qu'avez-vous ressenti en lisant cette œuvre ? Pourquoi ?",
@@ -6679,7 +6693,7 @@ const CARNET_BAC={
      aide:"Demande-toi ce que le titre annonce, et s'il tient sa promesse."},
     {id:'b7',q:"Vous a-t-il semblé facile d'entrer dans l'œuvre ? Pourquoi ?",
      aide:"La difficulté est une réponse légitime, à condition d'en expliquer la cause."},
-    {id:'b8',q:"Quels passages avez-vous trouvés les plus intéressants, et pourquoi ?",
+    {id:'b8',q:{poesie:"Quels poèmes avez-vous trouvés les plus intéressants, et pourquoi ?",roman:"Quels passages avez-vous trouvés les plus intéressants, et pourquoi ?",theatre:"Quelles scènes avez-vous trouvées les plus intéressantes, et pourquoi ?"},
      aide:"Deux suffisent, mais sache les retrouver dans le livre."},
     {id:'b9',q:"Êtes-vous d'accord avec les idées défendues par l'auteur ? Pourquoi ?",
      aide:"Un désaccord argumenté fait toujours meilleure impression qu'un accord vague."},
@@ -6703,8 +6717,8 @@ const CARNET_BAC={
   ]};
 
 const CARNET_ECRITURE={
-  id:'ecriture',ico:'✍️',titre:"La partie écriture",c:'#ffe1d6',
-  intro:"Trois productions à faire figurer dans le carnet. Tu peux les préparer ici.",
+  id:'ecriture',ico:'✍️',titre:"La partie écriture",c:'var(--t-sable)',pour:['poesie'],
+  intro:"Trois productions à faire figurer dans le carnet de poésie. Tu peux les préparer ici.",
   q:[
     {id:'e1',q:"Ta définition de la poésie.",
      aide:"La tienne, pas celle du dictionnaire. Tu peux la formuler comme une phrase, une liste, un poème."},
@@ -6741,27 +6755,27 @@ function Confettis(){
 }
 
 /* ── une section ────────────────────────────────────────────────────────── */
-function CarnetSection({sec,rep,onRep,onQuitter}){
+function CarnetSection({sec,rep,onRep,onQuitter,genre,questions}){
   const [i,setI]=useState(0);
   const [aide,setAide]=useState(false);
-  const q=sec.q[i];
-  const faits=sec.q.filter(x=>(rep[x.id]||'').trim()).length;
+  const q=questions[Math.min(i,questions.length-1)];
+  const faits=questions.filter(x=>(rep[x.id]||'').trim()).length;
   return(
     <div>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:8,flexWrap:'wrap'}}>
-        <span className="chip" style={{background:'var(--yellow)'}}>{sec.ico} {faits}/{sec.q.length} répondues</span>
+        <span className="chip" style={{background:'var(--yellow)'}}>{sec.ico} {faits}/{questions.length} répondues</span>
         <button onClick={onQuitter} style={{...s.btn,fontSize:12}}>← Le carnet</button>
       </div>
       <div key={q.id} className="carte-in b" style={{background:sec.c}}>
-        <span className="kicker">{sec.titre} · question {i+1} sur {sec.q.length}</span>
-        <p style={{fontSize:'clamp(17px,2.6vw,21px)',lineHeight:1.45,fontWeight:600,margin:'12px 0 0'}}>{q.q}</p>
+        <span className="kicker">{sec.titre} · question {i+1} sur {questions.length}</span>
+        <p style={{fontSize:'clamp(17px,2.6vw,21px)',lineHeight:1.45,fontWeight:600,margin:'12px 0 0'}}>{txtGenre(q.q,genre)}</p>
         {sec.conseils&&i===0&&(
           <ul style={{margin:'12px 0 0 18px',fontSize:13,lineHeight:1.7,opacity:0.9}}>
             {sec.conseils.map(c=><li key={c}>{c}</li>)}
           </ul>
         )}
         <button onClick={()=>setAide(a=>!a)} style={{...s.btn,fontSize:12.5,marginTop:12}}>{aide?'Masquer le coup de pouce':'💡 Un coup de pouce'}</button>
-        {aide&&<p className="fade" style={{fontSize:13.5,lineHeight:1.6,margin:'10px 0 0',padding:'10px 13px',background:'rgba(255,255,255,0.75)',border:'2px solid var(--ink)',borderRadius:12}}>{q.aide}</p>}
+        {aide&&<p className="fade" style={{fontSize:13.5,lineHeight:1.6,margin:'10px 0 0',padding:'10px 13px',background:'rgba(255,255,255,0.75)',border:'2px solid var(--ink)',borderRadius:12}}>{txtGenre(q.aide,genre)}</p>}
         <textarea value={rep[q.id]||''} onChange={e=>onRep(q.id,e.target.value)}
           placeholder="Écris ici, puis recopie dans ton carnet…"
           style={{width:'100%',minHeight:120,marginTop:14,padding:'12px 14px',fontFamily:'var(--serif)',fontSize:15,lineHeight:1.65,
@@ -6769,7 +6783,7 @@ function CarnetSection({sec,rep,onRep,onQuitter}){
         <div style={{display:'flex',gap:8,justifyContent:'space-between',marginTop:14,flexWrap:'wrap'}}>
           <button onClick={()=>{setI(Math.max(0,i-1));setAide(false);}} disabled={i===0}
             style={{...s.btn,opacity:i===0?0.4:1}}>← Précédente</button>
-          {i+1<sec.q.length
+          {i+1<questions.length
             ?<button onClick={()=>{setI(i+1);setAide(false);}} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>Suivante →</button>
             :<button onClick={onQuitter} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>Terminer cette partie ✓</button>}
         </div>
@@ -6779,11 +6793,11 @@ function CarnetSection({sec,rep,onRep,onQuitter}){
 }
 
 /* ── le carnet assemblé ─────────────────────────────────────────────────── */
-function CarnetBilan({rep,onQuitter}){
+function CarnetBilan({rep,onQuitter,genre,sections}){
   const [copie,setCopie]=useState(false);
-  const toutes=[...CARNET_SECTIONS,CARNET_BAC,CARNET_ECRITURE];
+  const toutes=sections;
   const texte=toutes.map(sec=>{
-    const l=sec.q.filter(q=>(rep[q.id]||'').trim()).map(q=>"— "+q.q+"\n"+rep[q.id].trim());
+    const l=sec.q.filter(q=>(rep[q.id]||'').trim()).map(q=>"— "+txtGenre(q.q,genre)+"\n"+rep[q.id].trim());
     return l.length?sec.titre.toUpperCase()+"\n\n"+l.join("\n\n"):null;
   }).filter(Boolean).join("\n\n\n");
   const copier=()=>{
@@ -6812,7 +6826,7 @@ function CarnetBilan({rep,onQuitter}){
                 <span className="kicker" style={{background:sec.c}}>{sec.ico} {sec.titre}</span>
                 {l.map(q=>(
                   <div key={q.id} style={{marginTop:14}}>
-                    <p style={{fontSize:13,fontWeight:700,color:'var(--muted)',margin:0,lineHeight:1.45}}>{q.q}</p>
+                    <p style={{fontSize:13,fontWeight:700,color:'var(--muted)',margin:0,lineHeight:1.45}}>{txtGenre(q.q,genre)}</p>
                     <p style={{fontFamily:'var(--serif)',fontSize:15,lineHeight:1.7,margin:'6px 0 0',whiteSpace:'pre-wrap'}}>{rep[q.id]}</p>
                   </div>
                 ))}
@@ -6829,22 +6843,52 @@ function CarnetModule(){
   const [rep,setRep]=useState(litCarnet);
   const [vue,setVue]=useState('accueil');
   const [secousse,setSecousse]=useState(false);
-  const toutes=[...CARNET_SECTIONS,CARNET_BAC,CARNET_ECRITURE];
-  const total=toutes.reduce((a,s)=>a+s.q.length,0);
-  const faits=toutes.reduce((a,s)=>a+s.q.filter(q=>(rep[q.id]||'').trim()).length,0);
-  const pct=Math.round(100*faits/total);
+  const [genre,setGenre]=useState(()=>{try{return localStorage.getItem('carnet_genre')||null;}catch(e){return null;}});
+  const choisir=g=>{setGenre(g);try{localStorage.setItem('carnet_genre',g);}catch(e){}};
+
+  // on ne garde que les parties et les questions qui valent pour le genre lu
+  const brutes=[...CARNET_SECTIONS,CARNET_BAC,CARNET_ECRITURE];
+  const sections=brutes
+    .filter(s=>!s.pour||s.pour.includes(genre))
+    .map(s=>({...s,q:s.q.filter(q=>!q.pour||q.pour.includes(genre))}))
+    .filter(s=>s.q.length);
+  const total=sections.reduce((a,s)=>a+s.q.length,0);
+  const faits=sections.reduce((a,s)=>a+s.q.filter(q=>(rep[q.id]||'').trim()).length,0);
+  const pct=total?Math.round(100*faits/total):0;
   const onRep=(id,v)=>{const d={...rep,[id]:v};setRep(d);ecritCarnet(d);};
+  const gInfo=CARNET_GENRES.find(g=>g.id===genre);
+
+  // ── d'abord : qu'est-ce que tu lis ? ──────────────────────────────────
+  if(!genre) return(
+    <div>
+      <div className="b" style={{background:'var(--violet)',color:'#fff',marginBottom:'1.25rem'}}>
+        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>📔 Carnet de lecture</span>
+        <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>Qu'est-ce que tu lis ?</h2>
+        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:620}}>Les questions ne sont pas les mêmes selon ce que tu as choisi : on ne lit pas un recueil de poèmes comme un roman. Dis-le, et je n'affiche que celles qui te concernent.</p>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:14}}>
+        {CARNET_GENRES.map((g,k)=>(
+          <button key={g.id} className="b carte-in" onClick={()=>choisir(g.id)}
+            style={{background:['var(--t-rose)','var(--t-ciel)','var(--t-lagune)'][k],cursor:'pointer',textAlign:'left',display:'flex',flexDirection:'column',gap:8,animationDelay:(k*0.07)+'s'}}>
+            <span style={{fontSize:36}}>{g.ico}</span>
+            <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:22,lineHeight:1.15}}>{g.label}</span>
+          </button>
+        ))}
+      </div>
+      <p style={{fontSize:13,color:'var(--muted)',marginTop:16,lineHeight:1.6}}>Cette année, pour la séquence I, c'est un recueil de poésie choisi au CDI.</p>
+    </div>
+  );
 
   const auHasard=()=>{
-    const vides=toutes.flatMap(s=>s.q.filter(q=>!(rep[q.id]||'').trim()).map(q=>s.id));
-    const pool=vides.length?vides:toutes.map(s=>s.id);
+    const vides=sections.flatMap(s=>s.q.filter(q=>!(rep[q.id]||'').trim()).map(q=>s.id));
+    const pool=vides.length?vides:sections.map(s=>s.id);
     setSecousse(true);
     setTimeout(()=>{setSecousse(false);setVue(pool[Math.floor(Math.random()*pool.length)]);},550);
   };
 
-  const sec=toutes.find(s=>s.id===vue);
-  if(sec) return <CarnetSection sec={sec} rep={rep} onRep={onRep} onQuitter={()=>setVue('accueil')}/>;
-  if(vue==='bilan') return <CarnetBilan rep={rep} onQuitter={()=>setVue('accueil')}/>;
+  const sec=sections.find(s=>s.id===vue);
+  if(sec) return <CarnetSection sec={sec} questions={sec.q} genre={genre} rep={rep} onRep={onRep} onQuitter={()=>setVue('accueil')}/>;
+  if(vue==='bilan') return <CarnetBilan rep={rep} genre={genre} sections={sections} onQuitter={()=>setVue('accueil')}/>;
 
   return(
     <div style={{position:'relative'}}>
@@ -6859,6 +6903,10 @@ function CarnetModule(){
         </div>
         <p style={{fontSize:13,fontWeight:700,margin:'10px 0 0'}}>{faits} question{faits>1?'s':''} sur {total}{pct===100?" — carnet complet ! 🎉":""}</p>
       </div>
+      <div style={{display:'flex',alignItems:'center',gap:10,flexWrap:'wrap',marginBottom:'1.1rem'}}>
+        <span className="chip" style={{background:'var(--t-lagune)'}}>{gInfo.ico} {gInfo.label}</span>
+        <button onClick={()=>setGenre(null)} style={{...s.btn,fontSize:12}}>Changer</button>
+      </div>
 
       <div style={{display:'flex',gap:10,flexWrap:'wrap',marginBottom:'1.1rem'}}>
         <button onClick={auHasard} className={secousse?'shake':''} style={{...s.btn,padding:'12px 18px',fontSize:15,background:'var(--yellow)'}}>🎲 Une question au hasard</button>
@@ -6866,7 +6914,7 @@ function CarnetModule(){
       </div>
 
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(250px,1fr))',gap:14}}>
-        {toutes.map((s2,k)=>{
+        {sections.map((s2,k)=>{
           const f=s2.q.filter(q=>(rep[q.id]||'').trim()).length;
           const fini=f===s2.q.length;
           return(
@@ -6882,7 +6930,7 @@ function CarnetModule(){
         })}
       </div>
 
-      <div className="b" style={{background:'var(--pink)',marginTop:'1.1rem'}}>
+      <div className="b" style={{background:'var(--t-rose)',marginTop:'1.1rem'}}>
         <span className="kicker">⚠️ Les deux pièges</span>
         <p style={{fontSize:14,lineHeight:1.6,margin:'10px 0 0'}}>Ce n'est pas un carnet d'informations : ne recopie pas la fiche Wikipédia de l'œuvre.</p>
         <p style={{fontSize:14,lineHeight:1.6,margin:'8px 0 0'}}>Aucune impression n'est illégitime ou inintéressante — mais « librement » ne veut pas dire « peu stratégiquement ». Deux lignes pour dire que l'œuvre était soporifique et trop longue n'est pas une critique constructive, et ne joue pas en ta faveur.</p>
