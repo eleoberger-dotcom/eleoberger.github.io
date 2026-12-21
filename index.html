@@ -5239,8 +5239,9 @@ const GENRES_2DE=[
 
 const FICHES_2DE={
   poesie:{
+    seq:"Séquence I",
     oeuvre:"Poésie & rire",
-    sous:"Séquence I · Moyen Âge et Renaissance",
+    sous:"Moyen Âge et Renaissance",
     cours:[
       {titre:"Compter les syllabes",items:[
         "Un vers porte le nom du nombre de ses syllabes : 8 = octosyllabe, 10 = décasyllabe, 12 = alexandrin.",
@@ -5286,6 +5287,7 @@ const FICHES_2DE={
     ],
   },
   theatre2:{
+    seq:"Séquence II",
     oeuvre:"Théâtre et violence",
     sous:"*Médée*, de Pierre Corneille · 1635",
     cours:[
@@ -6375,7 +6377,7 @@ function GenreModule({genre,onBack}){
   return(
     <div>
       <div className="b" style={{background:genre.c,color:'#fff',marginBottom:'1.25rem'}}>
-        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>{genre.ico} {genre.label}</span>
+        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>{genre.ico} {genre.label} · {f.seq}</span>
         <h2 style={{fontSize:'clamp(24px,4vw,34px)',lineHeight:1.05,margin:'10px 0 4px'}}>{f.oeuvre}</h2>
         <p style={{fontSize:14,opacity:0.92,margin:0}}><Ital>{f.sous}</Ital></p>
       </div>
@@ -6480,6 +6482,7 @@ function AppSeconde({onRetour}){
                   <div className="deco" aria-hidden="true" style={{position:'absolute',right:-70,top:-70,width:170,height:170,borderRadius:'50%',background:gi===0?'var(--pink)':'var(--sky)',border:'2px solid var(--ink)'}}/>
                   <span className="kicker" style={{color:'var(--ink)',background:'var(--yellow)',alignSelf:'flex-start',position:'relative'}}>{g.ico} {g.label}</span>
                   <div style={{position:'relative'}}>
+                    <p style={{fontSize:12.5,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.09em',opacity:0.85,margin:'0 0 4px'}}>{f.seq}</p>
                     <h3 style={{fontSize:'clamp(24px,3.2vw,33px)',lineHeight:1.05,paddingRight:28}}>{f.oeuvre}</h3>
                     <p style={{fontSize:14,marginTop:8,opacity:0.92}}><Ital>{f.sous}</Ital></p>
                   </div>
