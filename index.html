@@ -5255,8 +5255,8 @@ function CitationsModule(){
    ══════════════════════════════════════════════════════════════════════════ */
 
 const GENRES_2DE=[
-  {id:'poesie',label:"Poésie",c:'var(--t-prune)',ico:'🪶'},
-  {id:'theatre2',label:"Théâtre",c:'var(--t-nuit)',ico:'🎭'},
+  {id:'poesie',label:"Poésie",c:'#e8826b',ico:'🪶'},
+  {id:'theatre2',label:"Théâtre",c:'#4aa3c4',ico:'🎭'},
 ];
 
 const FICHES_2DE={
@@ -6989,7 +6989,7 @@ function Livre({titre,sous,couleur,accent,onEntrer,ouvert}){
           <span className="chip" style={{background:accent,marginTop:4}}>Entrer →</span>
         </span>
         <span className="livre-couv">
-          <span className="livre-face" style={{background:couleur,color:'#fff'}}>
+          <span className="livre-face" style={{background:couleur,color:lisible(couleur)}}>
             <span className="livre-dos"/>
             <span className="kicker" style={{alignSelf:'flex-start',background:accent,color:'var(--ink)'}}>2026 · 2027</span>
             <span>
@@ -7020,9 +7020,9 @@ function ChoixNiveau({onChoisir}){
       <h1 className="mega" style={{margin:'14px 0 6px'}}>Français<span style={{color:'var(--coral)'}}>.</span></h1>
       <p style={{fontSize:'clamp(15px,2vw,18px)',lineHeight:1.5,maxWidth:460,color:'var(--muted)'}}>Choisis ta classe pour ouvrir ton espace de révision.</p>
       <div className="choix">
-        <Livre titre="Secondes" sous="Les séquences de l'année" couleur="#1f7a5a" accent="var(--mint)"
+        <Livre titre="Secondes" sous="Les séquences de l'année" couleur="#35a07c" accent="var(--mint)"
           ouvert={ouvert==='seconde'} onEntrer={()=>entrer('seconde')}/>
-        <Livre titre="Premières" sous="Vers le bac de français" couleur="#5b3cc4" accent="var(--yellow)"
+        <Livre titre="Premières" sous="Vers le bac de français" couleur="#7b6ef0" accent="var(--yellow)"
           ouvert={ouvert==='premiere'} onEntrer={()=>entrer('premiere')}/>
       </div>
     </div>
@@ -7068,7 +7068,7 @@ function AppSeconde({onRetour}){
             {GENRES_2DE.map((g,gi)=>{
               const f=FICHES_2DE[g.id];
               return(
-                <div key={g.id} className="b click span-3" onClick={()=>ouvrir(g)} style={{background:g.c,color:'#fff',display:'flex',flexDirection:'column',gap:14}}>
+                <div key={g.id} className="b click span-3" onClick={()=>ouvrir(g)} style={{background:g.c,color:lisible(g.c),display:'flex',flexDirection:'column',gap:14}}>
                   <div className="deco" aria-hidden="true" style={{position:'absolute',right:-70,top:-70,width:170,height:170,borderRadius:'50%',background:gi===0?'var(--pink)':'var(--sky)',border:'2px solid var(--ink)'}}/>
                   <span className="kicker" style={{color:'var(--ink)',background:'var(--yellow)',alignSelf:'flex-start',position:'relative'}}>{g.ico} {g.label}</span>
                   <div style={{position:'relative'}}>
@@ -7111,6 +7111,7 @@ function AppSeconde({onRetour}){
   );
 }
 
+function lisible(c){var h=String(c||"").replace("#","");if(h.length!==6)return "#fff";var r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return (0.299*r+0.587*g+0.114*b)>150?"var(--ink)":"#fff";}
 function App(){
   const [niveau,setNiveau]=useState(null);
   if(!niveau) return <ChoixNiveau onChoisir={setNiveau}/>;
