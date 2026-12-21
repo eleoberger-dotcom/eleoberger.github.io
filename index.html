@@ -5275,7 +5275,7 @@ function AppPremiere({onRetour}){
         </button>
         <span style={{display:'flex',alignItems:'center',gap:10}}>
           {view==='home'
-            ?<span className="masque-tel" style={{fontSize:12.5,color:'var(--muted)',fontWeight:500}}>Lycée Jean Prévost · 1ères G</span>
+            ?<span className="masque-tel" style={{fontSize:12.5,color:'var(--muted)',fontWeight:500}}>Mme Berger · 1ères G</span>
             :<button onClick={home} style={{...s.btn,fontSize:12}}>← Accueil</button>}
           <button onClick={onRetour} title="Revenir au choix de la classe" style={{...s.btn,fontSize:12}}>⇄ Classe</button>
         </span>
@@ -5411,7 +5411,7 @@ function Livre({titre,sous,couleur,accent,onEntrer,ouvert}){
         <span className="livre-couv">
           <span className="livre-face" style={{background:couleur,color:'#fff'}}>
             <span className="livre-dos"/>
-            <span className="kicker" style={{alignSelf:'flex-start',background:accent,color:'var(--ink)'}}>Mme Berger</span>
+            <span className="kicker" style={{alignSelf:'flex-start',background:accent,color:'var(--ink)'}}>2026 · 2027</span>
             <span>
               <span style={{display:'block',fontFamily:'var(--display)',fontWeight:800,fontSize:'clamp(30px,4.4vw,42px)',lineHeight:1}}>{titre}</span>
               <span style={{display:'block',fontSize:14,marginTop:8,opacity:0.9}}>{sous}</span>
@@ -5436,7 +5436,7 @@ function ChoixNiveau({onChoisir}){
   };
   return(
     <div className={"ecran-choix"+(part?" part":"")}>
-      <span className="chip" style={{background:'var(--yellow)',alignSelf:'flex-start'}}>Lycée Jean Prévost</span>
+      <span className="chip" style={{background:'var(--yellow)',alignSelf:'flex-start'}}>Mme Berger</span>
       <h1 className="mega" style={{margin:'14px 0 6px'}}>Français<span style={{color:'var(--coral)'}}>.</span></h1>
       <p style={{fontSize:'clamp(15px,2vw,18px)',lineHeight:1.5,maxWidth:460,color:'var(--muted)'}}>Choisis ta classe pour ouvrir ton espace de révision.</p>
       <div className="choix">
