@@ -80,6 +80,37 @@ button.b:not(:disabled):hover,.b.click:hover{transform:translate(-2px,-2px);box-
 .spots{position:absolute;inset:0;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:0;z-index:1}
 .spot{position:absolute;border-radius:50%;filter:blur(3px)}
 .eclat{position:absolute;font-size:12px;opacity:0;z-index:3;pointer-events:none}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ecran-choix{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  max-width:1000px;margin:0 auto;padding:2.5rem 1rem 4rem;transition:opacity .45s ease .5s}
+.ecran-choix.part{opacity:0;pointer-events:none}
+.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,280px));justify-content:center;gap:clamp(28px,6vw,72px);margin-top:2.2rem}
+.livre{perspective:1500px;background:none;border:none;padding:0;font:inherit;cursor:pointer;display:block;width:100%;max-width:280px;margin:0 auto}
+.livre-bloc{display:block;position:relative;aspect-ratio:3/4;transform-style:preserve-3d}
+.livre-pages{position:absolute;inset:0;border:3px solid var(--ink);border-radius:5px 16px 16px 5px;
+  background:repeating-linear-gradient(to right,#fffdf6 0 14px,#f3eee1 14px 16px);
+  box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:12px;padding:24px;text-align:center}
+.livre-couv{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .95s cubic-bezier(.33,.85,.3,1)}
+.livre-face{position:absolute;inset:0;backface-visibility:hidden;border:3px solid var(--ink);
+  border-radius:5px 16px 16px 5px;box-shadow:4px 4px 0 var(--ink);
+  display:flex;flex-direction:column;justify-content:space-between;padding:24px 22px 22px 34px}
+.livre-interieur{position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(180deg);
+  border:3px solid var(--ink);border-radius:16px 5px 5px 16px;
+  background:repeating-linear-gradient(to left,#fbf7ec 0 16px,#efe8d8 16px 18px)}
+.livre-dos{position:absolute;left:0;top:0;bottom:0;width:16px;border-right:3px solid var(--ink);
+  background:rgba(0,0,0,0.22);border-radius:3px 0 0 3px}
+.livre:hover .livre-couv,.livre:focus-visible .livre-couv{transform:rotateY(-24deg)}
+.livre.ouvert .livre-couv{transform:rotateY(-168deg)}
+.livre.ouvert .livre-pages>*{animation:pageIn .5s ease .35s both}
+@media (prefers-reduced-motion:reduce){
+  .livre-couv{transition:none}
+  .livre:hover .livre-couv,.livre:focus-visible .livre-couv{transform:none}
+  .livre.ouvert .livre-couv{display:none}
+  .livre.ouvert .livre-pages>*{animation:none}
+  .ecran-choix{transition:none}
+}
 @keyframes flamme{0%,100%{transform:scaleY(1) scaleX(1)}22%{transform:scaleY(1.3) scaleX(0.9)}48%{transform:scaleY(0.85) scaleX(1.12)}71%{transform:scaleY(1.18) scaleX(0.95)}}
 @keyframes etincelle{0%{transform:translateY(0) scale(1);opacity:0}12%{opacity:1}100%{transform:translateY(-130px) scale(0.25);opacity:0}}
 @keyframes braise{0%,100%{opacity:0.5}50%{opacity:1}}
@@ -5222,7 +5253,7 @@ function Beckett({compact}){
   );
 }
 
-function App(){
+function AppPremiere({onRetour}){
   const [view,setView]=useState('home');
   const [cur,setCur]=useState(null);
   const [startTab,setStartTab]=useState('cours');
@@ -5242,9 +5273,12 @@ function App(){
           <span style={{width:38,height:38,borderRadius:12,background:'var(--coral)',border:'2px solid var(--ink)',boxShadow:'2px 2px 0 var(--ink)',display:'grid',placeItems:'center',fontFamily:'var(--display)',fontWeight:800,fontSize:19}}>B</span>
           <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:16}}>Vers le bac</span>
         </button>
-        {view==='home'
-          ?<span style={{fontSize:12.5,color:'var(--muted)',fontWeight:500}}>Lycée Jean Prévost · 1ères G</span>
-          :<button onClick={home} style={{...s.btn,fontSize:12}}>← Accueil</button>}
+        <span style={{display:'flex',alignItems:'center',gap:10}}>
+          {view==='home'
+            ?<span className="masque-tel" style={{fontSize:12.5,color:'var(--muted)',fontWeight:500}}>Lycée Jean Prévost · 1ères G</span>
+            :<button onClick={home} style={{...s.btn,fontSize:12}}>← Accueil</button>}
+          <button onClick={onRetour} title="Revenir au choix de la classe" style={{...s.btn,fontSize:12}}>⇄ Classe</button>
+        </span>
       </nav>
 
       {view==='home'&&(
@@ -5359,6 +5393,88 @@ function App(){
       </a>
     </div>
   );
+}
+
+/* ── CHOIX DE LA CLASSE ─────────────────────────────────────────────────────
+   Deux livres fermés ; au clic, la couverture pivote comme on ouvre un livre,
+   puis la classe s'ouvre. Rien ne pivote si la personne a demandé moins
+   d'animations : on entre directement. */
+function Livre({titre,sous,couleur,accent,onEntrer,ouvert}){
+  return(
+    <button className={"livre"+(ouvert?" ouvert":"")} onClick={onEntrer} aria-label={"Entrer en "+titre}>
+      <span className="livre-bloc">
+        <span className="livre-pages">
+          <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:'clamp(26px,3.6vw,34px)',lineHeight:1}}>{titre}</span>
+          <span style={{fontSize:13.5,color:'var(--muted)',lineHeight:1.5}}>{sous}</span>
+          <span className="chip" style={{background:accent,marginTop:4}}>Entrer →</span>
+        </span>
+        <span className="livre-couv">
+          <span className="livre-face" style={{background:couleur,color:'#fff'}}>
+            <span className="livre-dos"/>
+            <span className="kicker" style={{alignSelf:'flex-start',background:accent,color:'var(--ink)'}}>Mme Berger</span>
+            <span>
+              <span style={{display:'block',fontFamily:'var(--display)',fontWeight:800,fontSize:'clamp(30px,4.4vw,42px)',lineHeight:1}}>{titre}</span>
+              <span style={{display:'block',fontSize:14,marginTop:8,opacity:0.9}}>{sous}</span>
+            </span>
+          </span>
+          <span className="livre-interieur"/>
+        </span>
+      </span>
+    </button>
+  );
+}
+
+function ChoixNiveau({onChoisir}){
+  const [ouvert,setOuvert]=useState(null);
+  const [part,setPart]=useState(false);
+  const entrer=n=>{
+    if(ouvert)return;
+    const sobre=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(sobre){onChoisir(n);return;}
+    setOuvert(n);setPart(true);
+    setTimeout(()=>onChoisir(n),1050);
+  };
+  return(
+    <div className={"ecran-choix"+(part?" part":"")}>
+      <span className="chip" style={{background:'var(--yellow)',alignSelf:'flex-start'}}>Lycée Jean Prévost</span>
+      <h1 className="mega" style={{margin:'14px 0 6px'}}>Français<span style={{color:'var(--coral)'}}>.</span></h1>
+      <p style={{fontSize:'clamp(15px,2vw,18px)',lineHeight:1.5,maxWidth:460,color:'var(--muted)'}}>Choisis ta classe pour ouvrir ton espace de révision.</p>
+      <div className="choix">
+        <Livre titre="Secondes" sous="Les séquences de l'année" couleur="#1f7a5a" accent="var(--mint)"
+          ouvert={ouvert==='seconde'} onEntrer={()=>entrer('seconde')}/>
+        <Livre titre="Premières" sous="Vers le bac de français" couleur="#5b3cc4" accent="var(--yellow)"
+          ouvert={ouvert==='premiere'} onEntrer={()=>entrer('premiere')}/>
+      </div>
+    </div>
+  );
+}
+
+function AppSeconde({onRetour}){
+  return(
+    <div style={{maxWidth:1000,margin:'0 auto',padding:'1rem 1rem 6rem'}}>
+      <nav style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,marginBottom:'1.5rem'}}>
+        <span style={{display:'flex',alignItems:'center',gap:10}}>
+          <span style={{width:38,height:38,borderRadius:12,background:'var(--mint)',border:'2px solid var(--ink)',boxShadow:'2px 2px 0 var(--ink)',display:'grid',placeItems:'center',fontFamily:'var(--display)',fontWeight:800,fontSize:19}}>B</span>
+          <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:16}}>Français · 2des</span>
+        </span>
+        <button onClick={onRetour} style={{...s.btn,fontSize:12}}>⇄ Classe</button>
+      </nav>
+      <div className="b" style={{background:'#1f7a5a',color:'#fff'}}>
+        <span className="kicker" style={{background:'var(--mint)',color:'var(--ink)'}}>2des · Mme Berger</span>
+        <h1 style={{fontSize:'clamp(30px,5.5vw,46px)',lineHeight:1.05,margin:'12px 0 10px'}}>Votre espace arrive bientôt</h1>
+        <p style={{fontSize:15.5,lineHeight:1.6,maxWidth:620}}>Cet espace sera construit à partir de nos séquences, comme celui des premières : le cours, les textes, les jeux et les quiz. Revenez d'ici peu.</p>
+      </div>
+    </div>
+  );
+}
+
+function App(){
+  const [niveau,setNiveau]=useState(null);
+  if(!niveau) return <ChoixNiveau onChoisir={setNiveau}/>;
+  const retour=()=>{setNiveau(null);window.scrollTo(0,0);};
+  return niveau==='seconde'
+    ?<AppSeconde onRetour={retour}/>
+    :<AppPremiere onRetour={retour}/>;
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
