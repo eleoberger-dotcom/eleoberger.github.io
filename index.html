@@ -6645,6 +6645,7 @@ function AppSeconde({onRetour}){
   const ouvrir=g=>{setGenre(g);setVue('genre');window.scrollTo(0,0);};
   const OUTILS_2DE=[
     {id:'mouvements',ico:'🗺',titre:'Mouvements littéraires',desc:"Les grands mouvements, leurs repères et leurs textes",bg:'var(--lilac)'},
+    {id:'procedes',ico:'🎨',titre:'Figures de style',desc:"La fiche, les cartes, le memory et le quiz",bg:'var(--coral)'},
     {id:'syntaxe',ico:'🛠',titre:'Travailler sa syntaxe',desc:"Six exercices sur les textes de l'année",bg:'var(--sky)'},
     {id:'commentaire',ico:'✍️',titre:'Le commentaire',desc:"La méthode en huit étapes, et six exercices",bg:'var(--violet)'},
   ];
@@ -6709,6 +6710,7 @@ function AppSeconde({onRetour}){
 
       {vue==='genre'&&genre&&<GenreModule genre={genre} onBack={accueil}/>}
       {vue==='mouvements'&&<MouvementsModule onBack={accueil}/>}
+      {vue==='procedes'&&<ProcedesModule/>}
       {vue==='syntaxe'&&<SyntaxeModule/>}
       {vue==='commentaire'&&<CommentaireModule/>}
     </div>
