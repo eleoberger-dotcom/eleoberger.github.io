@@ -5239,7 +5239,7 @@ const GENRES_2DE=[
 
 const FICHES_2DE={
   poesie:{
-    oeuvre:"Peut-on faire de la poésie et faire rire ?",
+    oeuvre:"Poésie & rire",
     sous:"Séquence I · Moyen Âge et Renaissance",
     cours:[
       {titre:"Compter les syllabes",items:[
@@ -5248,7 +5248,7 @@ const FICHES_2DE={
         "« Tetin de satin blanc tout neuf » : Te-tin-de-sa-tin-blanc-tout-neuf, soit 8 syllabes — un octosyllabe.",
         "Diérèse : deux voyelles qu'on prononce d'ordinaire ensemble sont séparées en deux syllabes (pas-si-on). Synérèse : l'inverse, elles sont fondues en une seule.",
         "L'alexandrin se coupe en son milieu : la césure, après la 6e syllabe, partage le vers en deux hémistiches.",
-        "Dans la séquence : Marot écrit ses blasons en octosyllabes, Saint-Amant et Du Bellay leurs sonnets en alexandrins.",
+        "Dans la séquence : Marot écrit ses blasons en octosyllabes, Du Bellay son sonnet en alexandrins.",
       ]},
       {titre:"Les rimes",items:[
         "Disposition — plates ou suivies : AABB ; croisées : ABAB ; embrassées : ABBA.",
@@ -5267,15 +5267,14 @@ const FICHES_2DE={
       {titre:"Les formes du rire",items:[
         "La satire : une œuvre qui dénonce en se moquant. Du latin *satira*, qui désignait d'abord une macédoine de légumes, un plat mêlant toutes sortes d'ingrédients.",
         "À ne pas confondre avec le satyre, nom masculin : le demi-dieu aux jambes de chèvre, compagnon de Dionysos.",
-        "Le burlesque : traiter un sujet noble en termes vulgaires. Saint-Amant compare sa mélancolie à « un lièvre sans os qui dort dans un pâté ».",
+        "Le burlesque : traiter un sujet noble en termes vulgaires. Le contre-blason ravale au trivial ce que le blason avait élevé.",
         "L'héroï-comique : l'inverse, traiter un sujet vulgaire dans un style noble.",
         "La farce : le comique médiéval, gros et physique, comme dans *Le Roman de Fauvel*.",
-        "L'autodérision : se moquer de soi-même, ce que fait Saint-Amant dans « Le Paresseux ».",
+        "L'autodérision : se moquer de soi-même plutôt que d'un autre.",
       ]},
       {titre:"Les textes de la séquence",items:[
         "Gervais du Bus, *Le Roman de Fauvel* (XIVe siècle) : l'âne Fauvel que toute une foule d'hypocrites vient « torcher » pour obtenir ses faveurs. La farce médiévale.",
         "Clément Marot (1496-1544), « Blason du beau tétin » et « Blason du laid tétin », *Épigrammes*, 1535. Poète officiel de la cour de François Ier, la liberté de ses idées et sa sympathie pour le protestantisme lui valent la prison et l'exil.",
-        "Marc-Antoine Girard de Saint-Amant, « Le Paresseux » : un sonnet, éloge burlesque de la paresse et autoportrait comique. Membre de l'Académie française, il travaille le grotesque et le burlesque.",
         "Joachim Du Bellay, « Seigneur, je ne saurais regarder d'un bon œil », *Les Regrets*, 1558 : portrait satirique des courtisans, rapporté de son séjour à Rome.",
       ]},
       {titre:"Repères : Moyen Âge et Renaissance",items:[
@@ -5287,8 +5286,8 @@ const FICHES_2DE={
     ],
   },
   theatre2:{
-    oeuvre:"Médée",
-    sous:"Pierre Corneille · 1635 · Tragédie",
+    oeuvre:"Théâtre et violence",
+    sous:"*Médée*, de Pierre Corneille · 1635",
     cours:[
       {titre:"La pièce et le mythe",items:[
         "Pierre Corneille (1606-1684). *Médée* est sa première tragédie, créée en 1635, deux ans avant *Le Cid*.",
@@ -5332,6 +5331,217 @@ const FICHES_2DE={
   },
 };
 
+/* ══════════════════════════════════════════════════════════════════════════
+   MÉTHODE DU COMMENTAIRE (secondes)
+   Les fiches reprennent la « Fiche outils pour le commentaire » de Mme Berger
+   (ses huit étapes). Les exercices sont bâtis sur les textes de l'année.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+const COMM_FICHES={
+  oeuvre:"La méthode du commentaire",
+  sous:"Huit étapes pour analyser un texte",
+  cours:[
+    {titre:"1 · Situer le texte",items:[
+      "Lire le paratexte : titre, titre du recueil ou de l'œuvre, date de parution, auteur. Que sais-tu de cette époque ?",
+      "Repérer le type de discours dominant : narratif, descriptif, argumentatif, informatif, injonctif. Plusieurs peuvent se combiner.",
+      "Identifier le genre : poésie, roman, théâtre, texte d'idées. Quels indices te le disent ?",
+    ]},
+    {titre:"2 · La situation d'énonciation",items:[
+      "Toujours se demander : qui parle ? à qui ? dans quelles circonstances, à quel moment, en quel lieu ?",
+      "On ne parle d'auteur que s'il assume son identité, dans une autobiographie ou un essai. Dans un récit, c'est le narrateur ; en poésie, le poète ou la poétesse.",
+      "Chercher les modalisateurs : les mots qui montrent le jugement de celui qui parle sur ce qu'il dit.",
+      "S'interroger sur la place du destinataire : est-il présent, interpellé, absent ?",
+      "Attention aux paroles rapportées : style direct, indirect, indirect libre, discours narrativisé. Et au pronom « on », qui brouille les pistes.",
+    ]},
+    {titre:"3 · Le lexique",items:[
+      "Quels mots se répètent ?",
+      "Quels champs lexicaux dominent ? Toujours leur donner un nom. Si tu hésites entre deux noms, cette hésitation est déjà une piste d'interprétation.",
+      "Les champs lexicaux s'opposent-ils ou se complètent-ils ? Un mot appartient-il à deux d'entre eux à la fois ?",
+      "La connotation : les mots sont-ils mélioratifs ou péjoratifs ?",
+      "Le registre de langue : vulgaire, familier, courant, soutenu. Indispensable dans les dialogues, pour caractériser les personnages.",
+    ]},
+    {titre:"4 · La syntaxe",items:[
+      "Commencer simple : les phrases sont-elles courtes ou longues ? Quels signes de ponctuation ?",
+      "Les types de phrase : affirmative, interrogative, exclamative, injonctive. À quel endroit, et pour dire quoi ?",
+      "La construction : phrases verbales ou nominales, simples ou complexes ? Juxtaposition, coordination, subordination ?",
+      "L'enchaînement : y a-t-il des connecteurs logiques, chronologiques, spatiaux ?",
+      "Les écarts par rapport à la norme : inversions, ruptures de construction, ellipses. Ce sont souvent les endroits les plus intéressants.",
+    ]},
+    {titre:"5 · Les verbes",items:[
+      "Les modes : l'indicatif pose l'action comme réelle ; le conditionnel comme incertaine ou soumise à condition ; le subjonctif comme possible ou envisagée ; l'impératif donne un ordre ou un conseil.",
+      "L'infinitif et le participe sont impersonnels : ils généralisent, ou précisent les circonstances.",
+      "Les temps : le présent peut être d'énonciation, de narration ou de vérité générale. Le passé simple porte les actions de premier plan, l'imparfait l'arrière-plan et la description.",
+      "La bonne question : les temps et les modes traduisent-ils les sentiments, les hésitations, la certitude de celui qui parle ? Accélèrent-ils ou ralentissent-ils l'action ?",
+    ]},
+    {titre:"6 · Si c'est un récit",items:[
+      "Quelle part pour la narration, quelle part pour la description ?",
+      "Toujours se demander comment la manière de raconter donne un sens à ce qui est raconté.",
+      "Le cadre : circonstances banales ou extraordinaires, moment privilégié ou non.",
+      "Les personnages : leur rôle, leurs buts, l'évolution de l'action — échec ou réussite, amélioration ou détérioration.",
+      "Le statut du narrateur : interne ou externe, personnage de l'histoire ou non. Le point de vue : focalisation interne, externe ou zéro.",
+    ]},
+    {titre:"7 · Si c'est un poème",items:[
+      "Observer d'abord la typographie et la structure d'ensemble. On parle de strophes, jamais de paragraphes.",
+      "Le poème a-t-il une forme fixe reconnaissable ? Un sonnet, par exemple.",
+      "Mettre les premières interprétations en relation avec le titre du poème, et avec celui du recueil.",
+      "La syntaxe par rapport au vers : rejet, contre-rejet, enjambement mettent certains mots en valeur.",
+      "La nature des vers, la disposition et la qualité des rimes, les sonorités : allitérations, assonances, rimes intérieures.",
+      "Et toujours : les écarts par rapport à la norme poétique.",
+    ]},
+    {titre:"8 · Si c'est du théâtre",items:[
+      "L'essentiel : un texte de théâtre n'est pas fait pour être lu mais pour être joué.",
+      "S'agit-il d'un moment particulier de l'intrigue ? Scène d'exposition, dénouement ?",
+      "Observer les didascalies : quelle relation entre les paroles et les gestes ? Quel ton adopter ?",
+      "Que sait-on de chaque personnage ? Quelle image donne-t-il de lui, et quelle image les autres en donnent-ils ? Quels rapports de force ?",
+      "Le registre de langue de chacun : est-il le même pour tous ? Les décalages sont parlants.",
+      "La double énonciation, et ses effets tragiques ou comiques. Le monologue, l'aparté, la tirade.",
+    ]},
+    {titre:"Les trois temps de l'analyse",items:[
+      "Citer : relever le mot ou le groupe de mots exact, entre guillemets, avec la ligne ou le vers.",
+      "Nommer : identifier le procédé. Métaphore, anaphore, subordonnée relative, champ lexical, inversion…",
+      "Analyser : dire l'effet produit et ce qu'il apporte au sens. C'est la seule des trois étapes qui rapporte vraiment des points.",
+      "Un relevé sans interprétation ne vaut rien. Une interprétation sans relevé non plus.",
+    ]},
+  ],
+};
+
+/* 1 ── Paraphrase ou analyse ? */
+const COMM_PARAPHRASE=[
+  {ph:"Du Bellay dit qu'il n'aime pas regarder les vieux singes de cour.",t:"p",
+   ex:"C'est de la paraphrase : la phrase redit le texte avec d'autres mots, sans rien ajouter. Le lecteur du commentaire a déjà le texte sous les yeux."},
+  {ph:"La périphrase « ces vieux singes de cour » est une métaphore animale qui indique la perte d'humanité des courtisans.",t:"a",
+   ex:"C'est une analyse : on cite, on nomme le procédé, et on dit ce qu'il produit comme sens."},
+  {ph:"Le Loup rencontre un Chien qui est gras et bien nourri.",t:"p",
+   ex:"Paraphrase : c'est le résumé de l'histoire, pas son analyse."},
+  {ph:"L'antithèse entre le Loup décharné et le Dogue « gras, poli » installe dès les premiers vers le débat de la fable : la liberté contre le confort.",t:"a",
+   ex:"Analyse : le procédé est nommé, et on montre ce qu'il met en place dans le texte."},
+  {ph:"Médée est très en colère contre Jason qui l'a abandonnée.",t:"p",
+   ex:"Paraphrase : on raconte la situation, on n'explique rien du texte."},
+  {ph:"Le passage du « je » amoureux au « je » maternel, marqué par le parallélisme « Des sentiments de femme aux tendresses de mère », fait entendre le déchirement du personnage.",t:"a",
+   ex:"Analyse : citation exacte, procédé nommé, interprétation."},
+  {ph:"Marot répète beaucoup le mot « tétin » dans son poème.",t:"p",
+   ex:"C'est un relevé, mais sans interprétation : il manque l'essentiel. Un relevé seul n'est pas une analyse."},
+  {ph:"L'anaphore de « Tetin » en tête de presque chaque vers transforme le blason en litanie, et parodie la prière amoureuse.",t:"a",
+   ex:"Analyse : le même relevé, mais nommé et interprété. C'est tout ce qui sépare les deux."},
+  {ph:"Dans ce texte, l'auteur emploie un champ lexical.",t:"p",
+   ex:"Ni citation, ni nom précis, ni interprétation : la phrase ne dit rien. Il faut toujours nommer le champ lexical et dire ce qu'il produit."},
+  {ph:"La subordonnée relative « qui ne savent rien faire » réduit les courtisans à leur inutilité, avant même qu'on sache ce qu'ils font.",t:"a",
+   ex:"Analyse : même une remarque grammaticale devient une analyse dès qu'on en tire un effet de sens."},
+];
+
+/* 2 ── Nommer le procédé */
+const COMM_PROCEDE=[
+  {cit:"ces vieux singes de cour",src:"Du Bellay, *Les Regrets*",
+   o:["Une périphrase métaphorique","Une comparaison","Une litote","Une hyperbole"],r:0,
+   ex:"Périphrase : le poète désigne les courtisans sans les nommer. Métaphorique : il les assimile à des singes, sans outil de comparaison."},
+  {cit:"La lune en plein midi, à minuit le soleil",src:"Du Bellay, *Les Regrets*",
+   o:["Un chiasme","Un parallélisme","Une anaphore","Une gradation"],r:0,
+   ex:"Chiasme : l'ordre de la seconde moitié (minuit / soleil) inverse celui de la première (lune / midi). La construction en miroir dit l'absurdité du monde courtisan."},
+  {cit:"Tetin qui fais honte à la rose",src:"Marot, « Blason du beau tétin »",
+   o:["Une proposition subordonnée relative","Une subordonnée circonstancielle","Une proposition complétive","Une apposition"],r:0,
+   ex:"Relative introduite par « qui », qui a pour antécédent « Tetin » et qui en fait l'éloge."},
+  {cit:"Tetin de satin blanc tout neuf",src:"Marot, « Blason du beau tétin »",
+   o:["Une métaphore","Une comparaison","Une personnification","Un oxymore"],r:0,
+   ex:"Métaphore : le sein est dit « de satin », sans « comme » ni outil de comparaison. Le satin, matière noble et douce, glorifie la figure féminine."},
+  {cit:"Je vois mon crime en l'une, en l'autre mon excuse",src:"Corneille, *Médée*",
+   o:["Un chiasme","Une anaphore","Une antithèse seule","Une litote"],r:0,
+   ex:"Chiasme : crime / l'une puis l'autre / excuse. La construction en croix enferme Jason entre les deux femmes."},
+  {cit:"Ils vont le caresser, bien qu'ils crèvent de rage",src:"Du Bellay, *Les Regrets*",
+   o:["Une subordonnée de concession","Une subordonnée de cause","Une subordonnée de conséquence","Une subordonnée de but"],r:0,
+   ex:"« bien que » exprime la concession : ils agissent à l'inverse de ce qu'ils éprouvent. C'est là que se loge l'hypocrisie."},
+  {cit:"Pauvres gens misérables, peuples insensés, nations opiniâtres",src:"La Boétie, *Discours de la servitude volontaire*",
+   o:["Une apostrophe en gradation","Une énumération neutre","Une accumulation de synonymes","Une anaphore"],r:0,
+   ex:"Apostrophe : l'orateur interpelle directement. Gradation : de « gens » à « peuples » puis « nations », le propos s'élargit du particulier au politique."},
+  {cit:"Un Loup n'avait que les os et la peau",src:"La Fontaine, « Le Loup et le Chien »",
+   o:["Une négation restrictive","Une négation totale","Une litote","Une ellipse"],r:0,
+   ex:"« ne… que » est une négation restrictive : elle n'exclut pas, elle limite. Le Loup n'a rien de plus que son squelette."},
+];
+
+/* 3 ── Trouver l'interprétation */
+const COMM_INTERPRET=[
+  {cit:"Tetin qui jamais ne se bouge",proc:"Relative + négation totale « jamais ne »",src:"Marot, « Blason du beau tétin »",
+   o:["La fermeté du sein est érigée en perfection immobile, presque en objet d'art : le corps vivant devient statue.",
+      "Le poète décrit un sein qui ne bouge pas quand la femme marche.",
+      "La négation montre que le poète n'aime pas le mouvement.",
+      "C'est une façon de dire que la femme est paresseuse."],r:0,
+   ex:"Interpréter, c'est tirer du procédé un effet de sens. Ici l'immobilité absolue n'est pas une observation : elle fait passer le corps du côté de la sculpture, de l'ivoire, comme le dit le vers suivant."},
+  {cit:"Seigneur, je ne saurais regarder d'un bon œil",proc:"Apostrophe + modalisateur « je ne saurais »",src:"Du Bellay, *Les Regrets*",
+   o:["Le poète s'implique personnellement dans sa dénonciation et la présente comme une impossibilité physique, pas comme un choix.",
+      "Le poète dit poliment à un seigneur qu'il n'aime pas quelque chose.",
+      "Le poète est fâché contre son oncle le cardinal.",
+      "Le verbe « savoir » montre que le poète est savant."],r:0,
+   ex:"Le « je » engage le poète dans sa satire, et « je ne saurais » transforme le dégoût en incapacité : il ne peut pas faire autrement que de voir cela d'un mauvais œil."},
+  {cit:"Le collier dont je suis attaché",proc:"Relative + voix passive",src:"La Fontaine, « Le Loup et le Chien »",
+   o:["La construction passive dit la servitude mieux que le mot : le Chien ne s'attache pas, il est attaché, et il l'avoue sans le voir.",
+      "Le Chien explique qu'il porte un collier parce qu'il est un animal domestique.",
+      "Le poète décrit le collier pour que le lecteur se le représente.",
+      "La relative sert à donner une information supplémentaire."],r:0,
+   ex:"Le passif ôte au Chien toute initiative. Il ne dit pas « je porte un collier » mais « je suis attaché » : la grammaire le trahit."},
+  {cit:"Il aime ses enfants, ce courage inflexible",proc:"Apposition + antithèse",src:"Corneille, *Médée*",
+   o:["L'apposition rabat sur Jason la grandeur qu'il affiche : son courage inflexible est précisément là où il peut être brisé.",
+      "Médée constate que Jason est un bon père.",
+      "Corneille montre que Jason a du courage.",
+      "L'apposition sert à éviter une répétition."],r:0,
+   ex:"Le groupe apposé désigne Jason par sa qualité héroïque au moment même où Médée y trouve sa faille. C'est tout le calcul du personnage."},
+  {cit:"à la guerre, à la boucherie",proc:"Gradation + métaphore brutale",src:"La Boétie, *Discours de la servitude volontaire*",
+   o:["Le mot « boucherie » réduit la guerre à un carnage d'animaux : l'humanité même du soldat est niée.",
+      "La Boétie explique que la guerre est dangereuse pour les enfants.",
+      "Le mot « boucherie » est un synonyme de guerre.",
+      "La gradation sert à allonger la phrase."],r:0,
+   ex:"Le second terme ne répète pas le premier, il le dégrade. Et comme c'est le peuple qui mène ses enfants là, l'horreur lui revient."},
+];
+
+/* 4 ── Ranger dans le bon axe */
+const COMM_AXE=[
+  {rem:"La périphrase « ces vieux singes de cour » et la métaphore animale",
+   sujet:"Sonnet de Du Bellay — deux axes possibles",
+   o:["I. Un portrait dégradant des courtisans","II. Une satire qui atteint le pouvoir lui-même","III. Un poème sur l'exil"],r:0,
+   ex:"La métaphore vise les courtisans eux-mêmes, leur ridicule et leur perte d'humanité : elle appartient au portrait."},
+  {rem:"« C'est quand devant le roi, d'un visage hypocrite, / Ils se prennent à rire, et ne savent pourquoi. »",
+   sujet:"Sonnet de Du Bellay — deux axes possibles",
+   o:["II. Une satire qui atteint le pouvoir lui-même","I. Un portrait dégradant des courtisans","III. Un poème sur l'exil"],r:0,
+   ex:"La chute fait entrer le roi dans le tableau : si les courtisans rient sans raison parce qu'il rit, c'est le pouvoir qui produit cette servilité. La satire change de cible."},
+  {rem:"L'anaphore de « Tetin » en tête des vers",
+   sujet:"Blason de Marot — deux axes possibles",
+   o:["I. Un éloge qui prend la forme d'une litanie","II. Un jeu de virtuosité poétique","III. Une dénonciation de la cour"],r:0,
+   ex:"La répétition en tête de vers est d'abord ce qui donne au poème son allure de prière ou d'incantation."},
+  {rem:"Les octosyllabes à rimes plates et les images successives (œuf, satin, rose, ivoire, fraise)",
+   sujet:"Blason de Marot — deux axes possibles",
+   o:["II. Un jeu de virtuosité poétique","I. Un éloge qui prend la forme d'une litanie","III. Une dénonciation de la cour"],r:0,
+   ex:"Le mètre court et l'accumulation d'images relèvent de la performance : le poète montre son esprit autant qu'il célèbre son objet."},
+  {rem:"« Je regrette Médée, et j'adore Créuse »",
+   sujet:"Médée de Corneille — deux axes possibles",
+   o:["I. Un héros partagé entre deux devoirs","II. Une héroïne qui échappe à la justice des hommes","III. Une pièce sur la magie"],r:0,
+   ex:"Le vers est de Jason et dit son partage : il appartient à l'axe sur le dilemme, pas à celui sur Médée."},
+];
+
+/* 5 et 6 ── Remettre dans l'ordre */
+const COMM_PARAGRAPHE=[
+  {titre:"Un paragraphe de commentaire",
+   src:"d'après l'analyse du sonnet de Du Bellay",
+   etapes:[
+     "Le regard satirique de Du Bellay sur les courtisans se révèle dès le premier quatrain, et de manière frontale.",
+     "Le poète s'adresse au « Seigneur » et déclare « je ne saurais regarder d'un bon œil ».",
+     "La périphrase « ces vieux singes de cour » est une métaphore animale.",
+     "Elle indique la perte d'humanité des courtisans et leur caractère ridicule : ils ne savent qu'imiter.",
+     "La relative « qui ne savent rien faire » achève de les disqualifier : ils ne servent à rien.",
+     "Dès l'ouverture, la satire est donc installée, et elle vise moins des individus qu'une façon d'être au monde.",
+   ],
+   note:"L'ordre d'un paragraphe de commentaire : une idée directrice, puis la citation, puis le nom du procédé, puis l'interprétation, et enfin une courte conclusion partielle qui prépare la suite."},
+];
+const COMM_INTRO=[
+  {titre:"Une introduction de commentaire",
+   src:"d'après le sonnet de Du Bellay",
+   etapes:[
+     "Au XVIe siècle, les rois de France centralisent leur cour : le courtisan entre alors dans le monde politique et dans les lettres.",
+     "Joachim Du Bellay, poète de la Pléiade, rapporte de son séjour romain les sonnets des *Regrets*, publiés en 1558.",
+     "Le sonnet « Seigneur, je ne saurais regarder d'un bon œil » dresse le portrait des courtisans qu'il a pu observer.",
+     "Comment le poète transforme-t-il un portrait en arme satirique ?",
+     "Nous verrons d'abord le portrait dégradant qu'il donne des courtisans, puis la façon dont sa satire finit par atteindre le pouvoir lui-même.",
+   ],
+   note:"Les cinq temps de l'introduction : l'accroche, la présentation de l'auteur et de l'œuvre, la situation de l'extrait, la problématique, puis l'annonce du plan. Chacun prépare le suivant."},
+];
+
 /* ── TRAVAILLER SA SYNTAXE ──────────────────────────────────────────────── */
 
 /* 1. Trouver le noyau : sujet puis verbe conjugué */
@@ -5339,54 +5549,44 @@ const SYNT_NOYAU=[
   {mots:["Tetin","qui","jamais","ne","se","bouge"],sujet:[1],verbe:[5],
    src:"Marot, « Blason du beau tétin »",
    aide:"Le sujet du verbe « bouge » n'est pas « Tetin » : c'est le pronom relatif qui le reprend."},
-  {mots:["Je","rêve","dans","un","lit","où","je","suis","fagoté"],sujet:[0],verbe:[1],
-   src:"Saint-Amant, « Le Paresseux »",
-   aide:"Cherche d'abord le verbe de la proposition principale, pas celui de la subordonnée."},
   {mots:["Jamais","un","trouble","égal","n'a","confondu","mon","âme"],sujet:[1,2,3],verbe:[4,5],
-   src:"Corneille, Médée",
+   src:"Corneille, *Médée*",
    aide:"« Jamais » est placé en tête mais n'est pas le sujet : c'est un adverbe de négation."},
   {mots:["Au","milieu","de","qui","est","assise","une","fraise"],sujet:[6,7],verbe:[4],
    src:"Marot, « Blason du beau tétin »",
    aide:"Le sujet est placé après le verbe : l'ordre est inversé."},
   {mots:["Ils","le","vont","caresser,","bien","qu'ils","crèvent","de","rage"],sujet:[0],verbe:[2],
-   src:"Du Bellay, Les Regrets",
+   src:"Du Bellay, *Les Regrets*",
    aide:"« le » n'est pas le sujet mais le COD, placé avant le verbe comme souvent avec un pronom."},
   {mots:["Son","faible","est","découvert"],sujet:[0,1],verbe:[2],
-   src:"Corneille, Médée",
+   src:"Corneille, *Médée*",
    aide:"Phrase courte et nette : un groupe nominal sujet, le verbe être, un attribut."},
   {mots:["Je","vous","perds,","mes","enfants"],sujet:[0],verbe:[2],
-   src:"Corneille, Médée",
-   aide:"« mes enfants » n'est ni sujet ni COD : c'est une apostrophe, Médée les interpelle."},
-  {mots:["Je","consacre","un","bel","hymne","à","cette","oisiveté"],sujet:[0],verbe:[1],
-   src:"Saint-Amant, « Le Paresseux »",
-   aide:"Le plus simple de la série : l'ordre est celui de la prose."},
-];
+   src:"Corneille, *Médée*",
+   aide:"« mes enfants » n'est ni sujet ni COD : c'est une apostrophe, *Médée* les interpelle."},
+  ];
 
 /* 2. Remettre le vers en ordre canonique (sujet – verbe – complément) */
 const SYNT_ORDRE=[
   {vers:"De l'amour aussitôt je passe à la colère",
    groupes:["je","passe","aussitôt","de l'amour","à la colère"],
-   src:"Corneille, Médée",
+   src:"Corneille, *Médée*",
    note:"Corneille met le complément en tête pour faire entendre d'où l'on part. En prose, on dirait : « Je passe aussitôt de l'amour à la colère. »"},
   {vers:"Je vois mon crime en l'une, en l'autre mon excuse",
    groupes:["je","vois","mon crime","en l'une"],
-   src:"Corneille, Médée",
+   src:"Corneille, *Médée*",
    note:"La seconde moitié du vers inverse l'ordre de la première : c'est un chiasme. Jason voit son crime en Médée et son excuse en Créuse."},
-  {vers:"Accablé de paresse et de mélancolie, / Je rêve dans un lit",
-   groupes:["je","rêve","dans un lit","accablé de paresse et de mélancolie"],
-   src:"Saint-Amant, « Le Paresseux »",
-   note:"Le participe passé apposé ouvre le poème : l'état avant l'action, c'est tout le sujet du sonnet."},
   {vers:"Au milieu de qui est assise une fraise",
    groupes:["une fraise","est assise","au milieu de qui"],
    src:"Marot, « Blason du beau tétin »",
    note:"Le sujet « une fraise » est rejeté après le verbe : l'inversion ménage la surprise de l'image."},
   {vers:"Plutôt auront-ils vu, afin de lui complaire, / La lune en plein midi",
    groupes:["ils","auront vu","plutôt","la lune en plein midi","afin de lui complaire"],
-   src:"Du Bellay, Les Regrets",
+   src:"Du Bellay, *Les Regrets*",
    note:"L'inversion du sujet après « Plutôt » est une marque de style soutenu. Le sens : ils iraient jusqu'à prétendre voir la lune à midi."},
   {vers:"Tout ce qu'en ta faveur fit mon amour extrême",
    groupes:["mon amour extrême","fit","tout ce qu'en ta faveur"],
-   src:"Corneille, Médée",
+   src:"Corneille, *Médée*",
    note:"Sujet rejeté en fin de vers, pour que « mon amour extrême » tombe sur la rime."},
 ];
 
@@ -5400,22 +5600,14 @@ const SYNT_RELIER=[
       "Ils crèvent de rage ; ils vont le caresser."],
    r:0,
    ex:"« bien que » est une conjonction de subordination qui exprime la concession : ils font une chose alors qu'ils éprouvent le contraire. C'est exactement ce que Du Bellay écrit, et c'est là que se loge l'hypocrisie."},
-  {p1:"Jason regrette Médée.",p2:"Jason adore Créuse.",
+  {p1:"Jason regrette *Médée*.",p2:"Jason adore Créuse.",
    but:"Mettre les deux sur le même plan, par coordination",
-   o:["Je regrette Médée, et j'adore Créuse.",
-      "Bien que je regrette Médée, j'adore Créuse.",
-      "Je regrette Médée parce que j'adore Créuse.",
-      "Regrettant Médée, j'adore Créuse."],
+   o:["Je regrette *Médée*, et j'adore Créuse.",
+      "Bien que je regrette *Médée*, j'adore Créuse.",
+      "Je regrette *Médée* parce que j'adore Créuse.",
+      "Regrettant *Médée*, j'adore Créuse."],
    r:0,
    ex:"La coordination par « et » met les deux sentiments à égalité, sans en subordonner un à l'autre : c'est précisément le dilemme, et aucune des deux propositions ne l'emporte."},
-  {p1:"Le poète trouve ce plaisir doux et charmant.",p2:"Il croit que les biens lui viendront en dormant.",
-   but:"Exprimer une conséquence",
-   o:["Je trouve ce plaisir si doux et si charmant, que je crois que les biens me viendront en dormant.",
-      "Je trouve ce plaisir doux et charmant, car je crois que les biens me viendront en dormant.",
-      "Bien que je trouve ce plaisir doux, je crois que les biens me viendront en dormant.",
-      "Je trouve ce plaisir doux et charmant ; les biens me viendront en dormant."],
-   r:0,
-   ex:"La structure « si… que » exprime la conséquence : l'intensité du plaisir entraîne la croyance. C'est la tournure même de Saint-Amant."},
   {p1:"Le maître se moque.",p2:"Les courtisans feront le pareil.",
    but:"Exprimer une condition",
    o:["Si leur maître se moque, ils feront le pareil.",
@@ -5424,12 +5616,12 @@ const SYNT_RELIER=[
       "Quand bien même leur maître se moquerait, ils feraient le pareil."],
    r:0,
    ex:"« si » + présent dans la subordonnée, futur dans la principale : la condition est présentée comme probable. Du Bellay enchaîne trois « si » pour montrer l'automatisme des courtisans."},
-  {p1:"Médée a un courage inflexible.",p2:"Médée aime ses enfants.",
+  {p1:"*Médée* a un courage inflexible.",p2:"*Médée* aime ses enfants.",
    but:"Subordonner par une relative",
-   o:["Médée, qui aime ses enfants, a un courage inflexible.",
-      "Médée aime ses enfants : elle a un courage inflexible.",
-      "Médée a un courage inflexible et aime ses enfants.",
-      "Puisque Médée aime ses enfants, elle a un courage inflexible."],
+   o:["*Médée*, qui aime ses enfants, a un courage inflexible.",
+      "*Médée* aime ses enfants : elle a un courage inflexible.",
+      "*Médée* a un courage inflexible et aime ses enfants.",
+      "Puisque *Médée* aime ses enfants, elle a un courage inflexible."],
    r:0,
    ex:"La relative « qui aime ses enfants » enchâsse une information dans la phrase sans la mettre au premier plan. C'est ce qui permet à Médée de dire de Jason : « Il aime ses enfants, ce courage inflexible : son faible est découvert. »"},
   {p1:"Jason souffre en amant.",p2:"Jason souffre en père.",
@@ -5447,28 +5639,22 @@ const SYNT_LIAISON=[
   {phrase:"Tetin ___ fais honte à la rose",o:["qui","que","dont","où"],r:0,
    src:"Marot, « Blason du beau tétin »",
    ex:"« qui » est sujet du verbe « fais ». Marot accorde à la 2e personne parce qu'il s'adresse au tétin : « Tetin, [toi] qui fais honte à la rose »."},
-  {phrase:"Je rêve dans un lit ___ je suis fagoté",o:["où","que","dont","qui"],r:0,
-   src:"Saint-Amant, « Le Paresseux »",
-   ex:"« où » reprend « un lit » et indique le lieu : complément circonstanciel de lieu dans la relative."},
   {phrase:"Ces vieux singes de cour, ___ ne savent rien faire",o:["qui","que","dont","auxquels"],r:0,
-   src:"Du Bellay, Les Regrets",
+   src:"Du Bellay, *Les Regrets*",
    ex:"« qui » est sujet de « savent ». Du Bellay enchaîne la périphrase méprisante et la relative : ils ne servent à rien."},
   {phrase:"Une fraise ___ nul ne voit, ne touche aussi",o:["que","qui","dont","où"],r:0,
    src:"Marot, « Blason du beau tétin »",
    ex:"« que » est COD de « voit » : personne ne la voit. Le sujet, lui, est « nul »."},
   {phrase:"Son amour pour son époux est indissociable de celui ___ elle porte à ses enfants",o:["qu'","dont","qui","où"],r:0,
-   src:"à propos de Médée",
+   src:"à propos de *Médée*",
    ex:"« que » (élidé en « qu' ») est COD de « porte ». On porte un amour à quelqu'un : le verbe appelle un COD."},
   {phrase:"Les courtisans acceptent tout ___ obtenir les faveurs des puissants",o:["pour","car","mais","donc"],r:0,
-   src:"Du Bellay, Les Regrets",
+   src:"Du Bellay, *Les Regrets*",
    ex:"« pour » + infinitif exprime le but. « car » et « donc » diraient la cause et la conséquence, ce qui renverserait le sens."},
-  {phrase:"Médée a tout donné à Jason ; ___, il la répudie",o:["pourtant","ainsi","donc","car"],r:0,
-   src:"Corneille, Médée",
+  {phrase:"*Médée* a tout donné à Jason ; ___, il la répudie",o:["pourtant","ainsi","donc","car"],r:0,
+   src:"Corneille, *Médée*",
    ex:"« pourtant » marque l'opposition entre ce qu'elle a fait et ce qu'elle reçoit. C'est le ressort de toute la pièce."},
-  {phrase:"Le poète hait tant le travail ___ il a peine à écrire ces vers",o:["qu'","car","donc","si"],r:0,
-   src:"Saint-Amant, « Le Paresseux »",
-   ex:"« tant… que » exprime la conséquence. La chute du sonnet est là : il est si paresseux qu'écrire le poème lui coûte."},
-];
+  ];
 
 /* 5. Ponctuer */
 const SYNT_PONCTUER=[
@@ -5476,19 +5662,15 @@ const SYNT_PONCTUER=[
    segments:["Tetin refait, plus blanc qu'un œuf","Tetin de satin blanc tout neuf","Tetin qui fais honte à la rose","Tetin plus beau que nulle chose"],
    signes:[",",",",",",","],
    note:"Marot juxtapose les apostrophes sans jamais conclure : la virgule maintient l'énumération ouverte, et l'éloge semble pouvoir continuer indéfiniment."},
-  {src:"Du Bellay, Les Regrets",
+  {src:"Du Bellay, *Les Regrets*",
    segments:["Si leur maître se moque","ils feront le pareil","S'il ment","ce ne sont eux qui diront du contraire"],
    signes:[",",",",",","."],
    note:"Chaque subordonnée de condition est détachée par une virgule. Le point final referme le système : l'automatisme des courtisans est posé comme un fait."},
-  {src:"Corneille, Médée",
+  {src:"Corneille, *Médée*",
    segments:["Il aime ses enfants","ce courage inflexible","Son faible est découvert","par eux il est sensible"],
    signes:[",",":",";","."],
-   note:"Les deux-points annoncent la conclusion que Médée tire de son observation ; le point-virgule relie deux propositions de même rang. Toute sa stratégie tient dans cette ponctuation."},
-  {src:"Saint-Amant, « Le Paresseux »",
-   segments:["Je trouve ce plaisir si doux et si charmant","Que je crois que les biens me viendront en dormant","Puisque je vois déjà s'en enfler ma bedaine","Et hais tant le travail"],
-   signes:[",",",",",",","],
-   note:"Une seule phrase qui s'étire sur quatre vers : la syntaxe imite la paresse, elle n'en finit pas de s'achever."},
-];
+   note:"Les deux-points annoncent la conclusion que *Médée* tire de son observation ; le point-virgule relie deux propositions de même rang. Toute sa stratégie tient dans cette ponctuation."},
+  ];
 
 /* 6. Imiter une phrase */
 const SYNT_IMITER=[
@@ -5497,23 +5679,18 @@ const SYNT_IMITER=[
    structure:"Nom apostrophé + pronom relatif « qui » + verbe + complément",
    consigne:"Écris un vers sur le même patron : un objet que tu apostrophes, puis une relative qui en fait l'éloge.",
    criteres:["Le nom est bien apostrophé, sans article","La relative commence par « qui »","Le verbe est accordé avec « qui »","L'image valorise l'objet"]},
-  {modele:"Comme un lièvre sans os qui dort dans un pâté,",
-   src:"Saint-Amant, « Le Paresseux »",
-   structure:"« Comme » + groupe nominal + expansion + relative",
-   consigne:"Écris une comparaison burlesque pour dire ta propre paresse : un terme bas, et une relative qui prolonge l'image.",
-   criteres:["La comparaison commence par « comme »","Le comparant est trivial, concret","Une relative prolonge l'image","L'effet est comique, pas noble"]},
   {modele:"Si leur maître se moque, ils feront le pareil,",
-   src:"Du Bellay, Les Regrets",
+   src:"Du Bellay, *Les Regrets*",
    structure:"« Si » + présent, puis futur dans la principale",
    consigne:"Écris deux vers sur ce patron pour dénoncer un comportement d'aujourd'hui.",
    criteres:["La subordonnée commence par « si » + présent","La principale est au futur","La virgule sépare les deux","Le comportement dénoncé est reconnaissable"]},
   {modele:"De l'amour aussitôt je passe à la colère,",
-   src:"Corneille, Médée",
+   src:"Corneille, *Médée*",
    structure:"Complément en tête + sujet + verbe + complément",
    consigne:"Écris une phrase qui commence par son complément, pour dire un revirement.",
    criteres:["Le complément est bien placé en tête","Le sujet suit, puis le verbe","On passe nettement d'un état à un autre","La phrase reste lisible"]},
   {modele:"Je vois mon crime en l'une, en l'autre mon excuse.",
-   src:"Corneille, Médée",
+   src:"Corneille, *Médée*",
    structure:"Chiasme : complément + complément, puis complément inversé + complément",
    consigne:"Écris une phrase en chiasme : la seconde moitié inverse l'ordre de la première.",
    criteres:["Deux moitiés séparées par une virgule","L'ordre de la seconde inverse celui de la première","Les deux termes s'opposent","La phrase se tient sans le modèle sous les yeux"]},
@@ -5693,7 +5870,7 @@ function AppPremiere({onRetour}){
 /* ── TRAVAILLER SA SYNTAXE : les six exercices ─────────────────────────── */
 
 function PuceSrc({children}){
-  return <p style={{fontSize:12,color:'var(--muted)',fontWeight:600,margin:'10px 0 0'}}>{children}</p>;
+  return <p style={{fontSize:12,color:'var(--muted)',fontWeight:600,margin:'10px 0 0'}}><Ital>{children}</Ital></p>;
 }
 function Verdict({bon,children}){
   return(
@@ -5969,7 +6146,7 @@ const EXOS_SYNT=[
   {id:'relier',ico:'🔗',titre:"Relier deux phrases",bg:'var(--lilac)',
    desc:"Juxtaposer, coordonner, subordonner : trois façons de joindre deux idées, et trois sens différents."},
   {id:'liaison',ico:'🧩',titre:"Le bon mot de liaison",bg:'var(--pink)',
-   desc:"Pronoms relatifs et connecteurs logiques, dans de vraies phrases de Marot, Du Bellay, Saint-Amant et Corneille."},
+   desc:"Pronoms relatifs et connecteurs logiques, dans de vraies phrases de Marot, Du Bellay et Corneille."},
   {id:'ponctuer',ico:'❓',titre:"Ponctuer",bg:'var(--coral)',
    desc:"La ponctuation a disparu : à toi de la remettre. On découvre que ponctuer, c'est déjà interpréter."},
   {id:'imiter',ico:'✍️',titre:"Imiter une phrase",bg:'var(--mint)',
@@ -6003,10 +6180,184 @@ function SyntaxeModule(){
       <div className="b" style={{background:'var(--sky)',marginBottom:'1.25rem'}}>
         <span className="kicker">🛠 Travailler sa syntaxe</span>
         <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>Construire une phrase, comprendre une phrase</h2>
-        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:660}}>Six exercices courts, tous bâtis sur les textes de l'année : Marot, Saint-Amant, Du Bellay et <em>Médée</em>. Commence par « Trouver le noyau » : savoir repérer le sujet et le verbe, c'est ce qui débloque tout le reste.</p>
+        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:660}}>Six exercices courts, tous bâtis sur les textes de l'année : Marot, Du Bellay et <em>Médée</em>. Commence par « Trouver le noyau » : savoir repérer le sujet et le verbe, c'est ce qui débloque tout le reste.</p>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(250px,1fr))',gap:16}}>
         {EXOS_SYNT.map(e=>(
+          <button key={e.id} className="b" onClick={()=>setExo(e.id)} style={{background:e.bg,cursor:'pointer',textAlign:'left',display:'flex',flexDirection:'column',gap:8}}>
+            <span style={{fontSize:34}}>{e.ico}</span>
+            <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:23,lineHeight:1.1}}>{e.titre}</span>
+            <span style={{fontSize:13.5,lineHeight:1.5}}>{e.desc}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── EXERCICES DU COMMENTAIRE ───────────────────────────────────────────── */
+
+/* Paraphrase ou analyse ? */
+function ExoParaphrase({onQuitter}){
+  const [file]=useState(()=>[...COMM_PARAPHRASE].sort(()=>Math.random()-0.5));
+  const [i,setI]=useState(0);
+  const [rep,setRep]=useState(null);
+  const [score,setScore]=useState(0);
+  const q=file[i];
+  const valider=t=>{if(rep)return;setRep(t);if(t===q.t)setScore(s=>s+1);};
+  const suite=()=>{if(i+1>=file.length){onQuitter();return;}setI(i+1);setRep(null);};
+  return(
+    <div>
+      <BarreExo i={i} n={file.length} score={score} onQuitter={onQuitter}/>
+      <div className="b" style={{background:'var(--coral)',color:'#fff',marginBottom:14}}>
+        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>Paraphrase ou analyse ?</span>
+        <p style={{fontSize:13,margin:'10px 0 0',lineHeight:1.55}}>Paraphraser, c'est redire le texte avec d'autres mots. Analyser, c'est citer, nommer un procédé et dire ce qu'il produit. C'est la différence qui fait toute la note.</p>
+      </div>
+      <div className="b" style={{background:'var(--surface)'}}>
+        <p style={{fontSize:16,lineHeight:1.65,margin:0}}><Ital>{q.ph}</Ital></p>
+        <div style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:18}}>
+          {[['p','🔁 Paraphrase'],['a','🔎 Analyse']].map(([k,l])=>{
+            const bg=rep===null?'#fff':(k===q.t?'var(--mint)':(k===rep?'#ffd0c6':'#fff'));
+            return <button key={k} onClick={()=>valider(k)} disabled={rep!==null}
+              style={{flex:'1 1 150px',padding:'14px',fontSize:15,fontWeight:600,border:'2px solid var(--ink)',borderRadius:14,background:bg,boxShadow:'2px 2px 0 var(--ink)',cursor:rep===null?'pointer':'default'}}>{l}</button>;
+          })}
+        </div>
+        {rep!==null&&<>
+          <Verdict bon={rep===q.t}>{q.ex}</Verdict>
+          <button onClick={suite} style={{...s.btn,marginTop:12,width:'100%',padding:'12px',fontSize:15,background:'var(--ink)',color:'#fff'}}>{i+1>=file.length?"Terminer":"Suivant →"}</button>
+        </>}
+      </div>
+    </div>
+  );
+}
+
+/* Remettre un paragraphe ou une introduction dans l'ordre */
+function ExoRemettre({data,kicker,fond,consigne,onQuitter}){
+  const q=data[0];
+  const [pool,setPool]=useState(()=>melangeGroupes(q.etapes));
+  const [mis,setMis]=useState([]);
+  const [fait,setFait]=useState(false);
+  const bon=mis.length===q.etapes.length&&mis.every((e,k)=>e===q.etapes[k]);
+  const justes=mis.filter((e,k)=>e===q.etapes[k]).length;
+  return(
+    <div>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:8,flexWrap:'wrap'}}>
+        <span className="chip" style={{background:'var(--yellow)'}}>{mis.length}/{q.etapes.length} placées</span>
+        <button onClick={onQuitter} style={{...s.btn,fontSize:12}}>← Les exercices</button>
+      </div>
+      <div className="b" style={{background:fond,marginBottom:14}}>
+        <span className="kicker">{kicker}</span>
+        <h3 style={{fontSize:'clamp(20px,3vw,26px)',margin:'10px 0 6px'}}>{q.titre}</h3>
+        <p style={{fontSize:13,lineHeight:1.55,margin:0}}>{consigne}</p>
+        <PuceSrc>{q.src}</PuceSrc>
+      </div>
+      {!fait&&(
+        <div className="b" style={{background:'var(--lilac)',marginBottom:14}}>
+          <span className="kicker">À placer</span>
+          <div style={{display:'flex',flexDirection:'column',gap:9,marginTop:12}}>
+            {pool.map(e=>(
+              <button key={e} onClick={()=>{setPool(p=>p.filter(x=>x!==e));setMis(m=>[...m,e]);}}
+                style={{textAlign:'left',padding:'11px 13px',fontSize:14,lineHeight:1.5,border:'2px solid var(--ink)',borderRadius:13,background:'#fff',boxShadow:'2px 2px 0 var(--ink)',cursor:'pointer'}}><Ital>{e}</Ital></button>
+            ))}
+            {pool.length===0&&<p style={{fontSize:14,fontWeight:600,margin:0}}>Tout est placé ! Vérifie ci-dessous →</p>}
+          </div>
+        </div>
+      )}
+      <div className="b" style={{background:'var(--surface)'}}>
+        <span className="kicker" style={{background:'var(--yellow)'}}>Ton texte</span>
+        <ol style={{listStyle:'none',display:'flex',flexDirection:'column',gap:9,marginTop:12}}>
+          {q.etapes.map((_,k)=>{
+            const e=mis[k];
+            if(!e) return <li key={'v'+k} style={{padding:'11px 13px',border:'2px dashed rgba(22,18,29,0.3)',borderRadius:13,color:'var(--faint)',fontSize:13}}>{k+1}. {k===mis.length?'← clique un élément':''}</li>;
+            const juste=e===q.etapes[k];
+            return(
+              <li key={e}>
+                <button onClick={()=>{if(fait)return;setMis(m=>m.filter(x=>x!==e));setPool(p=>[...p,e]);}} disabled={fait}
+                  style={{width:'100%',display:'flex',gap:10,alignItems:'flex-start',textAlign:'left',padding:'11px 13px',fontSize:14,lineHeight:1.5,
+                    border:'2px solid var(--ink)',borderRadius:13,background:fait?(juste?'var(--mint)':'#ffd0c6'):'var(--paper)',cursor:fait?'default':'pointer'}}>
+                  <span style={{fontFamily:'var(--display)',fontWeight:800,width:18,flexShrink:0}}>{k+1}</span>
+                  <span style={{flex:1}}><Ital>{e}</Ital></span>
+                  {fait&&<span aria-hidden="true">{juste?'✅':'❌'}</span>}
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        {!fait
+          ?<button onClick={()=>setFait(true)} disabled={pool.length>0} style={{...s.btn,marginTop:16,width:'100%',padding:'12px',fontSize:15,background:pool.length?'#ddd':'var(--violet)',color:'#fff'}}>Vérifier</button>
+          :<>
+            <Verdict bon={bon}>{(bon?"":justes+"/"+q.etapes.length+" à la bonne place. ")+q.note}</Verdict>
+            <button onClick={onQuitter} style={{...s.btn,marginTop:12,width:'100%',padding:'12px',fontSize:15,background:'var(--ink)',color:'#fff'}}>← Les exercices</button>
+          </>}
+      </div>
+    </div>
+  );
+}
+
+const EXOS_COMM=[
+  {id:'fiches',ico:'📐',titre:"La méthode, étape par étape",bg:'var(--yellow)',
+   desc:"Les huit étapes de l'analyse : situer, l'énonciation, le lexique, la syntaxe, les verbes, puis ce qui change selon le genre."},
+  {id:'paraphrase',ico:'🔎',titre:"Paraphrase ou analyse ?",bg:'var(--coral)',
+   desc:"L'erreur numéro un du commentaire. Dix phrases : laquelle redit le texte, laquelle l'explique ?"},
+  {id:'procede',ico:'🏷',titre:"Nommer le procédé",bg:'var(--sky)',
+   desc:"Une citation des textes de l'année : comment s'appelle ce qui s'y passe ?"},
+  {id:'interpret',ico:'💡',titre:"Trouver l'interprétation",bg:'var(--mint)',
+   desc:"La citation et le procédé te sont donnés. Reste le plus difficile et le plus payant : dire ce que ça produit."},
+  {id:'axe',ico:'🗂',titre:"Ranger dans le bon axe",bg:'var(--pink)',
+   desc:"Une remarque, deux axes possibles. Apprendre à classer ses analyses avant de rédiger."},
+  {id:'paragraphe',ico:'📝',titre:"Le paragraphe dans l'ordre",bg:'var(--lilac)',
+   desc:"Idée directrice, citation, procédé, interprétation, conclusion : remets un vrai paragraphe dans l'ordre."},
+  {id:'intro',ico:'🚪',titre:"L'introduction dans l'ordre",bg:'#ffe1d6',
+   desc:"Accroche, présentation, situation de l'extrait, problématique, annonce du plan."},
+];
+
+function CommentaireModule(){
+  const [exo,setExo]=useState(null);
+  const fin=()=>setExo(null);
+  if(exo==='fiches') return(
+    <div>
+      <button onClick={fin} style={{...s.btn,marginBottom:'1rem',fontSize:12}}>← Les exercices</button>
+      <CoursObjet info={COMM_FICHES} c="var(--violet)"/>
+    </div>
+  );
+  if(exo==='paraphrase') return <ExoParaphrase onQuitter={fin}/>;
+  if(exo==='paragraphe') return <ExoRemettre data={COMM_PARAGRAPHE} onQuitter={fin}
+    kicker="Le paragraphe dans l'ordre" fond="var(--lilac)"
+    consigne="Les phrases d'un paragraphe de commentaire sont mélangées. Remets-les dans l'ordre où elles doivent être rédigées."/>;
+  if(exo==='intro') return <ExoRemettre data={COMM_INTRO} onQuitter={fin}
+    kicker="L'introduction dans l'ordre" fond="#ffe1d6"
+    consigne="Les cinq temps d'une introduction, mélangés. À toi de retrouver leur enchaînement."/>;
+  if(exo==='procede') return <ExoQCM data={COMM_PROCEDE} onQuitter={fin}
+    titre="Nommer le procédé" fond="var(--sky)"
+    consigne="Lis la citation, puis nomme ce que fait le texte. Le nom exact compte : c'est lui qui rend l'analyse possible."
+    rendu={q=><div>
+      <p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:17,lineHeight:1.6,margin:0}}>« {q.cit} »</p>
+      <PuceSrc>{q.src}</PuceSrc>
+    </div>}/>;
+  if(exo==='interpret') return <ExoQCM data={COMM_INTERPRET} onQuitter={fin}
+    titre="Trouver l'interprétation" fond="var(--mint)"
+    consigne="La citation et le procédé te sont donnés. Quelle interprétation en tire une analyse, et non une paraphrase ?"
+    rendu={q=><div>
+      <p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:17,lineHeight:1.6,margin:0}}>« {q.cit} »</p>
+      <p style={{fontSize:13.5,fontWeight:700,margin:'10px 0 0',padding:'9px 12px',background:'var(--paper)',border:'2px solid var(--ink)',borderRadius:12}}>Le procédé : {q.proc}</p>
+      <PuceSrc>{q.src}</PuceSrc>
+    </div>}/>;
+  if(exo==='axe') return <ExoQCM data={COMM_AXE} onQuitter={fin}
+    titre="Ranger dans le bon axe" fond="var(--pink)"
+    consigne="À quelle grande partie cette remarque appartient-elle ?"
+    rendu={q=><div>
+      <PuceSrc>{q.sujet}</PuceSrc>
+      <p style={{fontFamily:'var(--serif)',fontSize:16,lineHeight:1.6,margin:'8px 0 0'}}><Ital>{q.rem}</Ital></p>
+    </div>}/>;
+  return(
+    <div>
+      <div className="b" style={{background:'var(--violet)',color:'#fff',marginBottom:'1.25rem'}}>
+        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>✍️ Le commentaire</span>
+        <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>Analyser un texte, et le dire</h2>
+        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:660}}>La méthode d'abord, puis six exercices pour s'y entraîner, tous sur les textes de l'année. Commence par « Paraphrase ou analyse ? » : c'est là que presque tout se joue.</p>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(250px,1fr))',gap:16}}>
+        {EXOS_COMM.map(e=>(
           <button key={e.id} className="b" onClick={()=>setExo(e.id)} style={{background:e.bg,cursor:'pointer',textAlign:'left',display:'flex',flexDirection:'column',gap:8}}>
             <span style={{fontSize:34}}>{e.ico}</span>
             <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:23,lineHeight:1.1}}>{e.titre}</span>
@@ -6025,8 +6376,8 @@ function GenreModule({genre,onBack}){
     <div>
       <div className="b" style={{background:genre.c,color:'#fff',marginBottom:'1.25rem'}}>
         <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>{genre.ico} {genre.label}</span>
-        <h2 style={{fontSize:'clamp(24px,4vw,34px)',lineHeight:1.05,margin:'10px 0 4px',fontStyle:'italic'}}>{f.oeuvre}</h2>
-        <p style={{fontSize:14,opacity:0.92,margin:0}}>{f.sous}</p>
+        <h2 style={{fontSize:'clamp(24px,4vw,34px)',lineHeight:1.05,margin:'10px 0 4px'}}>{f.oeuvre}</h2>
+        <p style={{fontSize:14,opacity:0.92,margin:0}}><Ital>{f.sous}</Ital></p>
       </div>
       <p style={s.label}>Les fiches de révision</p>
       <CoursObjet info={f} c={genre.c}/>
@@ -6097,6 +6448,7 @@ function AppSeconde({onRetour}){
   const OUTILS_2DE=[
     {id:'mouvements',ico:'🗺',titre:'Mouvements littéraires',desc:"Les grands mouvements, leurs repères et leurs textes",bg:'var(--lilac)'},
     {id:'syntaxe',ico:'🛠',titre:'Travailler sa syntaxe',desc:"Six exercices sur les textes de l'année",bg:'var(--sky)'},
+    {id:'commentaire',ico:'✍️',titre:'Le commentaire',desc:"La méthode en huit étapes, et six exercices",bg:'var(--violet)'},
   ];
   return(
     <div style={{maxWidth:1000,margin:'0 auto',padding:'1rem 1rem 6rem'}}>
@@ -6128,8 +6480,8 @@ function AppSeconde({onRetour}){
                   <div className="deco" aria-hidden="true" style={{position:'absolute',right:-70,top:-70,width:170,height:170,borderRadius:'50%',background:gi===0?'var(--pink)':'var(--sky)',border:'2px solid var(--ink)'}}/>
                   <span className="kicker" style={{color:'var(--ink)',background:'var(--yellow)',alignSelf:'flex-start',position:'relative'}}>{g.ico} {g.label}</span>
                   <div style={{position:'relative'}}>
-                    <h3 style={{fontSize:'clamp(24px,3.2vw,33px)',lineHeight:1.05,paddingRight:28,fontStyle:'italic'}}>{f.oeuvre}</h3>
-                    <p style={{fontSize:14,marginTop:8,opacity:0.92}}>{f.sous}</p>
+                    <h3 style={{fontSize:'clamp(24px,3.2vw,33px)',lineHeight:1.05,paddingRight:28}}>{f.oeuvre}</h3>
+                    <p style={{fontSize:14,marginTop:8,opacity:0.92}}><Ital>{f.sous}</Ital></p>
                   </div>
                   <div style={{marginTop:'auto',position:'relative'}}>
                     <span className="chip" style={{background:'var(--yellow)'}}>{f.cours.length} fiches</span>
@@ -6159,6 +6511,7 @@ function AppSeconde({onRetour}){
       {vue==='genre'&&genre&&<GenreModule genre={genre} onBack={accueil}/>}
       {vue==='mouvements'&&<MouvementsModule onBack={accueil}/>}
       {vue==='syntaxe'&&<SyntaxeModule/>}
+      {vue==='commentaire'&&<CommentaireModule/>}
     </div>
   );
 }
