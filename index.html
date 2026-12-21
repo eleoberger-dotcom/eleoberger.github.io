@@ -5224,6 +5224,301 @@ function CitationsModule(){
   );
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   SECONDES — fiches de révision et travail de la syntaxe
+   Contenus repris des séquences de Mme Berger :
+   · Poésie — « Peut-on faire de la poésie et faire rire ? » (Renaissance)
+   · Théâtre — Médée, de Corneille
+   Les textes cités sont tous du domaine public et reproduits tels quels.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+const GENRES_2DE=[
+  {id:'poesie',label:"Poésie",c:'#b03a6e',ico:'🪶'},
+  {id:'theatre2',label:"Théâtre",c:'#1f5f8b',ico:'🎭'},
+];
+
+const FICHES_2DE={
+  poesie:{
+    oeuvre:"Peut-on faire de la poésie et faire rire ?",
+    sous:"Séquence I · Moyen Âge et Renaissance",
+    cours:[
+      {titre:"Compter les syllabes",items:[
+        "Un vers porte le nom du nombre de ses syllabes : 8 = octosyllabe, 10 = décasyllabe, 12 = alexandrin.",
+        "Le « e » final se prononce et compte devant une consonne, mais ne compte pas devant une voyelle ni à la fin du vers.",
+        "« Tetin de satin blanc tout neuf » : Te-tin-de-sa-tin-blanc-tout-neuf, soit 8 syllabes — un octosyllabe.",
+        "Diérèse : deux voyelles qu'on prononce d'ordinaire ensemble sont séparées en deux syllabes (pas-si-on). Synérèse : l'inverse, elles sont fondues en une seule.",
+        "L'alexandrin se coupe en son milieu : la césure, après la 6e syllabe, partage le vers en deux hémistiches.",
+        "Dans la séquence : Marot écrit ses blasons en octosyllabes, Saint-Amant et Du Bellay leurs sonnets en alexandrins.",
+      ]},
+      {titre:"Les rimes",items:[
+        "Disposition — plates ou suivies : AABB ; croisées : ABAB ; embrassées : ABBA.",
+        "Les blasons de Marot sont en rimes plates : œuf / neuf, puis rose / chose.",
+        "Richesse — rime pauvre : un seul son commun ; suffisante : deux ; riche : trois ou plus.",
+        "Genre — une rime est féminine si elle se termine par un « e » muet, masculine sinon. Les poètes classiques alternent les deux.",
+        "Dans le sonnet de Du Bellay, les quatrains riment en ABBA : œil / faire / contrefaire / appareil.",
+      ]},
+      {titre:"Strophes et formes fixes",items:[
+        "Strophes : distique (2 vers), tercet (3), quatrain (4), quintil (5), sizain (6).",
+        "Le sonnet : 14 vers, deux quatrains puis deux tercets. Le dernier vers, appelé la chute ou la pointe, porte souvent le trait d'esprit.",
+        "Le blason : poème assez court, 30 à 40 vers en octosyllabes ou décasyllabes à rimes plates, qui fait l'éloge d'un détail du corps. Le genre naît avec le « Blason du beau tétin » de Marot, en 1535.",
+        "Le contre-blason : son renversement satirique, le blâme du même détail. Marot écrit les deux.",
+        "L'épigramme : petit poème satirique qui se termine par un trait piquant.",
+      ]},
+      {titre:"Les formes du rire",items:[
+        "La satire : une œuvre qui dénonce en se moquant. Du latin *satira*, qui désignait d'abord une macédoine de légumes, un plat mêlant toutes sortes d'ingrédients.",
+        "À ne pas confondre avec le satyre, nom masculin : le demi-dieu aux jambes de chèvre, compagnon de Dionysos.",
+        "Le burlesque : traiter un sujet noble en termes vulgaires. Saint-Amant compare sa mélancolie à « un lièvre sans os qui dort dans un pâté ».",
+        "L'héroï-comique : l'inverse, traiter un sujet vulgaire dans un style noble.",
+        "La farce : le comique médiéval, gros et physique, comme dans *Le Roman de Fauvel*.",
+        "L'autodérision : se moquer de soi-même, ce que fait Saint-Amant dans « Le Paresseux ».",
+      ]},
+      {titre:"Les textes de la séquence",items:[
+        "Gervais du Bus, *Le Roman de Fauvel* (XIVe siècle) : l'âne Fauvel que toute une foule d'hypocrites vient « torcher » pour obtenir ses faveurs. La farce médiévale.",
+        "Clément Marot (1496-1544), « Blason du beau tétin » et « Blason du laid tétin », *Épigrammes*, 1535. Poète officiel de la cour de François Ier, la liberté de ses idées et sa sympathie pour le protestantisme lui valent la prison et l'exil.",
+        "Marc-Antoine Girard de Saint-Amant, « Le Paresseux » : un sonnet, éloge burlesque de la paresse et autoportrait comique. Membre de l'Académie française, il travaille le grotesque et le burlesque.",
+        "Joachim Du Bellay, « Seigneur, je ne saurais regarder d'un bon œil », *Les Regrets*, 1558 : portrait satirique des courtisans, rapporté de son séjour à Rome.",
+      ]},
+      {titre:"Repères : Moyen Âge et Renaissance",items:[
+        "La Pléiade : le groupe de poètes du XVIe siècle, autour de Ronsard et Du Bellay, qui veut enrichir et illustrer la langue française.",
+        "Du Bellay publie en 1549 *Défense et illustration de la langue française* : écrire en français, et non plus en latin, devient un geste.",
+        "Le pétrarquisme : le modèle de Pétrarque, le sonnet amoureux. Du Bellay en détourne la forme vers la satire et la nostalgie du pays natal.",
+        "Le courtisan entre dans le monde politique et dans les lettres au XVIe siècle, quand les rois centralisent la cour. La Boétie en fait un « tyranneau », Du Bellay un « vieux singe de cour ».",
+      ]},
+    ],
+  },
+  theatre2:{
+    oeuvre:"Médée",
+    sous:"Pierre Corneille · 1635 · Tragédie",
+    cours:[
+      {titre:"La pièce et le mythe",items:[
+        "Pierre Corneille (1606-1684). *Médée* est sa première tragédie, créée en 1635, deux ans avant *Le Cid*.",
+        "Le mythe : Médée, petite-fille du Soleil et magicienne, aide Jason à conquérir la Toison d'or, trahit son père et le suit. À Corinthe, Jason l'abandonne pour Créuse, fille du roi Créon. Bannie, Médée se venge.",
+        "La pièce se résume dans une formule saisissante : « le crime monté en son char de triomphe ». La criminelle n'est pas punie — Médée s'échappe sur son char.",
+        "La question qui traverse la pièce : Médée est-elle une victime ou un monstre ?",
+        "Corneille imite les Anciens — Euripide, Sénèque — et invente en même temps.",
+      ]},
+      {titre:"La tragédie classique",items:[
+        "Cinq actes en vers, des alexandrins ; un sujet emprunté à l'Antiquité ou à l'histoire ; des personnages de haut rang.",
+        "La règle des trois unités : une seule action, en un seul lieu, en une seule journée.",
+        "La vraisemblance : ce qui est représenté doit pouvoir être cru.",
+        "La bienséance : on ne montre pas la violence sur scène, on la raconte — d'où l'importance du récit.",
+        "La catharsis : la tragédie suscite la terreur et la pitié pour en purger le spectateur. Aristote parle d'une action « qui par la pitié et la crainte purge de semblables passions ».",
+        "Le dilemme cornélien : le personnage est déchiré entre deux devoirs également impérieux. Jason : « Je regrette Médée, et j'adore Créuse. »",
+      ]},
+      {titre:"Le vocabulaire du théâtre",items:[
+        "Réplique : ce que dit un personnage d'un seul tenant. Tirade : une longue réplique. Stichomythie : des répliques très brèves qui s'enchaînent.",
+        "Monologue : un personnage seul en scène parle à voix haute. Aparté : il parle sans être entendu des autres personnages.",
+        "Didascalie : une indication scénique, qui n'est pas prononcée.",
+        "La double énonciation : le personnage parle à un autre personnage et, en même temps, au public.",
+        "La scène d'exposition doit informer, intéresser, et lancer l'action.",
+        "Nœud, péripétie, coup de théâtre, dénouement : les étapes de l'intrigue.",
+      ]},
+      {titre:"Les personnages",items:[
+        "Médée : magicienne, épouse répudiée et mère. « Jason me répudie ! et qui l'aurait pu croire ? »",
+        "Jason : l'époux infidèle, partagé. « Je vois mon crime en l'une, en l'autre mon excuse. »",
+        "Créon : roi de Corinthe, père de Créuse. Puissant et volontaire, toujours du côté de sa fille, il se révèle injuste et tyrannique. C'est lui qui bannit Médée.",
+        "Créuse : la rivale, la jeune princesse que Jason épouse.",
+        "Égée : roi d'Athènes, amoureux de Créuse, qui offrira asile à Médée.",
+        "Pollux : l'ami, l'Argonaute, à qui Jason se confie. Nérine : la confidente de Médée.",
+      ]},
+      {titre:"Analyser une scène",items:[
+        "Dans un monologue, se demander à qui le personnage s'adresse vraiment : à lui-même, aux dieux, à un absent. Médée parle à des interlocuteurs imaginaires.",
+        "Dans un dialogue : qui parle le plus longtemps, qui pose les questions, qui répond à côté. Le rapport de force se lit dans la répartition de la parole.",
+        "Le rythme : l'alternance entre les longues tirades et les stichomythies marque la montée de la tension.",
+        "Repérer l'énonciation : les pronoms, les temps, les apostrophes. Chez Médée, le passage du « je » femme au « je » mère est le cœur du personnage : « De l'amour aussitôt je passe à la colère, / Des sentiments de femme aux tendresses de mère. »",
+        "Chercher les mots qui reviennent : chez Jason, « je dois » ; chez Médée, « crime », « venger », « perdre ».",
+      ]},
+    ],
+  },
+};
+
+/* ── TRAVAILLER SA SYNTAXE ──────────────────────────────────────────────── */
+
+/* 1. Trouver le noyau : sujet puis verbe conjugué */
+const SYNT_NOYAU=[
+  {mots:["Tetin","qui","jamais","ne","se","bouge"],sujet:[1],verbe:[5],
+   src:"Marot, « Blason du beau tétin »",
+   aide:"Le sujet du verbe « bouge » n'est pas « Tetin » : c'est le pronom relatif qui le reprend."},
+  {mots:["Je","rêve","dans","un","lit","où","je","suis","fagoté"],sujet:[0],verbe:[1],
+   src:"Saint-Amant, « Le Paresseux »",
+   aide:"Cherche d'abord le verbe de la proposition principale, pas celui de la subordonnée."},
+  {mots:["Jamais","un","trouble","égal","n'a","confondu","mon","âme"],sujet:[1,2,3],verbe:[4,5],
+   src:"Corneille, Médée",
+   aide:"« Jamais » est placé en tête mais n'est pas le sujet : c'est un adverbe de négation."},
+  {mots:["Au","milieu","de","qui","est","assise","une","fraise"],sujet:[6,7],verbe:[4],
+   src:"Marot, « Blason du beau tétin »",
+   aide:"Le sujet est placé après le verbe : l'ordre est inversé."},
+  {mots:["Ils","le","vont","caresser,","bien","qu'ils","crèvent","de","rage"],sujet:[0],verbe:[2],
+   src:"Du Bellay, Les Regrets",
+   aide:"« le » n'est pas le sujet mais le COD, placé avant le verbe comme souvent avec un pronom."},
+  {mots:["Son","faible","est","découvert"],sujet:[0,1],verbe:[2],
+   src:"Corneille, Médée",
+   aide:"Phrase courte et nette : un groupe nominal sujet, le verbe être, un attribut."},
+  {mots:["Je","vous","perds,","mes","enfants"],sujet:[0],verbe:[2],
+   src:"Corneille, Médée",
+   aide:"« mes enfants » n'est ni sujet ni COD : c'est une apostrophe, Médée les interpelle."},
+  {mots:["Je","consacre","un","bel","hymne","à","cette","oisiveté"],sujet:[0],verbe:[1],
+   src:"Saint-Amant, « Le Paresseux »",
+   aide:"Le plus simple de la série : l'ordre est celui de la prose."},
+];
+
+/* 2. Remettre le vers en ordre canonique (sujet – verbe – complément) */
+const SYNT_ORDRE=[
+  {vers:"De l'amour aussitôt je passe à la colère",
+   groupes:["je","passe","aussitôt","de l'amour","à la colère"],
+   src:"Corneille, Médée",
+   note:"Corneille met le complément en tête pour faire entendre d'où l'on part. En prose, on dirait : « Je passe aussitôt de l'amour à la colère. »"},
+  {vers:"Je vois mon crime en l'une, en l'autre mon excuse",
+   groupes:["je","vois","mon crime","en l'une"],
+   src:"Corneille, Médée",
+   note:"La seconde moitié du vers inverse l'ordre de la première : c'est un chiasme. Jason voit son crime en Médée et son excuse en Créuse."},
+  {vers:"Accablé de paresse et de mélancolie, / Je rêve dans un lit",
+   groupes:["je","rêve","dans un lit","accablé de paresse et de mélancolie"],
+   src:"Saint-Amant, « Le Paresseux »",
+   note:"Le participe passé apposé ouvre le poème : l'état avant l'action, c'est tout le sujet du sonnet."},
+  {vers:"Au milieu de qui est assise une fraise",
+   groupes:["une fraise","est assise","au milieu de qui"],
+   src:"Marot, « Blason du beau tétin »",
+   note:"Le sujet « une fraise » est rejeté après le verbe : l'inversion ménage la surprise de l'image."},
+  {vers:"Plutôt auront-ils vu, afin de lui complaire, / La lune en plein midi",
+   groupes:["ils","auront vu","plutôt","la lune en plein midi","afin de lui complaire"],
+   src:"Du Bellay, Les Regrets",
+   note:"L'inversion du sujet après « Plutôt » est une marque de style soutenu. Le sens : ils iraient jusqu'à prétendre voir la lune à midi."},
+  {vers:"Tout ce qu'en ta faveur fit mon amour extrême",
+   groupes:["mon amour extrême","fit","tout ce qu'en ta faveur"],
+   src:"Corneille, Médée",
+   note:"Sujet rejeté en fin de vers, pour que « mon amour extrême » tombe sur la rime."},
+];
+
+/* 3. Relier deux propositions */
+const SYNT_RELIER=[
+  {p1:"Les courtisans crèvent de rage.",p2:"Ils vont le caresser.",
+   but:"Exprimer une opposition, en subordonnant la première à la seconde",
+   o:["Ils vont le caresser, bien qu'ils crèvent de rage.",
+      "Ils vont le caresser, car ils crèvent de rage.",
+      "Ils crèvent de rage, donc ils vont le caresser.",
+      "Ils crèvent de rage ; ils vont le caresser."],
+   r:0,
+   ex:"« bien que » est une conjonction de subordination qui exprime la concession : ils font une chose alors qu'ils éprouvent le contraire. C'est exactement ce que Du Bellay écrit, et c'est là que se loge l'hypocrisie."},
+  {p1:"Jason regrette Médée.",p2:"Jason adore Créuse.",
+   but:"Mettre les deux sur le même plan, par coordination",
+   o:["Je regrette Médée, et j'adore Créuse.",
+      "Bien que je regrette Médée, j'adore Créuse.",
+      "Je regrette Médée parce que j'adore Créuse.",
+      "Regrettant Médée, j'adore Créuse."],
+   r:0,
+   ex:"La coordination par « et » met les deux sentiments à égalité, sans en subordonner un à l'autre : c'est précisément le dilemme, et aucune des deux propositions ne l'emporte."},
+  {p1:"Le poète trouve ce plaisir doux et charmant.",p2:"Il croit que les biens lui viendront en dormant.",
+   but:"Exprimer une conséquence",
+   o:["Je trouve ce plaisir si doux et si charmant, que je crois que les biens me viendront en dormant.",
+      "Je trouve ce plaisir doux et charmant, car je crois que les biens me viendront en dormant.",
+      "Bien que je trouve ce plaisir doux, je crois que les biens me viendront en dormant.",
+      "Je trouve ce plaisir doux et charmant ; les biens me viendront en dormant."],
+   r:0,
+   ex:"La structure « si… que » exprime la conséquence : l'intensité du plaisir entraîne la croyance. C'est la tournure même de Saint-Amant."},
+  {p1:"Le maître se moque.",p2:"Les courtisans feront le pareil.",
+   but:"Exprimer une condition",
+   o:["Si leur maître se moque, ils feront le pareil.",
+      "Leur maître se moque, donc ils feront le pareil.",
+      "Leur maître se moque et ils feront le pareil.",
+      "Quand bien même leur maître se moquerait, ils feraient le pareil."],
+   r:0,
+   ex:"« si » + présent dans la subordonnée, futur dans la principale : la condition est présentée comme probable. Du Bellay enchaîne trois « si » pour montrer l'automatisme des courtisans."},
+  {p1:"Médée a un courage inflexible.",p2:"Médée aime ses enfants.",
+   but:"Subordonner par une relative",
+   o:["Médée, qui aime ses enfants, a un courage inflexible.",
+      "Médée aime ses enfants : elle a un courage inflexible.",
+      "Médée a un courage inflexible et aime ses enfants.",
+      "Puisque Médée aime ses enfants, elle a un courage inflexible."],
+   r:0,
+   ex:"La relative « qui aime ses enfants » enchâsse une information dans la phrase sans la mettre au premier plan. C'est ce qui permet à Médée de dire de Jason : « Il aime ses enfants, ce courage inflexible : son faible est découvert. »"},
+  {p1:"Jason souffre en amant.",p2:"Jason souffre en père.",
+   but:"Subordonner par une complétive au subjonctif",
+   o:["Il faut qu'il souffre en père aussi bien qu'en amant.",
+      "Il souffre en père aussi bien qu'en amant.",
+      "S'il souffre en amant, il souffrira en père.",
+      "Il souffre en amant, et aussi en père."],
+   r:0,
+   ex:"« Il faut que » impose le subjonctif dans la complétive : « qu'il souffre ». Le mode traduit la volonté de Médée, pas un fait constaté."},
+];
+
+/* 4. Le bon mot de liaison */
+const SYNT_LIAISON=[
+  {phrase:"Tetin ___ fais honte à la rose",o:["qui","que","dont","où"],r:0,
+   src:"Marot, « Blason du beau tétin »",
+   ex:"« qui » est sujet du verbe « fais ». Marot accorde à la 2e personne parce qu'il s'adresse au tétin : « Tetin, [toi] qui fais honte à la rose »."},
+  {phrase:"Je rêve dans un lit ___ je suis fagoté",o:["où","que","dont","qui"],r:0,
+   src:"Saint-Amant, « Le Paresseux »",
+   ex:"« où » reprend « un lit » et indique le lieu : complément circonstanciel de lieu dans la relative."},
+  {phrase:"Ces vieux singes de cour, ___ ne savent rien faire",o:["qui","que","dont","auxquels"],r:0,
+   src:"Du Bellay, Les Regrets",
+   ex:"« qui » est sujet de « savent ». Du Bellay enchaîne la périphrase méprisante et la relative : ils ne servent à rien."},
+  {phrase:"Une fraise ___ nul ne voit, ne touche aussi",o:["que","qui","dont","où"],r:0,
+   src:"Marot, « Blason du beau tétin »",
+   ex:"« que » est COD de « voit » : personne ne la voit. Le sujet, lui, est « nul »."},
+  {phrase:"Son amour pour son époux est indissociable de celui ___ elle porte à ses enfants",o:["qu'","dont","qui","où"],r:0,
+   src:"à propos de Médée",
+   ex:"« que » (élidé en « qu' ») est COD de « porte ». On porte un amour à quelqu'un : le verbe appelle un COD."},
+  {phrase:"Les courtisans acceptent tout ___ obtenir les faveurs des puissants",o:["pour","car","mais","donc"],r:0,
+   src:"Du Bellay, Les Regrets",
+   ex:"« pour » + infinitif exprime le but. « car » et « donc » diraient la cause et la conséquence, ce qui renverserait le sens."},
+  {phrase:"Médée a tout donné à Jason ; ___, il la répudie",o:["pourtant","ainsi","donc","car"],r:0,
+   src:"Corneille, Médée",
+   ex:"« pourtant » marque l'opposition entre ce qu'elle a fait et ce qu'elle reçoit. C'est le ressort de toute la pièce."},
+  {phrase:"Le poète hait tant le travail ___ il a peine à écrire ces vers",o:["qu'","car","donc","si"],r:0,
+   src:"Saint-Amant, « Le Paresseux »",
+   ex:"« tant… que » exprime la conséquence. La chute du sonnet est là : il est si paresseux qu'écrire le poème lui coûte."},
+];
+
+/* 5. Ponctuer */
+const SYNT_PONCTUER=[
+  {src:"Marot, « Blason du beau tétin »",
+   segments:["Tetin refait, plus blanc qu'un œuf","Tetin de satin blanc tout neuf","Tetin qui fais honte à la rose","Tetin plus beau que nulle chose"],
+   signes:[",",",",",",","],
+   note:"Marot juxtapose les apostrophes sans jamais conclure : la virgule maintient l'énumération ouverte, et l'éloge semble pouvoir continuer indéfiniment."},
+  {src:"Du Bellay, Les Regrets",
+   segments:["Si leur maître se moque","ils feront le pareil","S'il ment","ce ne sont eux qui diront du contraire"],
+   signes:[",",",",",","."],
+   note:"Chaque subordonnée de condition est détachée par une virgule. Le point final referme le système : l'automatisme des courtisans est posé comme un fait."},
+  {src:"Corneille, Médée",
+   segments:["Il aime ses enfants","ce courage inflexible","Son faible est découvert","par eux il est sensible"],
+   signes:[",",":",";","."],
+   note:"Les deux-points annoncent la conclusion que Médée tire de son observation ; le point-virgule relie deux propositions de même rang. Toute sa stratégie tient dans cette ponctuation."},
+  {src:"Saint-Amant, « Le Paresseux »",
+   segments:["Je trouve ce plaisir si doux et si charmant","Que je crois que les biens me viendront en dormant","Puisque je vois déjà s'en enfler ma bedaine","Et hais tant le travail"],
+   signes:[",",",",",",","],
+   note:"Une seule phrase qui s'étire sur quatre vers : la syntaxe imite la paresse, elle n'en finit pas de s'achever."},
+];
+
+/* 6. Imiter une phrase */
+const SYNT_IMITER=[
+  {modele:"Tetin qui fais honte à la rose,",
+   src:"Marot, « Blason du beau tétin »",
+   structure:"Nom apostrophé + pronom relatif « qui » + verbe + complément",
+   consigne:"Écris un vers sur le même patron : un objet que tu apostrophes, puis une relative qui en fait l'éloge.",
+   criteres:["Le nom est bien apostrophé, sans article","La relative commence par « qui »","Le verbe est accordé avec « qui »","L'image valorise l'objet"]},
+  {modele:"Comme un lièvre sans os qui dort dans un pâté,",
+   src:"Saint-Amant, « Le Paresseux »",
+   structure:"« Comme » + groupe nominal + expansion + relative",
+   consigne:"Écris une comparaison burlesque pour dire ta propre paresse : un terme bas, et une relative qui prolonge l'image.",
+   criteres:["La comparaison commence par « comme »","Le comparant est trivial, concret","Une relative prolonge l'image","L'effet est comique, pas noble"]},
+  {modele:"Si leur maître se moque, ils feront le pareil,",
+   src:"Du Bellay, Les Regrets",
+   structure:"« Si » + présent, puis futur dans la principale",
+   consigne:"Écris deux vers sur ce patron pour dénoncer un comportement d'aujourd'hui.",
+   criteres:["La subordonnée commence par « si » + présent","La principale est au futur","La virgule sépare les deux","Le comportement dénoncé est reconnaissable"]},
+  {modele:"De l'amour aussitôt je passe à la colère,",
+   src:"Corneille, Médée",
+   structure:"Complément en tête + sujet + verbe + complément",
+   consigne:"Écris une phrase qui commence par son complément, pour dire un revirement.",
+   criteres:["Le complément est bien placé en tête","Le sujet suit, puis le verbe","On passe nettement d'un état à un autre","La phrase reste lisible"]},
+  {modele:"Je vois mon crime en l'une, en l'autre mon excuse.",
+   src:"Corneille, Médée",
+   structure:"Chiasme : complément + complément, puis complément inversé + complément",
+   consigne:"Écris une phrase en chiasme : la seconde moitié inverse l'ordre de la première.",
+   criteres:["Deux moitiés séparées par une virgule","L'ordre de la seconde inverse celui de la première","Les deux termes s'opposent","La phrase se tient sans le modèle sous les yeux"]},
+];
+
 const OUTILS=[
   {id:'entretien',ico:'🎡',titre:'Entretien',desc:'La roue des questions du jury',bg:'var(--yellow)'},
   {id:'methode',ico:'📐',titre:'Méthode',desc:"L'oral, le commentaire et la dissertation",bg:'var(--sky)'},
@@ -5395,6 +5690,350 @@ function AppPremiere({onRetour}){
   );
 }
 
+/* ── TRAVAILLER SA SYNTAXE : les six exercices ─────────────────────────── */
+
+function PuceSrc({children}){
+  return <p style={{fontSize:12,color:'var(--muted)',fontWeight:600,margin:'10px 0 0'}}>{children}</p>;
+}
+function Verdict({bon,children}){
+  return(
+    <div className={"b fade"+(bon?"":" shake")} style={{background:bon?'var(--mint)':'var(--pink)',marginTop:14}}>
+      <p style={{fontWeight:700,fontSize:15,margin:0}}>{bon?"✅ C'est ça.":"❌ Pas encore."}</p>
+      <p style={{fontSize:13.5,lineHeight:1.6,margin:'8px 0 0'}}>{children}</p>
+    </div>
+  );
+}
+function BarreExo({i,n,score,onQuitter}){
+  return(
+    <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:8,flexWrap:'wrap'}}>
+      <span className="chip" style={{background:'var(--yellow)'}}>{i+1}/{n} · {score} réussis</span>
+      <button onClick={onQuitter} style={{...s.btn,fontSize:12}}>← Les exercices</button>
+    </div>
+  );
+}
+
+/* 1 ── LE NOYAU */
+function ExoNoyau({onQuitter}){
+  const [file]=useState(()=>[...SYNT_NOYAU].sort(()=>Math.random()-0.5));
+  const [i,setI]=useState(0);
+  const [etape,setEtape]=useState('sujet');
+  const [sel,setSel]=useState([]);
+  const [fait,setFait]=useState(null);
+  const [score,setScore]=useState(0);
+  const q=file[i];
+  const cible=etape==='sujet'?q.sujet:q.verbe;
+  const bon=sel.length===cible.length&&sel.every(k=>cible.includes(k));
+  const clic=k=>{if(fait)return;setSel(v=>v.includes(k)?v.filter(x=>x!==k):[...v,k]);};
+  const valider=()=>{setFait(bon?'ok':'non');if(bon&&etape==='verbe')setScore(s=>s+1);};
+  const suite=()=>{
+    if(etape==='sujet'){setEtape('verbe');setSel([]);setFait(null);return;}
+    if(i+1>=file.length){onQuitter();return;}
+    setI(i+1);setEtape('sujet');setSel([]);setFait(null);
+  };
+  return(
+    <div>
+      <BarreExo i={i} n={file.length} score={score} onQuitter={onQuitter}/>
+      <div className="b" style={{background:'var(--surface)'}}>
+        <span className="kicker" style={{background:'var(--sky)'}}>{etape==='sujet'?"Clique le sujet":"Clique le verbe conjugué"}</span>
+        <p style={{fontSize:12.5,color:'var(--muted)',margin:'10px 0 0',lineHeight:1.5}}>
+          {etape==='sujet'?"Qui fait l'action ? Clique le ou les mots qui forment le sujet.":"Quel est le verbe conjugué de la proposition principale ?"}
+        </p>
+        <div style={{display:'flex',flexWrap:'wrap',gap:7,margin:'16px 0 0',fontFamily:'var(--serif)'}}>
+          {q.mots.map((m,k)=>{
+            const pris=sel.includes(k);
+            const juste=fait&&cible.includes(k);
+            return(
+              <button key={k} onClick={()=>clic(k)} disabled={!!fait}
+                style={{padding:'7px 11px',fontSize:16,fontStyle:'italic',border:'2px solid var(--ink)',borderRadius:10,
+                  background:fait?(juste?'var(--mint)':(pris?'#ffd0c6':'#fff')):(pris?'var(--yellow)':'#fff'),
+                  cursor:fait?'default':'pointer'}}>{m}</button>
+            );
+          })}
+        </div>
+        <PuceSrc>{q.src}</PuceSrc>
+        {!fait
+          ?<button onClick={valider} disabled={!sel.length} style={{...s.btn,marginTop:16,width:'100%',padding:'12px',fontSize:15,background:sel.length?'var(--violet)':'#ddd',color:'#fff'}}>Vérifier</button>
+          :<>
+            <Verdict bon={fait==='ok'}>{q.aide}</Verdict>
+            <button onClick={suite} style={{...s.btn,marginTop:12,width:'100%',padding:'12px',fontSize:15,background:'var(--ink)',color:'#fff'}}>
+              {etape==='sujet'?"Maintenant le verbe →":(i+1>=file.length?"Terminer":"Phrase suivante →")}
+            </button>
+          </>}
+      </div>
+    </div>
+  );
+}
+
+/* 2 ── REMETTRE EN ORDRE */
+function ExoOrdre({onQuitter}){
+  const [file]=useState(()=>[...SYNT_ORDRE].sort(()=>Math.random()-0.5));
+  const [i,setI]=useState(0);
+  const [pool,setPool]=useState(()=>melangeGroupes(SYNT_ORDRE[0].groupes));
+  const [mis,setMis]=useState([]);
+  const [fait,setFait]=useState(false);
+  const [score,setScore]=useState(0);
+  const q=file[i];
+  useEffect(()=>{setPool(melangeGroupes(q.groupes));setMis([]);setFait(false);},[i]);
+  const bon=mis.length===q.groupes.length&&mis.every((g,k)=>g===q.groupes[k]);
+  const valider=()=>{setFait(true);if(bon)setScore(s=>s+1);};
+  const suite=()=>{if(i+1>=file.length){onQuitter();return;}setI(i+1);};
+  return(
+    <div>
+      <BarreExo i={i} n={file.length} score={score} onQuitter={onQuitter}/>
+      <div className="b" style={{background:'var(--lilac)',marginBottom:14}}>
+        <span className="kicker">Le vers</span>
+        <p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:17,lineHeight:1.6,margin:'10px 0 0'}}>« {q.vers} »</p>
+        <PuceSrc>{q.src}</PuceSrc>
+      </div>
+      <div className="b" style={{background:'var(--surface)'}}>
+        <span className="kicker" style={{background:'var(--yellow)'}}>Remets-le dans l'ordre de la prose</span>
+        <p style={{fontSize:12.5,color:'var(--muted)',margin:'10px 0 0',lineHeight:1.5}}>Sujet, puis verbe, puis compléments. Clique les groupes dans le bon ordre ; clique un groupe placé pour le retirer.</p>
+        <div style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:14,minHeight:44}}>
+          {pool.map(g=>(
+            <button key={g} onClick={()=>{if(fait)return;setPool(p=>p.filter(x=>x!==g));setMis(m=>[...m,g]);}}
+              style={{padding:'9px 13px',fontSize:14.5,border:'2px solid var(--ink)',borderRadius:12,background:'#fff',boxShadow:'2px 2px 0 var(--ink)',cursor:'pointer'}}>{g}</button>
+          ))}
+        </div>
+        <div style={{display:'flex',flexWrap:'wrap',gap:8,marginTop:16,padding:'12px',border:'2px dashed rgba(22,18,29,0.3)',borderRadius:14,minHeight:56,alignItems:'center'}}>
+          {mis.length===0&&<span style={{fontSize:13,color:'var(--faint)'}}>Ta phrase apparaîtra ici…</span>}
+          {mis.map((g,k)=>{
+            const juste=g===q.groupes[k];
+            return(
+              <button key={g} onClick={()=>{if(fait)return;setMis(m=>m.filter(x=>x!==g));setPool(p=>[...p,g]);}} disabled={fait}
+                style={{padding:'9px 13px',fontSize:14.5,border:'2px solid var(--ink)',borderRadius:12,
+                  background:fait?(juste?'var(--mint)':'#ffd0c6'):'var(--paper)',cursor:fait?'default':'pointer'}}>{g}</button>
+            );
+          })}
+        </div>
+        {!fait
+          ?<button onClick={valider} disabled={pool.length>0} style={{...s.btn,marginTop:16,width:'100%',padding:'12px',fontSize:15,background:pool.length?'#ddd':'var(--violet)',color:'#fff'}}>Vérifier</button>
+          :<>
+            <Verdict bon={bon}>{bon?q.note:"L'ordre attendu était : « "+q.groupes.join(" ")+" ». "+q.note}</Verdict>
+            <button onClick={suite} style={{...s.btn,marginTop:12,width:'100%',padding:'12px',fontSize:15,background:'var(--ink)',color:'#fff'}}>{i+1>=file.length?"Terminer":"Vers suivant →"}</button>
+          </>}
+      </div>
+    </div>
+  );
+}
+function melangeGroupes(g){
+  let sh;
+  do{sh=[...g].sort(()=>Math.random()-0.5);}while(g.length>1&&sh.every((x,k)=>x===g[k]));
+  return sh;
+}
+
+/* 3 et 4 ── QCM (relier, mot de liaison) */
+function ExoQCM({data,titre,consigne,fond,rendu,onQuitter}){
+  const [file]=useState(()=>[...data].sort(()=>Math.random()-0.5));
+  const [i,setI]=useState(0);
+  const [rep,setRep]=useState(null);
+  const [score,setScore]=useState(0);
+  const q=file[i];
+  const [opts,setOpts]=useState(()=>melangeOpts(file[0]));
+  useEffect(()=>{setOpts(melangeOpts(q));setRep(null);},[i]);
+  const bonIdx=opts.indexOf(q.o[q.r]);
+  const valider=k=>{if(rep!==null)return;setRep(k);if(k===bonIdx)setScore(s=>s+1);};
+  const suite=()=>{if(i+1>=file.length){onQuitter();return;}setI(i+1);};
+  return(
+    <div>
+      <BarreExo i={i} n={file.length} score={score} onQuitter={onQuitter}/>
+      <div className="b" style={{background:fond,marginBottom:14}}>
+        <span className="kicker">{titre}</span>
+        <p style={{fontSize:12.5,margin:'10px 0 0',lineHeight:1.5}}>{consigne}</p>
+      </div>
+      <div className="b" style={{background:'var(--surface)'}}>
+        {rendu(q)}
+        <div style={{display:'flex',flexDirection:'column',gap:9,marginTop:16}}>
+          {opts.map((o,k)=>{
+            const bg=rep===null?'#fff':(k===bonIdx?'var(--mint)':(k===rep?'#ffd0c6':'#fff'));
+            return(
+              <button key={k} onClick={()=>valider(k)} disabled={rep!==null}
+                style={{textAlign:'left',padding:'11px 14px',fontSize:14.5,lineHeight:1.5,border:'2px solid var(--ink)',borderRadius:14,background:bg,cursor:rep===null?'pointer':'default'}}>{o}</button>
+            );
+          })}
+        </div>
+        {rep!==null&&<>
+          <Verdict bon={rep===bonIdx}>{q.ex}</Verdict>
+          <button onClick={suite} style={{...s.btn,marginTop:12,width:'100%',padding:'12px',fontSize:15,background:'var(--ink)',color:'#fff'}}>{i+1>=file.length?"Terminer":"Suivant →"}</button>
+        </>}
+      </div>
+    </div>
+  );
+}
+function melangeOpts(q){
+  let sh;
+  do{sh=[...q.o].sort(()=>Math.random()-0.5);}while(sh.every((x,k)=>x===q.o[k]));
+  return sh;
+}
+
+/* 5 ── PONCTUER */
+const SIGNES=["",",",";",":",".","!"];
+function ExoPonctuer({onQuitter}){
+  const [file]=useState(()=>[...SYNT_PONCTUER].sort(()=>Math.random()-0.5));
+  const [i,setI]=useState(0);
+  const [ch,setCh]=useState({});
+  const [fait,setFait]=useState(false);
+  const [score,setScore]=useState(0);
+  const q=file[i];
+  useEffect(()=>{setCh({});setFait(false);},[i]);
+  const justes=q.signes.filter((sg,k)=>ch[k]===sg).length;
+  const tout=justes===q.signes.length;
+  const valider=()=>{setFait(true);if(tout)setScore(s=>s+1);};
+  const suite=()=>{if(i+1>=file.length){onQuitter();return;}setI(i+1);};
+  return(
+    <div>
+      <BarreExo i={i} n={file.length} score={score} onQuitter={onQuitter}/>
+      <div className="b" style={{background:'var(--coral)',color:'#fff',marginBottom:14}}>
+        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>Ponctuer</span>
+        <p style={{fontSize:12.5,margin:'10px 0 0',lineHeight:1.5}}>La ponctuation a été retirée. Choisis le signe qui suit chaque vers.</p>
+      </div>
+      <div className="b" style={{background:'var(--surface)'}}>
+        {q.segments.map((seg,k)=>(
+          <div key={k} style={{display:'flex',gap:10,alignItems:'center',flexWrap:'wrap',marginBottom:10}}>
+            <span style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:16,lineHeight:1.5,flex:'1 1 240px'}}>{seg}</span>
+            <select value={ch[k]===undefined?'':ch[k]} disabled={fait}
+              onChange={e=>setCh(v=>({...v,[k]:e.target.value}))}
+              style={{padding:'7px 10px',fontSize:16,fontFamily:'inherit',border:'2px solid var(--ink)',borderRadius:10,
+                background:fait?(ch[k]===q.signes[k]?'var(--mint)':'#ffd0c6'):'#fff',minWidth:64}}>
+              <option value="">—</option>
+              {SIGNES.filter(Boolean).map(sg=><option key={sg} value={sg}>{sg}</option>)}
+            </select>
+            {fait&&ch[k]!==q.signes[k]&&<span style={{fontSize:13,fontWeight:700}}>→ {q.signes[k]}</span>}
+          </div>
+        ))}
+        <PuceSrc>{q.src}</PuceSrc>
+        {!fait
+          ?<button onClick={valider} style={{...s.btn,marginTop:16,width:'100%',padding:'12px',fontSize:15,background:'var(--violet)',color:'#fff'}}>Vérifier</button>
+          :<>
+            <Verdict bon={tout}>{(tout?"":justes+"/"+q.signes.length+" signes justes. ")+q.note}</Verdict>
+            <button onClick={suite} style={{...s.btn,marginTop:12,width:'100%',padding:'12px',fontSize:15,background:'var(--ink)',color:'#fff'}}>{i+1>=file.length?"Terminer":"Passage suivant →"}</button>
+          </>}
+      </div>
+    </div>
+  );
+}
+
+/* 6 ── IMITER */
+function ExoImiter({onQuitter}){
+  const [file]=useState(()=>[...SYNT_IMITER].sort(()=>Math.random()-0.5));
+  const [i,setI]=useState(0);
+  const [txt,setTxt]=useState('');
+  const [montre,setMontre]=useState(false);
+  const [coches,setCoches]=useState({});
+  const q=file[i];
+  useEffect(()=>{setTxt('');setMontre(false);setCoches({});},[i]);
+  const suite=()=>{if(i+1>=file.length){onQuitter();return;}setI(i+1);};
+  return(
+    <div>
+      <BarreExo i={i} n={file.length} score={Object.keys(coches).length?1:0} onQuitter={onQuitter}/>
+      <div className="b" style={{background:'var(--mint)',marginBottom:14}}>
+        <span className="kicker">Le modèle</span>
+        <p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:17,lineHeight:1.6,margin:'10px 0 0'}}>« {q.modele} »</p>
+        <PuceSrc>{q.src}</PuceSrc>
+        <p style={{fontSize:13.5,lineHeight:1.6,margin:'12px 0 0',padding:'9px 12px',background:'var(--paper)',border:'2px solid var(--ink)',borderRadius:12}}>
+          <strong>La structure :</strong> {q.structure}
+        </p>
+      </div>
+      <div className="b" style={{background:'var(--surface)'}}>
+        <span className="kicker" style={{background:'var(--yellow)'}}>À toi</span>
+        <p style={{fontSize:14,lineHeight:1.55,margin:'10px 0 0'}}>{q.consigne}</p>
+        <textarea value={txt} onChange={e=>setTxt(e.target.value)}
+          placeholder="Écris ta phrase…"
+          style={{width:'100%',minHeight:80,marginTop:14,padding:'12px 14px',fontFamily:'var(--serif)',fontStyle:'italic',fontSize:15,lineHeight:1.6,
+            border:'2px solid var(--ink)',borderRadius:14,background:'#fff',resize:'vertical',boxSizing:'border-box'}}/>
+        {!montre
+          ?<button onClick={()=>setMontre(true)} disabled={!txt.trim()} style={{...s.btn,marginTop:12,width:'100%',padding:'12px',fontSize:15,background:txt.trim()?'var(--violet)':'#ddd',color:'#fff'}}>Vérifier ma phrase</button>
+          :<div className="fade">
+            <p style={s.label} >Relis-toi : ta phrase respecte-t-elle le patron ?</p>
+            <div style={{display:'flex',flexDirection:'column',gap:8}}>
+              {q.criteres.map((c,k)=>(
+                <button key={k} onClick={()=>setCoches(v=>({...v,[k]:!v[k]}))}
+                  style={{textAlign:'left',display:'flex',gap:10,alignItems:'center',padding:'10px 13px',fontSize:14,lineHeight:1.45,
+                    border:'2px solid var(--ink)',borderRadius:12,background:coches[k]?'var(--mint)':'#fff',cursor:'pointer'}}>
+                  <span>{coches[k]?'☑':'☐'}</span><span style={{flex:1}}>{c}</span>
+                </button>
+              ))}
+            </div>
+            <button onClick={suite} style={{...s.btn,marginTop:14,width:'100%',padding:'12px',fontSize:15,background:'var(--ink)',color:'#fff'}}>{i+1>=file.length?"Terminer":"Modèle suivant →"}</button>
+          </div>}
+      </div>
+    </div>
+  );
+}
+
+/* ── LE MODULE SYNTAXE ─────────────────────────────────────────────────── */
+const EXOS_SYNT=[
+  {id:'noyau',ico:'🎯',titre:"Trouver le noyau",bg:'var(--sky)',
+   desc:"Le sujet et le verbe, dans des vers où l'ordre est bousculé. L'exercice à faire en premier si tu es perdu."},
+  {id:'ordre',ico:'🔀',titre:"Remettre en ordre",bg:'var(--yellow)',
+   desc:"Un vers inversé, à remettre dans l'ordre de la prose. C'est le geste qui permet ensuite de comprendre n'importe quel texte."},
+  {id:'relier',ico:'🔗',titre:"Relier deux phrases",bg:'var(--lilac)',
+   desc:"Juxtaposer, coordonner, subordonner : trois façons de joindre deux idées, et trois sens différents."},
+  {id:'liaison',ico:'🧩',titre:"Le bon mot de liaison",bg:'var(--pink)',
+   desc:"Pronoms relatifs et connecteurs logiques, dans de vraies phrases de Marot, Du Bellay, Saint-Amant et Corneille."},
+  {id:'ponctuer',ico:'❓',titre:"Ponctuer",bg:'var(--coral)',
+   desc:"La ponctuation a disparu : à toi de la remettre. On découvre que ponctuer, c'est déjà interpréter."},
+  {id:'imiter',ico:'✍️',titre:"Imiter une phrase",bg:'var(--mint)',
+   desc:"Écrire la sienne sur le patron d'un vers. Le versant productif : c'est en construisant qu'on comprend la construction."},
+];
+
+function SyntaxeModule(){
+  const [exo,setExo]=useState(null);
+  const fin=()=>setExo(null);
+  if(exo==='noyau') return <ExoNoyau onQuitter={fin}/>;
+  if(exo==='ordre') return <ExoOrdre onQuitter={fin}/>;
+  if(exo==='ponctuer') return <ExoPonctuer onQuitter={fin}/>;
+  if(exo==='imiter') return <ExoImiter onQuitter={fin}/>;
+  if(exo==='relier') return <ExoQCM data={SYNT_RELIER} onQuitter={fin}
+    titre="Relier deux phrases" fond="var(--lilac)"
+    consigne="Deux phrases simples, et un lien à exprimer. Choisis la bonne façon de les joindre."
+    rendu={q=><div>
+      <p style={{fontFamily:'var(--serif)',fontSize:16,lineHeight:1.6,margin:0}}>{q.p1}</p>
+      <p style={{fontFamily:'var(--serif)',fontSize:16,lineHeight:1.6,margin:'4px 0 0'}}>{q.p2}</p>
+      <p style={{fontSize:13.5,fontWeight:700,margin:'12px 0 0',padding:'9px 12px',background:'var(--paper)',border:'2px solid var(--ink)',borderRadius:12}}>→ {q.but}</p>
+    </div>}/>;
+  if(exo==='liaison') return <ExoQCM data={SYNT_LIAISON} onQuitter={fin}
+    titre="Le bon mot de liaison" fond="var(--pink)"
+    consigne="Quel mot complète la phrase ? Demande-toi d'abord quelle fonction il occupe."
+    rendu={q=><div>
+      <p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:17,lineHeight:1.6,margin:0}}>« {q.phrase} »</p>
+      <PuceSrc>{q.src}</PuceSrc>
+    </div>}/>;
+  return(
+    <div>
+      <div className="b" style={{background:'var(--sky)',marginBottom:'1.25rem'}}>
+        <span className="kicker">🛠 Travailler sa syntaxe</span>
+        <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>Construire une phrase, comprendre une phrase</h2>
+        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:660}}>Six exercices courts, tous bâtis sur les textes de l'année : Marot, Saint-Amant, Du Bellay et <em>Médée</em>. Commence par « Trouver le noyau » : savoir repérer le sujet et le verbe, c'est ce qui débloque tout le reste.</p>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(250px,1fr))',gap:16}}>
+        {EXOS_SYNT.map(e=>(
+          <button key={e.id} className="b" onClick={()=>setExo(e.id)} style={{background:e.bg,cursor:'pointer',textAlign:'left',display:'flex',flexDirection:'column',gap:8}}>
+            <span style={{fontSize:34}}>{e.ico}</span>
+            <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:23,lineHeight:1.1}}>{e.titre}</span>
+            <span style={{fontSize:13.5,lineHeight:1.5}}>{e.desc}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── FICHES DE RÉVISION PAR GENRE ──────────────────────────────────────── */
+function GenreModule({genre,onBack}){
+  const f=FICHES_2DE[genre.id];
+  return(
+    <div>
+      <div className="b" style={{background:genre.c,color:'#fff',marginBottom:'1.25rem'}}>
+        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>{genre.ico} {genre.label}</span>
+        <h2 style={{fontSize:'clamp(24px,4vw,34px)',lineHeight:1.05,margin:'10px 0 4px',fontStyle:'italic'}}>{f.oeuvre}</h2>
+        <p style={{fontSize:14,opacity:0.92,margin:0}}>{f.sous}</p>
+      </div>
+      <p style={s.label}>Les fiches de révision</p>
+      <CoursObjet info={f} c={genre.c}/>
+    </div>
+  );
+}
+
 /* ── CHOIX DE LA CLASSE ─────────────────────────────────────────────────────
    Deux livres fermés ; au clic, la couverture pivote comme on ouvre un livre,
    puis la classe s'ouvre. Rien ne pivote si la personne a demandé moins
@@ -5450,20 +6089,76 @@ function ChoixNiveau({onChoisir}){
 }
 
 function AppSeconde({onRetour}){
+  const [vue,setVue]=useState('home');
+  const [genre,setGenre]=useState(null);
+  const accueil=()=>{setVue('home');setGenre(null);window.scrollTo(0,0);};
+  const go=v=>{setVue(v);window.scrollTo(0,0);};
+  const ouvrir=g=>{setGenre(g);setVue('genre');window.scrollTo(0,0);};
+  const OUTILS_2DE=[
+    {id:'mouvements',ico:'🗺',titre:'Mouvements littéraires',desc:"Les grands mouvements, leurs repères et leurs textes",bg:'var(--lilac)'},
+    {id:'syntaxe',ico:'🛠',titre:'Travailler sa syntaxe',desc:"Six exercices sur les textes de l'année",bg:'var(--sky)'},
+  ];
   return(
     <div style={{maxWidth:1000,margin:'0 auto',padding:'1rem 1rem 6rem'}}>
       <nav style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,marginBottom:'1.5rem'}}>
-        <span style={{display:'flex',alignItems:'center',gap:10}}>
+        <button onClick={accueil} style={{background:'none',border:'none',display:'flex',alignItems:'center',gap:10,padding:0,cursor:'pointer'}}>
           <span style={{width:38,height:38,borderRadius:12,background:'var(--mint)',border:'2px solid var(--ink)',boxShadow:'2px 2px 0 var(--ink)',display:'grid',placeItems:'center',fontFamily:'var(--display)',fontWeight:800,fontSize:19}}>B</span>
           <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:16}}>Français · 2des</span>
+        </button>
+        <span style={{display:'flex',alignItems:'center',gap:10}}>
+          {vue==='home'
+            ?<span className="masque-tel" style={{fontSize:12.5,color:'var(--muted)',fontWeight:500}}>Mme Berger · 2des</span>
+            :<button onClick={accueil} style={{...s.btn,fontSize:12}}>← Accueil</button>}
+          <button onClick={onRetour} title="Revenir au choix de la classe" style={{...s.btn,fontSize:12}}>⇄ Classe</button>
         </span>
-        <button onClick={onRetour} style={{...s.btn,fontSize:12}}>⇄ Classe</button>
       </nav>
-      <div className="b" style={{background:'#1f7a5a',color:'#fff'}}>
-        <span className="kicker" style={{background:'var(--mint)',color:'var(--ink)'}}>2des · Mme Berger</span>
-        <h1 style={{fontSize:'clamp(30px,5.5vw,46px)',lineHeight:1.05,margin:'12px 0 10px'}}>Votre espace arrive bientôt</h1>
-        <p style={{fontSize:15.5,lineHeight:1.6,maxWidth:620}}>Cet espace sera construit à partir de nos séquences, comme celui des premières : le cours, les textes, les jeux et les quiz. Revenez d'ici peu.</p>
-      </div>
+
+      {vue==='home'&&(
+        <div>
+          <header style={{marginBottom:'2rem'}}>
+            <div><span className="chip" style={{background:'var(--mint)'}}>2des · Mme Berger</span></div>
+            <h1 className="mega">Réviser<br/>le français<span style={{color:'var(--coral)'}}>.</span></h1>
+            <p style={{fontSize:'clamp(15px,2vw,18px)',lineHeight:1.55,maxWidth:560,color:'var(--muted)'}}>Les fiches de l'année, genre par genre, et de quoi s'entraîner.</p>
+          </header>
+          <div className="bento">
+            {GENRES_2DE.map((g,gi)=>{
+              const f=FICHES_2DE[g.id];
+              return(
+                <div key={g.id} className="b click span-3" onClick={()=>ouvrir(g)} style={{background:g.c,color:'#fff',display:'flex',flexDirection:'column',gap:14}}>
+                  <div className="deco" aria-hidden="true" style={{position:'absolute',right:-70,top:-70,width:170,height:170,borderRadius:'50%',background:gi===0?'var(--pink)':'var(--sky)',border:'2px solid var(--ink)'}}/>
+                  <span className="kicker" style={{color:'var(--ink)',background:'var(--yellow)',alignSelf:'flex-start',position:'relative'}}>{g.ico} {g.label}</span>
+                  <div style={{position:'relative'}}>
+                    <h3 style={{fontSize:'clamp(24px,3.2vw,33px)',lineHeight:1.05,paddingRight:28,fontStyle:'italic'}}>{f.oeuvre}</h3>
+                    <p style={{fontSize:14,marginTop:8,opacity:0.92}}>{f.sous}</p>
+                  </div>
+                  <div style={{marginTop:'auto',position:'relative'}}>
+                    <span className="chip" style={{background:'var(--yellow)'}}>{f.cours.length} fiches</span>
+                    <div style={{marginTop:14}}>
+                      <button onClick={e=>{e.stopPropagation();ouvrir(g);}} style={{...s.btn,fontSize:14,padding:'10px 18px'}}>Ouvrir les fiches →</button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <h2 className="sec">S'entraîner</h2>
+          <div className="tools">
+            {OUTILS_2DE.map(t=>(
+              <button key={t.id} className="b" onClick={()=>go(t.id)} style={{background:t.bg,display:'flex',flexDirection:'column',gap:10,padding:18}}>
+                <span className="ico">{t.ico}</span>
+                <span>
+                  <span style={{display:'block',fontFamily:'var(--display)',fontWeight:800,fontSize:21,lineHeight:1.1}}>{t.titre}</span>
+                  <span style={{display:'block',fontSize:13.5,marginTop:4,lineHeight:1.45}}>{t.desc}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {vue==='genre'&&genre&&<GenreModule genre={genre} onBack={accueil}/>}
+      {vue==='mouvements'&&<MouvementsModule onBack={accueil}/>}
+      {vue==='syntaxe'&&<SyntaxeModule/>}
     </div>
   );
 }
