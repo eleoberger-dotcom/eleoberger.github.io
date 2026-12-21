@@ -6371,9 +6371,202 @@ function CommentaireModule(){
   );
 }
 
+/* ── VOCABULAIRE DES SÉQUENCES (secondes) ──────────────────────────────── */
+const VOCAB_2DE={
+  poesie:[
+    {t:"Blason",d:"Poème assez court, de 30 à 40 vers en octosyllabes ou décasyllabes à rimes plates, qui fait l'éloge d'un détail du corps.",ex:"Le genre naît avec le « Blason du beau tétin » de Marot, en 1535."},
+    {t:"Contre-blason",d:"Le renversement satirique du blason : le blâme du même détail, décrit de façon moqueuse.",ex:"Marot écrit les deux, le beau et le laid tétin."},
+    {t:"Épigramme",d:"Petit poème satirique qui se termine par un trait piquant.",ex:"Les blasons de Marot paraissent dans ses *Épigrammes*."},
+    {t:"Sonnet",d:"Poème de quatorze vers : deux quatrains, puis deux tercets.",ex:"Celui de Du Bellay est en alexandrins, les quatrains rimant en ABBA."},
+    {t:"Chute",d:"Le dernier vers d'un sonnet, qui porte souvent le trait d'esprit. On dit aussi la pointe.",ex:"« Ils se prennent à rire, et ne savent pourquoi. »"},
+    {t:"Satire",d:"Œuvre qui dénonce en se moquant. Du latin *satira*, qui désignait d'abord une macédoine de légumes, un plat mêlant toutes sortes d'ingrédients.",ex:"Du Bellay fait la satire des courtisans."},
+    {t:"Satyre",d:"Demi-dieu aux jambes de chèvre, compagnon de Dionysos. Rien à voir avec la satire, malgré l'homonymie : l'un vient du grec *saturos*, l'autre du latin.",ex:"Les deux mots sont constamment confondus. C'est le piège classique."},
+    {t:"Burlesque",d:"Traiter un sujet noble en termes vulgaires.",ex:"Le contre-blason ravale au trivial ce que le blason avait élevé."},
+    {t:"Héroï-comique",d:"L'inverse exact du burlesque : traiter un sujet vulgaire dans un style noble.",ex:"Un combat de grenouilles raconté comme une bataille d'Homère."},
+    {t:"Farce",d:"Le comique médiéval, gros et physique, fondé sur les coups et les ruses.",ex:"*Le Roman de Fauvel*, où une foule d'hypocrites vient « torcher » l'âne."},
+    {t:"Les mètres",d:"Le vers porte le nom du nombre de ses syllabes : huit, l'octosyllabe ; dix, le décasyllabe ; douze, l'alexandrin.",ex:"Le « e » final compte devant une consonne, pas devant une voyelle ni en fin de vers."},
+    {t:"Césure",d:"La coupe qui partage l'alexandrin après la sixième syllabe. Chacune des deux moitiés s'appelle un hémistiche."},
+    {t:"Diérèse",d:"Prononcer en deux syllabes deux voyelles qu'on fond d'ordinaire en une seule, pour obtenir le compte du vers.",ex:"« pas-si-on » au lieu de « pas-sion »."},
+    {t:"Synérèse",d:"L'inverse de la diérèse : fondre en une seule syllabe deux voyelles qu'on sépare d'ordinaire."},
+    {t:"Disposition des rimes",d:"Plates ou suivies, en AABB ; croisées, en ABAB ; embrassées, en ABBA.",ex:"Marot rime plat : œuf / neuf, puis rose / chose. Du Bellay embrasse : œil / faire / contrefaire / appareil."},
+    {t:"Qualité des rimes",d:"Rime pauvre : un seul son commun. Suffisante : deux. Riche : trois ou plus."},
+    {t:"Rime féminine",d:"Rime qui se termine par un « e » muet. Sinon elle est masculine. Les poètes classiques alternent les deux.",ex:"Attention : cela n'a rien à voir avec le genre du mot."},
+    {t:"Anaphore",d:"Répétition d'un même mot en tête de vers, de phrase ou de proposition.",ex:"L'anaphore de « Tetin » chez Marot transforme le blason en litanie."},
+    {t:"Périphrase",d:"Désigner une chose par une expression au lieu de son nom.",ex:"« ces vieux singes de cour » pour les courtisans."},
+    {t:"La Pléiade",d:"Groupe de poètes du XVIe siècle, autour de Ronsard et Du Bellay, qui veut enrichir et illustrer la langue française.",ex:"Du Bellay publie en 1549 *Défense et illustration de la langue française*."},
+    {t:"Pétrarquisme",d:"L'imitation de Pétrarque et de son sonnet amoureux, modèle dominant de la poésie du XVIe siècle.",ex:"Du Bellay en détourne la forme vers la satire et la nostalgie du pays natal."},
+    {t:"Courtisan",d:"Celui qui vit à la cour et cherche les faveurs du prince. Le personnage entre dans les lettres au XVIe siècle, quand les rois centralisent la cour.",ex:"La Boétie en fait un « tyranneau », Du Bellay un « vieux singe de cour »."},
+  ],
+  theatre2:[
+    {t:"Tragédie",d:"Pièce en cinq actes et en vers, au sujet emprunté à l'Antiquité ou à l'histoire, avec des personnages de haut rang.",ex:"*Médée* est la première tragédie de Corneille, créée en 1635."},
+    {t:"Catharsis",d:"La purgation des passions : la tragédie suscite la terreur et la pitié pour en débarrasser le spectateur.",ex:"Aristote parle d'une action « qui par la pitié et la crainte purge de semblables passions »."},
+    {t:"Règle des trois unités",d:"Une seule action, en un seul lieu, en une seule journée."},
+    {t:"Vraisemblance",d:"Ce qui est représenté doit pouvoir être cru par le spectateur. Ce n'est pas la vérité, mais ce qui en a l'air."},
+    {t:"Bienséance",d:"On ne montre pas la violence sur scène : on la raconte.",ex:"C'est de là que vient l'importance du récit dans la tragédie classique."},
+    {t:"Dilemme cornélien",d:"Le déchirement d'un personnage entre deux devoirs également impérieux, dont aucun ne peut être sacrifié sans faute.",ex:"« Je regrette Médée, et j'adore Créuse. »"},
+    {t:"Double énonciation",d:"Le personnage parle à un autre personnage et, en même temps, au public. Toute réplique de théâtre a donc deux destinataires.",ex:"C'est ce qui rend possibles l'ironie tragique et l'aparté."},
+    {t:"Stichomythie",d:"Des répliques très brèves qui s'enchaînent, souvent vers pour vers.",ex:"Elle accélère le rythme et marque la montée de la tension."},
+    {t:"Tirade",d:"Une longue réplique, prononcée d'un seul tenant par un personnage qui n'est pas seul."},
+    {t:"Monologue",d:"Un personnage, seul en scène, parle à voix haute. À ne pas confondre avec la tirade.",ex:"Dans le sien, Médée s'adresse à des interlocuteurs imaginaires."},
+    {t:"Aparté",d:"Une parole prononcée par un personnage et que seul le spectateur est censé entendre."},
+    {t:"Didascalie",d:"Une indication scénique, qui n'est pas prononcée par les personnages.",ex:"Décor, gestes, ton, entrées et sorties."},
+    {t:"Scène d'exposition",d:"La ou les premières scènes, qui doivent informer, intéresser, et lancer l'action."},
+    {t:"Nœud",d:"Le moment où le conflit est noué, où l'action ne peut plus revenir en arrière."},
+    {t:"Péripétie et coup de théâtre",d:"La péripétie est un retournement dans le déroulement de l'action ; le coup de théâtre est brusque et imprévu, et change tout d'un coup."},
+    {t:"Dénouement",d:"La fin de la pièce, où le conflit se résout.",ex:"Celui de *Médée* est scandaleux : la criminelle n'est pas punie, elle s'échappe sur son char."},
+    {t:"Registre tragique",d:"Celui qui met en scène un personnage écrasé par une force qui le dépasse : les dieux, la fatalité, la passion."},
+    {t:"Registre pathétique",d:"Celui qui cherche à émouvoir, à faire éprouver au spectateur la souffrance d'un personnage. Le tragique écrase, le pathétique attendrit."},
+    {t:"Confident",d:"Personnage secondaire à qui le héros se confie, et qui permet au spectateur d'entendre ses pensées sans monologue.",ex:"Nérine pour Médée, Pollux pour Jason."},
+    {t:"Récit",d:"Au théâtre, la narration par un personnage d'un événement qu'on ne peut pas montrer sur scène.",ex:"Conséquence directe de la règle de bienséance."},
+    {t:"Mythe",d:"Récit traditionnel que chaque époque réinterprète à sa façon.",ex:"Médée traverse les siècles, d'Euripide à Sénèque, de Corneille à Pasolini."},
+  ],
+};
+
+/* ── LE MODULE VOCABULAIRE ─────────────────────────────────────────────── */
+function VocabFiches({liste}){
+  const [ouvert,setOuvert]=useState(null);
+  return(
+    <div style={{display:'flex',flexDirection:'column',gap:8}}>
+      {liste.map((m,k)=>{
+        const o=ouvert===k;
+        return(
+          <div key={m.t} style={{...s.card,padding:0,overflow:'hidden'}}>
+            <button onClick={()=>setOuvert(o?null:k)} style={{width:'100%',textAlign:'left',padding:'0.9rem 1.1rem',background:'none',border:'none',cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center',gap:10}}>
+              <span style={{fontSize:15,fontWeight:600}}>{m.t}</span>
+              <span style={{color:'#888'}}>{o?'▲':'▼'}</span>
+            </button>
+            {o&&(
+              <div className="fade" style={{padding:'0 1.1rem 1.1rem',borderTop:'0.5px solid #eee'}}>
+                <p style={{fontSize:14,lineHeight:1.65,margin:'10px 0 0'}}><Ital>{m.d}</Ital></p>
+                {m.ex&&<p style={{fontSize:13.5,lineHeight:1.6,margin:'9px 0 0',padding:'8px 11px',background:'var(--paper)',border:'2px solid var(--ink)',borderRadius:11}}><Ital>{m.ex}</Ital></p>}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function VocabFlash({liste,c}){
+  const [file,setFile]=useState(()=>[...liste].sort(()=>Math.random()-0.5));
+  const [i,setI]=useState(0);
+  const [face,setFace]=useState(false);
+  const [su,setSu]=useState(0);
+  const [fini,setFini]=useState(false);
+  const m=file[i];
+  const juger=ok=>{
+    if(ok)setSu(x=>x+1);
+    if(i+1>=file.length){setFini(true);return;}
+    setI(i+1);setFace(false);
+  };
+  const relancer=()=>{setFile([...liste].sort(()=>Math.random()-0.5));setI(0);setFace(false);setSu(0);setFini(false);};
+  if(fini) return(
+    <div className="b" style={{background:'var(--mint)',textAlign:'center',padding:'2rem 1.25rem'}}>
+      <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:44,lineHeight:1,margin:0}}>{su}/{file.length}</p>
+      <p style={{fontWeight:600,marginTop:8}}>{su===file.length?"Tout le vocabulaire est su !":"Reprends les cartes que tu as ratées."}</p>
+      <button onClick={relancer} style={{...s.btn,marginTop:16,background:'var(--ink)',color:'#fff'}}>🔄 Refaire le paquet</button>
+    </div>
+  );
+  return(
+    <div>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:8,flexWrap:'wrap'}}>
+        <span className="chip" style={{background:'var(--yellow)'}}>Carte {i+1}/{file.length} · {su} sues</span>
+        <button onClick={relancer} style={{...s.btn,fontSize:12}}>🔄 Recommencer</button>
+      </div>
+      <button onClick={()=>setFace(true)} disabled={face}
+        className="b" style={{width:'100%',textAlign:'left',background:face?'var(--surface)':c,color:face?'inherit':'#fff',minHeight:200,cursor:face?'default':'pointer',display:'flex',flexDirection:'column',justifyContent:'center',gap:12}}>
+        <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:'clamp(26px,4.4vw,36px)',lineHeight:1.1}}>{m.t}</span>
+        {face
+          ?<span className="fade">
+            <span style={{display:'block',fontSize:15,lineHeight:1.65}}><Ital>{m.d}</Ital></span>
+            {m.ex&&<span style={{display:'block',fontSize:13.5,lineHeight:1.6,marginTop:10,padding:'8px 11px',background:'var(--paper)',border:'2px solid var(--ink)',borderRadius:11}}><Ital>{m.ex}</Ital></span>}
+          </span>
+          :<span style={{fontSize:13.5,opacity:0.9}}>Clique pour voir la définition</span>}
+      </button>
+      {face&&(
+        <div className="fade" style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:14}}>
+          <button onClick={()=>juger(true)} style={{...s.btn,flex:'1 1 150px',padding:'12px',background:'var(--mint)'}}>✅ Je savais</button>
+          <button onClick={()=>juger(false)} style={{...s.btn,flex:'1 1 150px',padding:'12px',background:'var(--coral)',color:'#fff'}}>❌ À revoir</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function VocabQuiz({liste}){
+  const faire=()=>{
+    const ordre=[...liste].sort(()=>Math.random()-0.5).slice(0,10);
+    return ordre.map(m=>{
+      const faux=liste.filter(x=>x.t!==m.t).sort(()=>Math.random()-0.5).slice(0,3).map(x=>x.t);
+      return {m,opts:[m.t,...faux].sort(()=>Math.random()-0.5)};
+    });
+  };
+  const [file,setFile]=useState(faire);
+  const [i,setI]=useState(0);
+  const [rep,setRep]=useState(null);
+  const [score,setScore]=useState(0);
+  const [fini,setFini]=useState(false);
+  const q=file[i];
+  const valider=t=>{if(rep)return;setRep(t);if(t===q.m.t)setScore(x=>x+1);};
+  const suite=()=>{if(i+1>=file.length){setFini(true);return;}setI(i+1);setRep(null);};
+  const relancer=()=>{setFile(faire());setI(0);setRep(null);setScore(0);setFini(false);};
+  if(fini) return(
+    <div className="b" style={{background:score===file.length?'var(--mint)':'var(--yellow)',textAlign:'center',padding:'2rem 1.25rem'}}>
+      <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:44,lineHeight:1,margin:0}}>{score}/{file.length}</p>
+      <p style={{fontWeight:600,marginTop:8}}>{score===file.length?"Sans faute !":"Relis les fiches, puis retente."}</p>
+      <button onClick={relancer} style={{...s.btn,marginTop:16,background:'var(--ink)',color:'#fff'}}>🔄 Dix autres mots</button>
+    </div>
+  );
+  return(
+    <div>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:8,flexWrap:'wrap'}}>
+        <span className="chip" style={{background:'var(--yellow)'}}>{i+1}/{file.length} · {score} justes</span>
+        <button onClick={relancer} style={{...s.btn,fontSize:12}}>🔄 Recommencer</button>
+      </div>
+      <div className="b" style={{background:'var(--surface)'}}>
+        <span className="kicker" style={{background:'var(--sky)'}}>De quel mot s'agit-il ?</span>
+        <p style={{fontSize:15.5,lineHeight:1.65,margin:'12px 0 0'}}><Ital>{q.m.d}</Ital></p>
+        <div style={{display:'flex',flexDirection:'column',gap:9,marginTop:16}}>
+          {q.opts.map(o=>{
+            const bg=rep===null?'#fff':(o===q.m.t?'var(--mint)':(o===rep?'#ffd0c6':'#fff'));
+            return <button key={o} onClick={()=>valider(o)} disabled={rep!==null}
+              style={{textAlign:'left',padding:'11px 14px',fontSize:15,fontWeight:600,border:'2px solid var(--ink)',borderRadius:14,background:bg,cursor:rep===null?'pointer':'default'}}>{o}</button>;
+          })}
+        </div>
+        {rep!==null&&<>
+          <Verdict bon={rep===q.m.t}>{q.m.ex?<Ital>{q.m.ex}</Ital>:"« "+q.m.t+" » : "+q.m.d}</Verdict>
+          <button onClick={suite} style={{...s.btn,marginTop:12,width:'100%',padding:'12px',fontSize:15,background:'var(--ink)',color:'#fff'}}>{i+1>=file.length?"Voir le score":"Suivant →"}</button>
+        </>}
+      </div>
+    </div>
+  );
+}
+
+function VocabModule({liste,c}){
+  const [mode,setMode]=useState('fiches');
+  const MODES=[['fiches','📖 Les mots'],['flash','🃏 Cartes flash'],['quiz','🎯 Quiz']];
+  return(
+    <div>
+      <div className="b" style={{background:'var(--mint)',marginBottom:'1.1rem'}}>
+        <span className="kicker">🔤 Vocabulaire de la séquence</span>
+        <p style={{fontSize:14,lineHeight:1.6,margin:'10px 0 0',maxWidth:620}}>{liste.length} mots à connaître. Lis-les d'abord, puis teste-toi avec les cartes, et finis par le quiz — c'est l'effort de rappel qui fixe la mémoire, pas la relecture.</p>
+      </div>
+      <div style={s.tabbar}>
+        {MODES.map(([k,l])=><button key={k} style={s.tab(mode===k)} onClick={()=>setMode(k)}>{l}</button>)}
+      </div>
+      {mode==='fiches'&&<VocabFiches liste={liste}/>}
+      {mode==='flash'&&<VocabFlash key="f" liste={liste} c={c}/>}
+      {mode==='quiz'&&<VocabQuiz key="q" liste={liste}/>}
+    </div>
+  );
+}
+
 /* ── FICHES DE RÉVISION PAR GENRE ──────────────────────────────────────── */
 function GenreModule({genre,onBack}){
   const f=FICHES_2DE[genre.id];
+  const [tab,setTab]=useState('fiches');
+  const TABS=[['fiches','📖 Fiches de révision'],['vocab','🔤 Vocabulaire']];
   return(
     <div>
       <div className="b" style={{background:genre.c,color:'#fff',marginBottom:'1.25rem'}}>
@@ -6381,8 +6574,11 @@ function GenreModule({genre,onBack}){
         <h2 style={{fontSize:'clamp(24px,4vw,34px)',lineHeight:1.05,margin:'10px 0 4px'}}>{f.oeuvre}</h2>
         <p style={{fontSize:14,opacity:0.92,margin:0}}><Ital>{f.sous}</Ital></p>
       </div>
-      <p style={s.label}>Les fiches de révision</p>
-      <CoursObjet info={f} c={genre.c}/>
+      <div style={s.tabbar}>
+        {TABS.map(([k,l])=><button key={k} style={s.tab(tab===k)} onClick={()=>setTab(k)}>{l}</button>)}
+      </div>
+      {tab==='fiches'&&<CoursObjet info={f} c={genre.c}/>}
+      {tab==='vocab'&&<VocabModule key={genre.id} liste={VOCAB_2DE[genre.id]} c={genre.c}/>}
     </div>
   );
 }
@@ -6487,7 +6683,7 @@ function AppSeconde({onRetour}){
                     <p style={{fontSize:14,marginTop:8,opacity:0.92}}><Ital>{f.sous}</Ital></p>
                   </div>
                   <div style={{marginTop:'auto',position:'relative'}}>
-                    <span className="chip" style={{background:'var(--yellow)'}}>{f.cours.length} fiches</span>
+                    <span className="chip" style={{background:'var(--yellow)'}}>{f.cours.length} fiches · {VOCAB_2DE[g.id].length} mots</span>
                     <div style={{marginTop:14}}>
                       <button onClick={e=>{e.stopPropagation();ouvrir(g);}} style={{...s.btn,fontSize:14,padding:'10px 18px'}}>Ouvrir les fiches →</button>
                     </div>
