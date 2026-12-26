@@ -4,12 +4,20 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Vers le bac de français — Mme Berger</title>
-<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<meta name="theme-color" content="#fbf6ee"/>
+<meta name="apple-mobile-web-app-title" content="Français"/>
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png"/>
+<link rel="icon" type="image/png" href="icones/icone-192.png"/>
+<script>
+/* Application installable : le navigateur propose l'installation avant que la page soit prête, on garde la proposition */
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__installer=e;window.dispatchEvent(new Event('installable'));});
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+</script>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="vendor/babel.min.js"></script>
+<link href="vendor/polices.css" rel="stylesheet"/>
 <style>
 :root{
   --paper:#fbf6ee;--surface:#ffffff;--ink:#16121d;--muted:#5f5968;--faint:#8d8795;
@@ -274,7 +282,8 @@ function createAudio(type){
   audio.addEventListener('error',()=>{
     const code=audio.error?.code;
     let msg='Erreur audio';
-    if(code===4) msg=`Fichier "${src}" introuvable sur le serveur.`;
+    if(code===4&&navigator.onLine) msg=`Fichier "${src}" introuvable sur le serveur.`;
+    else if(!navigator.onLine) msg='La musique demande une connexion internet.';
     else if(code===2) msg='Erreur réseau au chargement.';
     else if(code===3) msg='Erreur de décodage du fichier.';
     else if(code===1) msg='Chargement interrompu.';
@@ -7004,6 +7013,45 @@ function Livre({titre,sous,couleur,accent,onEntrer,ouvert}){
   );
 }
 
+/* Bouton d'installation : direct sur Android et ordinateur (Chrome, Edge), mode d'emploi sur iPhone et iPad.
+   Rien ne s'affiche si le site est déjà ouvert comme application. */
+function InstallerAppli(){
+  const [invite,setInvite]=useState(()=>window.__installer||null);
+  const [aide,setAide]=useState(false);
+  const [fait,setFait]=useState(false);
+  useEffect(()=>{
+    const pret=()=>setInvite(window.__installer);
+    const installe=()=>{window.__installer=null;setInvite(null);setFait(true);};
+    pret();
+    window.addEventListener('installable',pret);
+    window.addEventListener('appinstalled',installe);
+    return()=>{window.removeEventListener('installable',pret);window.removeEventListener('appinstalled',installe);};
+  },[]);
+  const ouverteEnAppli=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ouverteEnAppli)return null;
+  if(fait)return <p role="status" style={{marginTop:'2.2rem',fontSize:14,fontWeight:600}}>C'est installé : cherche l'icône « Français » parmi tes applications.</p>;
+  if(!invite&&!ios)return null;
+  const installer=async()=>{
+    if(!invite){setAide(a=>!a);return;}
+    invite.prompt();
+    await invite.userChoice;
+    window.__installer=null;setInvite(null);
+  };
+  return(
+    <div style={{marginTop:'2.2rem',display:'flex',flexDirection:'column',alignItems:'center',gap:12}}>
+      <button onClick={installer} aria-expanded={invite?undefined:aide} style={{...s.btn,fontSize:14,padding:'11px 20px',background:'var(--yellow)'}}>Installer l'application</button>
+      {aide&&!invite&&(
+        <ol style={{...s.card,maxWidth:380,padding:'1rem 1.2rem 1rem 2.2rem',fontSize:14,lineHeight:1.6}}>
+          <li>Ouvre cette page dans Safari.</li>
+          <li>Touche le bouton Partager (le carré avec une flèche vers le haut).</li>
+          <li>Choisis « Sur l'écran d'accueil », puis « Ajouter ».</li>
+        </ol>
+      )}
+    </div>
+  );
+}
+
 function ChoixNiveau({onChoisir}){
   const [ouvert,setOuvert]=useState(null);
   const [part,setPart]=useState(false);
@@ -7025,6 +7073,7 @@ function ChoixNiveau({onChoisir}){
         <Livre titre="Premières" sous="Vers le bac de français" couleur="#7b6ef0" accent="var(--yellow)"
           ouvert={ouvert==='premiere'} onEntrer={()=>entrer('premiere')}/>
       </div>
+      <InstallerAppli/>
     </div>
   );
 }
