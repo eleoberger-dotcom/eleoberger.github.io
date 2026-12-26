@@ -99,7 +99,6 @@ button.b:not(:disabled):hover,.b.click:hover{transform:translate(-2px,-2px);box-
 .carte-in{animation:carteIn .45s cubic-bezier(.2,.8,.3,1) both}
 .jauge{position:relative;height:14px;border-radius:999px;border:2px solid var(--ink);background:rgba(255,255,255,0.3);overflow:visible}
 .jauge-plein{height:100%;border-radius:999px;background:var(--yellow);transition:width .6s cubic-bezier(.2,.8,.3,1)}
-.jauge-plume{position:absolute;top:50%;font-size:19px;transition:left .6s cubic-bezier(.2,.8,.3,1);animation:plumeVole 2.6s ease-in-out infinite;pointer-events:none}
 .tampon{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);
   background:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:18px;
   animation:tamponPose .5s cubic-bezier(.2,1.4,.4,1) both;z-index:2}
@@ -107,7 +106,6 @@ button.b:not(:disabled):hover,.b.click:hover{transform:translate(-2px,-2px);box-
 .confettis span{position:absolute;top:0;width:9px;height:14px;border:2px solid var(--ink);border-radius:2px;animation:chute linear both}
 @media (prefers-reduced-motion:reduce){
   .carte-in,.tampon{animation:none}
-  .jauge-plume{animation:none}
   .confettis{display:none}
 }
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -768,36 +766,36 @@ const QUESTIONS_ORAL=[
 
 /* ── METHODE & GRAMMAIRE ────────────────────────────────────────────────── */
 const METHODE=[
-  {titre:"Structure de l'oral (30 minutes)",icon:"⏱",contenu:[
+  {titre:"Structure de l'oral (30 minutes)",contenu:[
     {sous:"Explication linéaire + question de grammaire (≈ 20 min)",items:["Présentation du texte : auteur, œuvre, date, situation dans l'œuvre, lecture à voix haute (2 min)","Annonce de la problématique et du plan (les mouvements) (1 min)","Explication linéaire : suivre l'ordre du texte, procédés + effets reliés à la problématique (10–12 min)","Conclusion partielle avant l'entretien"]},
     {sous:"Entretien (≈ 8 min)",items:["Question de grammaire sur un passage du texte : 2–3 min","Échange avec le jury : présentation de l'œuvre choisie, questions sur le parcours, la mise en perspective : 5–6 min"]},
   ]},
-  {titre:"La présentation de l'œuvre (2–3 min)",icon:"📖",contenu:[
-    {sous:"Ce que ce n'est PAS ❌",items:["La récitation d'une fiche de lecture impersonnelle","La récitation d'un cours"]},
-    {sous:"Ce que ça DOIT ÊTRE ✅",items:["Une présentation personnelle de l'œuvre, justifiée par des références précises et variées","Caractéristiques principales (auteur, titre, genre, époque, sujet)","Intérêt et particularités de l'œuvre","Avis argumenté : choix personnel + argumenté + étayé par des références"]},
+  {titre:"La présentation de l'œuvre (2–3 min)",contenu:[
+    {sous:"Ce que ce n'est PAS",items:["La récitation d'une fiche de lecture impersonnelle","La récitation d'un cours"]},
+    {sous:"Ce que ça DOIT ÊTRE",items:["Une présentation personnelle de l'œuvre, justifiée par des références précises et variées","Caractéristiques principales (auteur, titre, genre, époque, sujet)","Intérêt et particularités de l'œuvre","Avis argumenté : choix personnel + argumenté + étayé par des références"]},
     {sous:"Adjectifs utiles pour qualifier une œuvre",items:["comique · réaliste · vivant · poétique · critique · ironique · parodique · pathétique · lyrique · engagé · universel · ambigu · bouleversant · dépaysant · actuel"]},
   ]},
-  {titre:"Ce qu'évalue l'examinateur",icon:"📋",table:[
+  {titre:"Ce qu'évalue l'examinateur",table:[
     {cat:"Compétences orales",items:["Gestion du temps","Capacité à échanger et prendre en compte les relances","Maîtrise des techniques de prise de parole (posture, articulation, débit, regard)","Expression correcte"]},
     {cat:"Implication personnelle",items:["Recherches personnelles, relectures, visionnage de mises en scène","Réflexions personnelles sur l'œuvre (pas de récitation de cours)"]},
     {cat:"Manifestation d'un parcours littéraire et artistique",items:["Bonne compréhension et connaissance de l'œuvre","Capacité à la citer, à en résumer des passages précisément","Avoir mené des activités complémentaires autour de la lecture"]},
     {cat:"Mobilisation de connaissances culturelles et artistiques",items:["Connaissances artistiques, culturelles, lexicales acquises pendant l'année","Capacité à les mobiliser pour étayer et développer le propos"]},
   ]},
-  {titre:"Analyser un procédé : la méthode P.E.E.",icon:"🔍",contenu:[
+  {titre:"Analyser un procédé : la méthode P.E.E.",contenu:[
     {sous:"La méthode en trois étapes",items:["P — Procédé : nommer et citer avec précision (entre guillemets, avec la ligne).","E — Effet : analyser ce que produit ce procédé sur le lecteur ou sur le sens du texte.","E — Enjeu : relier l'effet à la problématique ou à la portée générale du texte."]},
     {sous:"Exemple rédigé",items:["« L'épiphore « une fiction » (l. 1–3) reprend les mots de Stan pour les retourner contre lui [P], produisant un effet de réfutation cinglante [E], qui installe Audrey en position de force et illustre le thème de la parole comme arme [E]. »"]},
-    {sous:"Les erreurs à éviter ❌",items:["Paraphraser le texte sans analyser les effets","Nommer un procédé sans en analyser l'effet","Sortir de l'ordre du texte dans l'explication linéaire","Négliger la conclusion et l'ouverture"]},
+    {sous:"Les erreurs à éviter",items:["Paraphraser le texte sans analyser les effets","Nommer un procédé sans en analyser l'effet","Sortir de l'ordre du texte dans l'explication linéaire","Négliger la conclusion et l'ouverture"]},
   ]},
-  {titre:"Les procédés littéraires à connaître",icon:"📚",contenu:[
+  {titre:"Les procédés littéraires à connaître",contenu:[
     {sous:"Figures de répétition",items:["Anaphore — répétition en début de groupe","Épiphore — répétition en fin de groupe","Épizeuxe — répétition immédiate du même mot","Anadiplose — reprise du mot final au début du suivant","Épanorthose — auto-correction renforçante"]},
     {sous:"Figures d'analogie",items:["Métaphore — comparaison sans outil","Comparaison — avec outil (comme, tel, ainsi que…)","Personnification — attribut humain à un non-humain","Allégorie — personnification filée"]},
     {sous:"Figures d'opposition et d'intensité",items:["Antithèse — opposition dans la même phrase","Oxymore — deux termes contraires dans le même groupe","Hyperbole — exagération","Litote — dire moins pour suggérer plus","Euphémisme — atténuation","Gradation — progression ascendante ou descendante"]},
     {sous:"Registres",items:["Lyrique · épique · tragique · comique · ironique · pathétique · polémique · didactique"]},
   ]},
-  {titre:"La question de grammaire",icon:"📐",contenu:[
+  {titre:"La question de grammaire",contenu:[
     {sous:"Ce que l'examinateur peut demander",items:["Identifier la nature et la fonction d'un mot ou groupe","Analyser la valeur d'un temps ou d'un mode verbal","Identifier et analyser une proposition subordonnée (relative, circonstancielle, complétive)","Analyser un type de phrase (interrogative, négative, exclamative)"]},
     {sous:"Méthode en 3 étapes",items:["1. Identifier la nature (subordonnée relative, temps de l'indicatif, négation…)","2. Nommer précisément (subjonctif présent, proposition subordonnée circonstancielle de but…)","3. Analyser la valeur dans ce texte précis — ne pas se limiter à la définition générale"]},
-    {sous:"⚠️ À éviter",items:["Mélanger analyse grammaticale et analyse stylistique — la question de grammaire attend une réponse grammaticale pure","Donner uniquement la définition sans l'appliquer au texte","Confondre nature (ce qu'est le mot) et fonction (son rôle dans la phrase)"]},
+    {sous:"À éviter",items:["Mélanger analyse grammaticale et analyse stylistique — la question de grammaire attend une réponse grammaticale pure","Donner uniquement la définition sans l'appliquer au texte","Confondre nature (ce qu'est le mot) et fonction (son rôle dans la phrase)"]},
   ]},
 ];
 
@@ -805,7 +803,7 @@ const GRAM_NOTIONS=[
   {titre:"Les classes grammaticales",items:["Nom (propre / commun) — varie en genre et en nombre","Déterminant — devant le nom : articles définis (le, la, les), indéfinis (un, une, des), partitifs (du, de la), possessifs (mon, ton…), démonstratifs (ce, cette…), indéfinis (chaque, aucun…)","Adjectif — précise le sens d'un nom ; varie en genre et en nombre","Pronom — remplace un nom : personnel, possessif, démonstratif, indéfini, interrogatif, relatif","Verbe — varie en personne, nombre, temps, mode, voix","Adverbe (invariable) — précise un verbe, un adjectif, un autre adverbe","Préposition (invariable) — introduit un GN, pronom, infinitif : à, de, par, pour, sans, en, vers, sous…","Conjonction de coordination : mais, ou, et, donc, or, ni, car","Conjonction de subordination — introduit une subordonnée : que, quand, si, parce que, bien que…"]},
   {titre:"Les valeurs des temps de l'indicatif",items:["Présent : d'actualité · de vérité générale · de narration (vivacité) · futur proche · ordre","Passé simple : action de premier plan, achevée, délimitée dans le temps (à l'écrit surtout)","Imparfait : second plan, description, action inachevée / durative · valeurs modales : politesse, hypothèse, regret","Plus-que-parfait : action antérieure à un repère passé · irréel du passé","Futur simple : action à venir · certitude · ordre · vérité générale","Futur antérieur : action accomplie avant un repère futur · supposition","Conditionnel présent : condition · demande polie · hypothèse non avérée · information non confirmée","Conditionnel passé : possibilité non réalisée · atténuation · irréel du passé"]},
   {titre:"Le subjonctif et l'impératif",items:["Subjonctif — mode du possible, de la virtualité, de la subjectivité","En subordonnée complétive : après verbes de volonté (vouloir, désirer…), de sentiment (craindre, regretter…), de doute","En subordonnée circonstancielle : but (pour que, afin que), concession (bien que, quoique), temps (avant que)","En subordonnée relative : après superlatif, après négation absolue (rien, nul, personne…)","Impératif — mode de la volonté : ordre · défense · demande polie · conseil","Impératif présent : action future proche ou lointaine","Impératif passé : action achevée à un moment futur (« Sois rentrée avant minuit »)"]},
-  {titre:"Les propositions subordonnées relatives",items:["Introduite par un pronom relatif : qui, que, quoi, dont, où (simples) ; lequel, auquel, duquel… (composés)","⚠️ « que » est un pronom relatif seulement s'il remplace un nom (antécédent). Sinon c'est une conjonction de subordination.","Relative épithète (déterminative) : ne peut être supprimée sans modifier le sens de la phrase principale","Relative apposée (explicative) : peut être supprimée ; souvent entre virgules","Relative sans antécédent (substantive) : équivalente à un GN — peut être sujet, COD, COI…","Fonction du pronom relatif dans la relative : sujet (qui), COD (que), COI/CDN (dont), CC de lieu (où)…"]},
+  {titre:"Les propositions subordonnées relatives",items:["Introduite par un pronom relatif : qui, que, quoi, dont, où (simples) ; lequel, auquel, duquel… (composés)","« que » est un pronom relatif seulement s'il remplace un nom (antécédent). Sinon c'est une conjonction de subordination.","Relative épithète (déterminative) : ne peut être supprimée sans modifier le sens de la phrase principale","Relative apposée (explicative) : peut être supprimée ; souvent entre virgules","Relative sans antécédent (substantive) : équivalente à un GN — peut être sujet, COD, COI…","Fonction du pronom relatif dans la relative : sujet (qui), COD (que), COI/CDN (dont), CC de lieu (où)…"]},
   {titre:"Les propositions subordonnées circonstancielles",items:["Cause : parce que, puisque (cause connue), dès lors que…","Conséquence : si bien que, de sorte que, au point que… (indicatif)","But : pour que, afin que, de peur que… (subjonctif obligatoire)","Temps : quand, lorsque, après que (indicatif), avant que (subjonctif)…","Condition : si + présent → futur (éventuel) · si + imparfait → conditionnel présent (potentiel/irréel) · si + plus-que-parfait → conditionnel passé (irréel du passé)","Concession : bien que, quoique, encore que… (subjonctif)","Opposition : tandis que, alors que, au lieu que… (indicatif)"]},
   {titre:"L'interrogation directe et indirecte",items:["Interrogative directe totale (oui/non) : inversion ou « est-ce que » — se termine par ?","Interrogative directe partielle (réponse précise) : adverbe (comment, pourquoi, quand, combien, où) ou pronom (qui, que, lequel)","Interrogative indirecte totale : introduite par « si » · pas d'inversion · pas de point d'interrogation","Interrogative indirecte partielle : mêmes mots interrogatifs · pas d'inversion · pas de ?","Valeurs de l'interrogative : demande d'information · assertion (valeur affirmative) · ordre / injonction"]},
   {titre:"La négation",items:["Négation grammaticale : NE + pas, point, plus, jamais, rien, personne, aucun, ni…ni","Négation totale : porte sur toute la proposition — ne…pas, ne…point, ne…nullement","Négation partielle : nie un aspect — ne…plus (passé/cessation), ne…jamais (fréquence), ne…guère, ne…rien","Négation exceptive : équivaut à « seulement » — ne…que (= restriction, pas une négation vraie)","Double négation : peut équivaloir à une affirmation — « il n'est rien qui n'ait sa mélancolie » = tout a sa mélancolie","Ne explétif : sans valeur négative réelle — « je crains qu'il ne vienne » = je crains qu'il vienne","Niveau de langue : l'absence du NE relève du registre familier oral"]},
@@ -1021,7 +1019,7 @@ function DiscussionSarraute({data=SARRAUTE_QR,Avatar=SarrauteAvatar,couleur='#5b
           </>
         )}
         <button onClick={()=>setShowAll(v=>!v)} style={{...s.btn,marginTop:10,fontSize:12,width:'100%',textAlign:'left'}}>
-          📋 Toutes les questions ({asked.size}/{Object.keys(data).length-1}) {showAll?'▲':'▼'}
+          Toutes les questions ({asked.size}/{Object.keys(data).length-1}) {showAll?'▲':'▼'}
         </button>
         {showAll&&(
           <div className="fade" style={{marginTop:8,display:'flex',flexDirection:'column',gap:12}}>
@@ -1072,7 +1070,6 @@ function Entretien(){
     ctx.beginPath();ctx.arc(cx,cy,18,0,2*Math.PI);
     ctx.fillStyle='#fff';ctx.fill();
     ctx.font='bold 11px system-ui';ctx.fillStyle='#1a1a18';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText('🎯',cx,cy);
   },[N]);
 
   useEffect(()=>{draw(0);},[draw]);
@@ -1122,18 +1119,18 @@ function Entretien(){
       </div>
 
       <button onClick={()=>setTipsOpen(o=>!o)} style={{...s.btn,marginBottom:'1rem',width:'100%',textAlign:'left',fontSize:13}}>
-        💡 Conseils pour la présentation de l'œuvre (2–3 min) {tipsOpen?'▲':'▼'}
+        Conseils pour la présentation de l'œuvre (2–3 min) {tipsOpen?'▲':'▼'}
       </button>
       {tipsOpen&&(
         <div className="fade" style={{...s.card,marginBottom:'1rem',background:'#f0f4ff',borderColor:'#c3cfe2'}}>
-          <p style={{fontSize:12,fontWeight:600,color:'#1a5276',marginBottom:8,textTransform:'uppercase',letterSpacing:'0.05em'}}>✅ Une présentation efficace</p>
+          <p style={{fontSize:12,fontWeight:600,color:'#1a5276',marginBottom:8,textTransform:'uppercase',letterSpacing:'0.05em'}}>Une présentation efficace</p>
           <ul style={{margin:'0 0 12px 16px',fontSize:13,lineHeight:1.75,color:'#1a1a18'}}>
             <li>Une présentation <em>personnelle</em>, justifiée par des références précises à l'œuvre</li>
             <li>Caractéristiques principales (auteur, titre, genre, époque, sujet)</li>
             <li>Intérêt et particularités de l'œuvre</li>
             <li>Avis argumenté + étayé par des références</li>
           </ul>
-          <p style={{fontSize:12,fontWeight:600,color:'#a93226',marginBottom:8,textTransform:'uppercase',letterSpacing:'0.05em'}}>❌ Ce qu'il ne faut pas faire</p>
+          <p style={{fontSize:12,fontWeight:600,color:'#a93226',marginBottom:8,textTransform:'uppercase',letterSpacing:'0.05em'}}>Ce qu'il ne faut pas faire</p>
           <ul style={{margin:'0 0 12px 16px',fontSize:13,lineHeight:1.75,color:'#1a1a18'}}>
             <li>La récitation d'une fiche de lecture impersonnelle</li>
             <li>La récitation d'un cours</li>
@@ -1150,7 +1147,7 @@ function Entretien(){
       <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'1rem',marginBottom:'1.25rem'}}>
         <canvas ref={canvasRef} width={260} height={260} style={{borderRadius:'50%',boxShadow:'0 2px 12px rgba(0,0,0,0.15)'}}/>
         <button onClick={spin} disabled={spinning} style={{...s.btn,background:spinning?'#ccc':'#1a1a18',color:'#fff',border:'none',padding:'10px 28px',fontSize:14,fontWeight:600}}>
-          {spinning?'La roue tourne…':'🎯 Lancer la roue'}
+          {spinning?'La roue tourne…':'Lancer la roue'}
         </button>
         {posees.length>0&&<p style={{fontSize:11,color:'#888'}}>{posees.length} / {N} questions déjà tirées</p>}
       </div>
@@ -1359,14 +1356,14 @@ function ELObjet({objetId,c}){
           )}
           {QUESTIONS_BAC[String(t.id)]&&(
             <div style={{marginBottom:'1rem',padding:'0.9rem 1rem',background:'var(--yellow)',border:'2px solid var(--ink)',borderRadius:16}}>
-              <span className="kicker">🎤 Questions de grammaire possibles à l'oral</span>
+              <span className="kicker">Questions de grammaire possibles à l'oral</span>
               <p style={{fontSize:13.5,marginTop:8}}>Les questions que l'examinateur pourrait te poser sur ce texte. Réponds, puis compare avec la correction.</p>
               <div style={{background:'#fff',border:'2px solid var(--ink)',borderRadius:14,padding:'0 14px 14px',marginTop:6}}><QuestionsBacEL key={t.id} elId={t.id}/></div>
             </div>
           )}
           <div style={{borderTop:'0.5px solid #eee',paddingTop:'0.75rem'}}>
             <button onClick={()=>setGramOpen(o=>!o)} style={{...s.btn,background:gramOpen?'#1a1a18':'#f5f4f0',color:gramOpen?'#fff':'#1a1a18',width:'100%',textAlign:'left'}}>
-              📐 Exercices de grammaire sur ce texte {gramOpen?'▲':'▼'}
+              Exercices de grammaire sur ce texte {gramOpen?'▲':'▼'}
             </button>
             {gramOpen&&<GrammaireEL questions={t.grammaire.filter(g=>g.type==='qcm')}/>}
           </div>
@@ -1440,7 +1437,7 @@ function ObjetModule({objet,onBack,startTab,startGame}){
   const Avatar=objet.id==='idees'?LaBoetieAvatar:SarrauteAvatar;
   const niveauAudio=useCallback(()=>musicRef.current&&musicRef.current.niveau?musicRef.current.niveau():-1,[]);
   const nomAuteur=objet.id==='idees'?'La Boétie':'Sarraute';
-  const TABS=[['cours','📖 Cours'],['jeux','🎮 Jeux'],['parler','💬 Parler à '+nomAuteur],['quiz','🎯 Quiz']];
+  const TABS=[['cours','Cours'],['jeux','Jeux'],['parler','Parler à '+nomAuteur],['quiz','Quiz']];
   const niveaux=[['n1','Niveau 1'],['n2','Niveau 2'],['n3','Niveau 3']];
 
   const toggleMusic=()=>{
@@ -1471,13 +1468,13 @@ function ObjetModule({objet,onBack,startTab,startGame}){
         <span/>
         {objet.music&&(
           <button onClick={toggleMusic} style={{...s.btn,fontSize:12,color:musicOn?objet.c:'#888',border:`0.5px solid ${musicOn?objet.c:'#ccc'}`}}>
-            {musicOn?'🔊 Musique active':'🔈 Musique'}
+            {musicOn?'Musique active':'Musique'}
           </button>
         )}
       </div>
       {musicError&&(
         <div style={{background:'#fdf0ef',border:'0.5px solid #e74c3c',borderRadius:8,padding:'0.5rem 0.75rem',marginBottom:'1rem',fontSize:12,color:'#a93226',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-          <span>⚠ {musicError}</span>
+          <span>{musicError}</span>
           <button onClick={()=>setMusicError(null)} style={{background:'none',border:'none',color:'#a93226',cursor:'pointer',fontSize:14}}>×</button>
         </div>
       )}
@@ -1588,7 +1585,7 @@ function Grammaire(){
   return(
     <div>
       <div style={s.tabbar}>
-        {[['fiches','📌 Fiches de grammaire'],['bac','🎤 Questions sur les EL'],['quiz','🎯 Quiz de grammaire']].map(([k,l])=>(
+        {[['fiches','Fiches de grammaire'],['bac','Questions sur les EL'],['quiz','Quiz de grammaire']].map(([k,l])=>(
           <button key={k} style={s.tab(tab===k)} onClick={()=>setTab(k)}>{l}</button>
         ))}
       </div>
@@ -1599,7 +1596,7 @@ function Grammaire(){
             {GRAM_NOTIONS.map((n,i)=>(
               <div key={i} style={{...s.card,padding:0,overflow:'hidden'}}>
                 <button onClick={()=>setOpen(open===i?-1:i)} style={{width:'100%',textAlign:'left',padding:'1rem 1.25rem',background:'none',border:'none',cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-                  <span style={{fontSize:14,fontWeight:500}}>📌 {n.titre}</span>
+                  <span style={{fontSize:14,fontWeight:500}}>{n.titre}</span>
                   <span style={{color:'#888'}}>{open===i?'▲':'▼'}</span>
                 </button>
                 {open===i&&(
@@ -1659,19 +1656,19 @@ function Countdown(){
   const tres_urgent=!ecritDone&&jours<=3;
   const messages=tres_urgent
     ?(blancAVenir
-      ?["☠️ Bac blanc imminent. Plus le temps de procrastiner.","🚨 Chaque heure compte MAINTENANT.","😱 Ferme TikTok. Ouvre tes fiches."]
-      :["☠️ Alerte maximale. Plus le temps de procrastiner.","🚨 Chaque heure compte MAINTENANT.","😱 Ferme TikTok. Ouvre tes fiches."])
+      ?["Le bac blanc est tout proche. C'est le moment de relire tes fiches.","Choisis une fiche et relis-la en entier.","Une fiche, une pause, puis une autre."]
+      :["L'écrit est tout proche. C'est le moment de relire tes fiches.","Choisis une fiche et relis-la en entier.","Une fiche, une pause, puis une autre."])
     :urgence
     ?(blancAVenir
-      ?["🔥 Le bac blanc, c'est la répétition générale.","😬 Le commentaire et la dissertation n'attendent pas.","😤 Une vraie copie en 4 h, ça se prépare."]
-      :["🔥 Le sprint final est lancé. On lâche rien.","😬 Le commentaire et la dissertation n'attendent pas.","😤 C'est maintenant que ça se gagne."])
+      ?["Le bac blanc est dans une semaine ou moins.","Relis la méthode du commentaire et de la dissertation.","Entraîne-toi à tenir 4 heures."]
+      :["Dernière semaine avant l'écrit.","Relis la méthode du commentaire et de la dissertation.","Revois d'abord ce que tu connais le moins."])
     :ecritDone
-    ?["✅ L'écrit, c'est fait ! Place aux oraux.","🎤 Tu connais toutes tes EL ?","🎯 Focalise-toi sur tes points faibles."]
+    ?["L'écrit, c'est fait ! Place aux oraux.","Tu connais toutes tes EL ?","Revois d'abord les EL que tu connais le moins."]
     :blancAVenir
-    ?["📝 Le bac blanc d'abord : c'est le meilleur entraînement.","✨ Une méthode travaillée en janvier, c'est des points en juin.","🎯 Révise comme si c'était le vrai."]
+    ?["Première échéance : le bac blanc.","Revois la méthode du commentaire et de la dissertation.","Un peu de révision chaque jour suffit."]
     :dEcrit>30
-    ?["📚 Largement le temps de tout réviser !","✨ Commence maintenant, tu te remercieras en juin.","🎯 Le moment idéal pour s'y mettre."]
-    :["⏳ La ligne droite approche !","💪 Tes fiches de méthode sont à jour ?","😤 Ne relâche pas l'effort."];
+    ?["Tu as le temps de tout réviser.","Commence par une œuvre.","Un peu de révision chaque jour suffit."]
+    :["L'écrit est dans moins d'un mois.","Tes fiches de méthode sont à jour ?","Continue à réviser régulièrement."];
   const msg=messages[Math.floor(Date.now()/8000)%messages.length];
   const seg=(label,n,sub,color,doneTxt)=>(
     <div style={{flex:'1 1 130px',padding:'12px 16px',minWidth:0}}>
@@ -1687,11 +1684,11 @@ function Countdown(){
   return(
     <div className={tres_urgent?'shake':''} role="timer" aria-label={`${blancAVenir?`Bac blanc dans ${dBlanc} jours, `:''}écrit dans ${dEcrit} jours, oraux dans ${dOral} jours`}
       style={{display:'inline-flex',flexWrap:'wrap',alignItems:'stretch',maxWidth:'100%',background:tres_urgent?'#8a1f0e':'var(--ink)',color:'#fff',borderRadius:18,border:'2px solid var(--ink)',boxShadow:'4px 4px 0 var(--coral)',transform:'rotate(-1deg)',marginBottom:'1.5rem',overflow:'hidden'}}>
-      {blancAVenir&&seg('📝 Bac blanc',dBlanc,LABEL_BLANC,'var(--mint)',null)}
+      {blancAVenir&&seg('Bac blanc',dBlanc,LABEL_BLANC,'var(--mint)',null)}
       {blancAVenir&&<div aria-hidden="true" style={{borderLeft:'2px dashed rgba(255,255,255,0.35)',margin:'10px 0'}}/>}
-      {seg('✍️ Écrit',dEcrit,LABEL_ECRIT,'var(--yellow)',ecritDone?'C\'est fait ✓':null)}
+      {seg('Écrit',dEcrit,LABEL_ECRIT,'var(--yellow)',ecritDone?'C\'est fait ✓':null)}
       <div aria-hidden="true" style={{borderLeft:'2px dashed rgba(255,255,255,0.35)',margin:'10px 0'}}/>
-      {seg('🎤 Oraux',dOral,LABEL_ORAL,'var(--pink)',dOral<=0?'En cours !':null)}
+      {seg('Oraux',dOral,LABEL_ORAL,'var(--pink)',dOral<=0?'En cours !':null)}
       <div style={{flex:'1 1 100%',padding:'8px 18px',fontSize:12.5,background:'rgba(255,255,255,0.08)',borderTop:'1px solid rgba(255,255,255,0.12)'}}>{msg}</div>
     </div>
   );
@@ -2107,7 +2104,7 @@ function MouvementsModule({onBack}){
   };
   return(
     <div>
-      <h2 style={{fontSize:16,fontWeight:600,marginBottom:4}}>📜 Mouvements littéraires</h2>
+      <h2 style={{fontSize:16,fontWeight:600,marginBottom:4}}>Mouvements littéraires</h2>
       <p style={{fontSize:13,color:'#666',marginBottom:'1rem'}}>Révise les 13 grands mouvements pour le commentaire. Mode fiche pour apprendre, mode quiz pour te tester.</p>
       <div style={{display:'flex',gap:6,flexWrap:'wrap',marginBottom:'1rem'}}>
         {MOUVEMENTS.map((m,i)=>(
@@ -2115,8 +2112,8 @@ function MouvementsModule({onBack}){
         ))}
       </div>
       <div style={{display:'flex',gap:0,marginBottom:'1rem',background:'#f0ede8',borderRadius:8,padding:3,maxWidth:320}}>
-        <button onClick={()=>{setMode('fiche');setChecked(false);}} style={{flex:1,padding:'6px 0',fontSize:12,fontWeight:mode==='fiche'?600:400,background:mode==='fiche'?'white':'transparent',border:'none',borderRadius:6,color:mode==='fiche'?'#1a1a18':'#888',boxShadow:mode==='fiche'?'0 1px 4px rgba(0,0,0,0.1)':'none'}}>📖 Fiche</button>
-        <button onClick={()=>{setMode('quiz');setChecked(false);setAnswers({});}} style={{flex:1,padding:'6px 0',fontSize:12,fontWeight:mode==='quiz'?600:400,background:mode==='quiz'?'white':'transparent',border:'none',borderRadius:6,color:mode==='quiz'?'#1a1a18':'#888',boxShadow:mode==='quiz'?'0 1px 4px rgba(0,0,0,0.1)':'none'}}>✏️ Quiz</button>
+        <button onClick={()=>{setMode('fiche');setChecked(false);}} style={{flex:1,padding:'6px 0',fontSize:12,fontWeight:mode==='fiche'?600:400,background:mode==='fiche'?'white':'transparent',border:'none',borderRadius:6,color:mode==='fiche'?'#1a1a18':'#888',boxShadow:mode==='fiche'?'0 1px 4px rgba(0,0,0,0.1)':'none'}}>Fiche</button>
+        <button onClick={()=>{setMode('quiz');setChecked(false);setAnswers({});}} style={{flex:1,padding:'6px 0',fontSize:12,fontWeight:mode==='quiz'?600:400,background:mode==='quiz'?'white':'transparent',border:'none',borderRadius:6,color:mode==='quiz'?'#1a1a18':'#888',boxShadow:mode==='quiz'?'0 1px 4px rgba(0,0,0,0.1)':'none'}}>Quiz</button>
       </div>
       <div style={s.card}>
         <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'1rem',paddingBottom:'0.75rem',borderBottom:'2px solid #5b3cc4',gap:8,flexWrap:'wrap'}}>
@@ -2140,8 +2137,8 @@ function MouvementsModule({onBack}){
             ):(
               <div style={{textAlign:'center'}}>
                 <p style={{fontSize:24,fontWeight:700,color:correctCount===totalBlanks?'#27ae60':'#5b3cc4',marginBottom:4}}>{correctCount} / {totalBlanks}</p>
-                <p style={{fontSize:13,color:'#888',marginBottom:'1rem'}}>{correctCount===totalBlanks?'Sans faute, bravo ! 🎉':correctCount>=totalBlanks*0.7?'Bien joué, presque parfait !':'Relis la fiche et réessaie 💪'}</p>
-                <button onClick={()=>{setChecked(false);setAnswers({});}} style={{...s.btn,fontWeight:500}}>🔄 Recommencer</button>
+                <p style={{fontSize:13,color:'#888',marginBottom:'1rem'}}>{correctCount===totalBlanks?'Sans faute, bravo !':correctCount>=totalBlanks*0.7?'Bien joué, presque parfait !':'Relis la fiche et réessaie '}</p>
+                <button onClick={()=>{setChecked(false);setAnswers({});}} style={{...s.btn,fontWeight:500}}>Recommencer</button>
               </div>
             )}
           </div>
@@ -2268,7 +2265,7 @@ function EffetsDisco({niveau,actif}){
         </div>
       </div>
       <div ref={eclats} aria-hidden="true">
-        {ECLATS.map((e,k)=><span key={k} className="eclat" style={{top:e.t,left:e.l}}>✨</span>)}
+        {ECLATS.map((e,k)=><span key={k} className="eclat" style={{top:e.t,left:e.l}}>✦</span>)}
       </div>
     </>
   );
@@ -2401,12 +2398,11 @@ function TirageEL({onBack}){
 
   return(
     <div>
-      <h2 style={{fontSize:16,fontWeight:600,marginBottom:4}}>🎲 Tirage au sort</h2>
+      <h2 style={{fontSize:16,fontWeight:600,marginBottom:4}}>Tirage au sort</h2>
       <p style={{fontSize:13,color:'#666',marginBottom:'1.25rem'}}>Simule les conditions du bac : tu tires un texte, tu as 30 minutes pour préparer ton explication.</p>
 
       {phase==='draw'&&(
         <div style={{...s.card,textAlign:'center',padding:'2.5rem 1rem'}}>
-          <p style={{fontSize:48,marginBottom:'1rem'}}>🎲</p>
           <p style={{fontSize:14,color:'#666',marginBottom:'1.5rem'}}>Prêt·e ? Le chrono démarre dès le tirage.</p>
           <button onClick={draw} style={{...s.btn,background:'#1a1a18',color:'white',border:'none',fontWeight:600,fontSize:15,padding:'0.75rem 2rem'}}>
             Tirer un texte au sort
@@ -2426,7 +2422,7 @@ function TirageEL({onBack}){
                 <div style={{height:6,borderRadius:4,background:urgent?'#e74c3c':objetCoul,width:`${pct}%`,transition:'width 1s linear'}}/>
               </div>
               <div style={{display:'flex',gap:8,marginTop:8}}>
-                <button onClick={()=>setRunning(r=>!r)} style={{...s.btn,fontSize:11}}>{running?'⏸ Pause':'▶ Reprendre'}</button>
+                <button onClick={()=>setRunning(r=>!r)} style={{...s.btn,fontSize:11}}>{running?'Pause':'Reprendre'}</button>
                 <button onClick={()=>{setRunning(false);setPhase('reveal');}} style={{...s.btn,fontSize:11,color:objetCoul,border:`1px solid ${objetCoul}60`}}>Je suis prêt·e →</button>
               </div>
             </div>
@@ -2448,7 +2444,7 @@ function TirageEL({onBack}){
 
             {phase==='prepare'&&(
               <div style={{background:'#f5f0ff',borderRadius:8,padding:'0.75rem 1rem',border:'1px solid #5b3cc430'}}>
-                <p style={{fontSize:12,color:'#5b2d8e',fontWeight:500,margin:0}}>💭 Entraîne-toi à :</p>
+                <p style={{fontSize:12,color:'#5b2d8e',fontWeight:500,margin:0}}>Entraîne-toi à :</p>
                 <ul style={{margin:'6px 0 0 16px',fontSize:12,color:'#5b2d8e',lineHeight:1.8}}>
                   <li>Formuler la problématique</li>
                   <li>Identifier et nommer les mouvements</li>
@@ -2478,7 +2474,7 @@ function TirageEL({onBack}){
                   ))}
                 </div>
                 <div style={{display:'flex',gap:8,marginTop:'1.25rem',flexWrap:'wrap'}}>
-                  <button onClick={redraw} style={{...s.btn,background:'#1a1a18',color:'white',border:'none',fontWeight:600}}>🎲 Nouveau tirage</button>
+                  <button onClick={redraw} style={{...s.btn,background:'#1a1a18',color:'white',border:'none',fontWeight:600}}>Nouveau tirage</button>
                   <button onClick={onBack} style={s.btn}>← Accueil</button>
                 </div>
               </div>
@@ -2537,7 +2533,6 @@ function FlashMode({onBack}){
     <div>
       <div style={s.card}>
         <div style={{textAlign:'center',padding:'1rem 0'}}>
-          <p style={{fontSize:32}}>🎉</p>
           <p style={{fontSize:20,fontWeight:600,marginBottom:'1.5rem'}}>Session terminée !</p>
           <div style={{display:'flex',gap:'1rem',justifyContent:'center',flexWrap:'wrap',marginBottom:'1.5rem'}}>
             <div style={{background:'#eafaf1',border:'1px solid #27ae6040',borderRadius:12,padding:'1rem 1.5rem',textAlign:'center'}}>
@@ -2552,7 +2547,7 @@ function FlashMode({onBack}){
             )}
           </div>
           <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap'}}>
-            <button onClick={buildCards} style={{...s.btn,background:'#1a1a18',color:'#fff',border:'none'}}>🔄 Recommencer</button>
+            <button onClick={buildCards} style={{...s.btn,background:'#1a1a18',color:'#fff',border:'none'}}>Recommencer</button>
             <button onClick={onBack} style={s.btn}>← Accueil</button>
           </div>
         </div>
@@ -2574,10 +2569,10 @@ function FlashMode({onBack}){
 
       <div style={{display:'flex',gap:0,marginBottom:'1rem',background:'#f0ede8',borderRadius:8,padding:3}}>
         <button onClick={()=>setMode('normal')} style={{flex:1,padding:'6px 4px',fontSize:12,fontWeight:mode==='normal'?600:400,background:mode==='normal'?'white':'transparent',border:'none',borderRadius:6,color:mode==='normal'?'#1a1a18':'#888',boxShadow:mode==='normal'?'0 1px 4px rgba(0,0,0,0.1)':'none'}}>
-          📖 Texte → mouvements
+          Texte → mouvements
         </button>
         <button onClick={()=>setMode('inverse')} style={{flex:1,padding:'6px 4px',fontSize:12,fontWeight:mode==='inverse'?600:400,background:mode==='inverse'?'white':'transparent',border:'none',borderRadius:6,color:mode==='inverse'?'#1a1a18':'#888',boxShadow:mode==='inverse'?'0 1px 4px rgba(0,0,0,0.1)':'none'}}>
-          🔀 Mouvements → texte
+          Mouvements → texte
         </button>
       </div>
 
@@ -2588,7 +2583,7 @@ function FlashMode({onBack}){
       {mode==='inverse'&&(
         <div style={s.card}>
           <div style={{marginBottom:'1rem'}}>
-            <span style={{fontSize:11,fontWeight:600,color:objetCoul,textTransform:'uppercase',letterSpacing:'0.06em'}}>🔀 Mode inverse</span>
+            <span style={{fontSize:11,fontWeight:600,color:objetCoul,textTransform:'uppercase',letterSpacing:'0.06em'}}>Mode inverse</span>
             <p style={{fontSize:14,fontWeight:600,margin:'4px 0 2px'}}>Reconnais le texte à partir de ses mouvements</p>
           </div>
           <div style={{background:'#f8f6f2',borderRadius:8,padding:'0.85rem 1rem',marginBottom:'1rem'}}>
@@ -2615,8 +2610,8 @@ function FlashMode({onBack}){
                   style={{textAlign:'left',padding:'10px 14px',borderRadius:8,border:`1px solid ${bc}`,background:bg,color:col,cursor:showAns?'default':'pointer',fontSize:13,lineHeight:1.4}}>
                   <span style={{fontSize:10,fontWeight:600,color:showAns&&isCorrect?'#27ae60':objetCoul,textTransform:'uppercase',marginRight:6}}>{c.numero}</span>
                   {c.auteur}, <em>{c.titre}</em>
-                  {showAns&&isCorrect&&<span style={{float:'right'}}>✅</span>}
-                  {showAns&&isChosen&&!isCorrect&&<span style={{float:'right'}}>❌</span>}
+                  {showAns&&isCorrect&&<span style={{float:'right'}}>✓</span>}
+                  {showAns&&isChosen&&!isCorrect&&<span style={{float:'right'}}>✗</span>}
                 </button>
               );
             })}
@@ -2624,7 +2619,7 @@ function FlashMode({onBack}){
           {showAns&&(
             <div>
               {chosen?.id===card.id
-                ?<p style={{fontSize:13,color:'#27ae60',fontWeight:600,marginBottom:'0.75rem'}}>Bravo ! Tu as reconnu le texte 🎉</p>
+                ?<p style={{fontSize:13,color:'#27ae60',fontWeight:600,marginBottom:'0.75rem'}}>Bravo ! Tu as reconnu le texte.</p>
                 :<p style={{fontSize:13,color:'#e74c3c',marginBottom:'0.75rem'}}>C'était <strong>{card.numero} — {card.titre}</strong> ({card.auteur})</p>
               }
               <button onClick={next} style={{...s.btn,background:'#1a1a18',color:'white',border:'none',fontWeight:500}}>
@@ -2652,7 +2647,7 @@ function FlashMode({onBack}){
 
         {step===0&&(
           <div style={{textAlign:'center',padding:'0.5rem 0'}}>
-            <p style={{fontSize:13,color:'#555',marginBottom:'1rem'}}>🔍 Quels sont les <strong>mouvements</strong> de ce texte ?</p>
+            <p style={{fontSize:13,color:'#555',marginBottom:'1rem'}}>Quels sont les <strong>mouvements</strong> de ce texte ?</p>
             <button onClick={()=>setStep(1)} style={{...s.btn,background:objetCoul,color:'white',border:'none',fontWeight:500}}>Révéler les mouvements</button>
           </div>
         )}
@@ -2668,8 +2663,8 @@ function FlashMode({onBack}){
             {step===1&&selfMv===null&&(
               <div style={{marginTop:'1rem',display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap'}}>
                 <p style={{fontSize:12,color:'#888',width:'100%',textAlign:'center',marginBottom:8}}>Est-ce que tu le savais ?</p>
-                <button onClick={()=>handleMv(true)} style={{...s.btn,background:'#eafaf1',color:'#27ae60',border:'1px solid #27ae6060',fontWeight:600}}>✅ Oui</button>
-                <button onClick={()=>handleMv(false)} style={{...s.btn,background:'#fdf0ef',color:'#e74c3c',border:'1px solid #e74c3c60',fontWeight:600}}>❌ Non</button>
+                <button onClick={()=>handleMv(true)} style={{...s.btn,background:'#eafaf1',color:'#27ae60',border:'1px solid #27ae6060',fontWeight:600}}>Oui</button>
+                <button onClick={()=>handleMv(false)} style={{...s.btn,background:'#fdf0ef',color:'#e74c3c',border:'1px solid #e74c3c60',fontWeight:600}}>Non</button>
               </div>
             )}
           </div>
@@ -2677,7 +2672,7 @@ function FlashMode({onBack}){
         {step===2&&(
           <div style={{textAlign:'center',padding:'0.5rem 0',borderTop:'0.5px solid #eee',paddingTop:'1rem'}}>
             <p style={{fontSize:12,color:selfMv?'#27ae60':'#e74c3c',marginBottom:10}}>{selfMv?'Super !':'Pas grave, tu t\'en souviendras !'}</p>
-            <p style={{fontSize:13,color:'#555',marginBottom:'1rem'}}>💡 Quelle est la <strong>problématique</strong> ?</p>
+            <p style={{fontSize:13,color:'#555',marginBottom:'1rem'}}>Quelle est la <strong>problématique</strong> ?</p>
             <button onClick={()=>setStep(3)} style={{...s.btn,background:objetCoul,color:'white',border:'none',fontWeight:500}}>Révéler la problématique</button>
           </div>
         )}
@@ -2688,8 +2683,8 @@ function FlashMode({onBack}){
             {selfPb===null&&(
               <div style={{marginTop:'1rem',display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap'}}>
                 <p style={{fontSize:12,color:'#888',width:'100%',textAlign:'center',marginBottom:8}}>Est-ce que tu la savais ?</p>
-                <button onClick={()=>handlePb(true)} style={{...s.btn,background:'#eafaf1',color:'#27ae60',border:'1px solid #27ae6060',fontWeight:600}}>✅ Oui</button>
-                <button onClick={()=>handlePb(false)} style={{...s.btn,background:'#fdf0ef',color:'#e74c3c',border:'1px solid #e74c3c60',fontWeight:600}}>❌ Non</button>
+                <button onClick={()=>handlePb(true)} style={{...s.btn,background:'#eafaf1',color:'#27ae60',border:'1px solid #27ae6060',fontWeight:600}}>Oui</button>
+                <button onClick={()=>handlePb(false)} style={{...s.btn,background:'#fdf0ef',color:'#e74c3c',border:'1px solid #e74c3c60',fontWeight:600}}>Non</button>
               </div>
             )}
             {selfPb!==null&&(
@@ -2860,9 +2855,8 @@ function OrdrePlan(){
   if(!plan) return(
     <div>
       <div className="b" style={{background:'var(--yellow)',textAlign:'center',padding:'2rem 1.25rem',marginBottom:16}}>
-        <div style={{fontSize:44}}>🗂</div>
         <h3 style={{fontSize:'clamp(26px,5vw,38px)',margin:'8px 0'}}>Remets le plan dans l'ordre</h3>
-        <p style={{maxWidth:520,margin:'0 auto',fontSize:15,lineHeight:1.6}}>Trois corrigés de la classe, mélangés. Retrouve l'ordre des grandes parties, puis celui des sous-parties : c'est la meilleure façon de comprendre comment un plan progresse.</p>
+        <p style={{maxWidth:520,margin:'0 auto',fontSize:15,lineHeight:1.6}}>Trois corrigés de la classe, mélangés. Retrouve l'ordre des grandes parties, puis celui des sous-parties.</p>
       </div>
       <p style={s.label}>Choisis un sujet</p>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(270px,1fr))',gap:16,marginTop:10}}>
@@ -2895,7 +2889,7 @@ function OrdrePlan(){
           <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:48,lineHeight:1,margin:'8px 0 4px'}}>{ok}/{tot}</p>
           <p style={{fontWeight:600}}>{ok===tot?"Plan reconstitué à la perfection !":"Relis le plan corrigé ci-dessous, puis retente."}</p>
           <div style={{display:'flex',gap:10,justifyContent:'center',flexWrap:'wrap',marginTop:14}}>
-            <button onClick={rejouer} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>🔄 Rejouer ce sujet</button>
+            <button onClick={rejouer} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>Rejouer ce sujet</button>
             <button onClick={quitter} style={{...s.btn}}>Changer de sujet</button>
           </div>
         </div>
@@ -2983,7 +2977,7 @@ function OrdrePlan(){
                       <Ital>{e.t}</Ital>
                       {checked&&!good&&<span style={{display:'block',fontSize:12.5,fontWeight:700,marginTop:4}}>↳ en réalité, c'est le {etape===0?ROM[ids.indexOf(e.id)]:LET[ids.indexOf(e.id)]}</span>}
                     </span>
-                    {checked&&<span aria-hidden="true">{good?'✅':'❌'}</span>}
+                    {checked&&<span aria-hidden="true">{good?'✓':'✗'}</span>}
                   </button>
                 </li>
               );
@@ -3008,7 +3002,7 @@ function DissertGenerator({onBack}){
   const gen=()=>setSujet(prev=>tirageSujet(pool,mode,prev));
   const pickM=m=>{setMode(m);setSujet(null);};
   const MODES=[['all','Aléatoire'],['question','Question'],['citation','Sur citation']];
-  const JEUX=[['generateur','🎲 Générateur de sujets'],['plan','🗂 Remets le plan dans l\'ordre']];
+  const JEUX=[['generateur','Générateur de sujets'],['plan','Remets le plan dans l\'ordre']];
   return(
     <div>
       <div style={s.tabbar}>
@@ -3016,7 +3010,7 @@ function DissertGenerator({onBack}){
       </div>
       {jeu==='plan'&&<OrdrePlan/>}
       {jeu==='generateur'&&<div>
-      <h2 style={{fontSize:18,fontWeight:600,margin:'0 0 4px'}}>📝 Générateur de sujets de dissertation</h2>
+      <h2 style={{fontSize:18,fontWeight:600,margin:'0 0 4px'}}>Générateur de sujets de dissertation</h2>
       <p style={{fontSize:13,color:'#888',margin:'0 0 1.5rem'}}>Questions directes et sujets sur citation sur <em>{info.oeuvre}</em> et le parcours « {info.parcours} ».</p>
       <p style={s.label}>Type de sujet</p>
       <div style={{display:'flex',gap:6,marginBottom:'1.4rem',flexWrap:'wrap'}}>
@@ -3122,7 +3116,7 @@ const ATELIER_EL=[
      ]},
     {mvt:1,l:"l. 1-3",t:"Deux questions, et un refus",
      qs:[
-      {q:"« que s'est-il passé ? Qu'est-ce que tu as contre moi ? » : quelle différence entre les deux questions ?",i:"La première est très générale… la seconde corrige et précise. ⚠ Attention, possible question de grammaire sur l'interrogation !",m:"La première question est générale, comme si la cause de l'éloignement était extérieure. La seconde, avec l'épanorthose (correction), précise le problème : c'est bien H2 qui s'est éloigné, il y a une animosité à analyser. Elle lance le début du conflit. Les nombreuses interrogations du début sont le symbole de l'incertitude."},
+      {q:"« que s'est-il passé ? Qu'est-ce que tu as contre moi ? » : quelle différence entre les deux questions ?",i:"La première est très générale… la seconde corrige et précise. Attention, possible question de grammaire sur l'interrogation !",m:"La première question est générale, comme si la cause de l'éloignement était extérieure. La seconde, avec l'épanorthose (correction), précise le problème : c'est bien H2 qui s'est éloigné, il y a une animosité à analyser. Elle lance le début du conflit. Les nombreuses interrogations du début sont le symbole de l'incertitude."},
       {q:"« Mais rien… Pourquoi ? » : dans quelle position se place H2 ?",i:"Regarde la conjonction et l'adverbe de négation.",m:"La conjonction « mais » et la négation « rien » mettent H2 en position d'opposition : il refuse d'entrer dans la conversation."},
      ]},
     {mvt:1,l:"l. 4-6",t:"Des reproches prudents",
@@ -3310,7 +3304,7 @@ function Repere({r}){
   const wrong=toks.filter(t=>!t.target&&sel.includes(t.k)).length;
   return(
     <div style={{background:'var(--sky)',border:'2px solid var(--ink)',borderRadius:16,padding:'14px 16px',marginBottom:16}}>
-      <span className="kicker">🔎 Repérage</span>
+      <span className="kicker">Repérage</span>
       <p style={{fontWeight:600,fontSize:14.5,margin:'10px 0'}}>{r.c}</p>
       <p style={{fontFamily:'var(--serif)',fontSize:18,lineHeight:2.1,background:'#fff',border:'2px solid var(--ink)',borderRadius:12,padding:'8px 12px'}}>
         {toks.map(tok=>{
@@ -3343,17 +3337,17 @@ function QuestionAtelier({q,n,ev,onEval}){
   const [rep,setRep]=useState('');
   const [hint,setHint]=useState(false);
   const [model,setModel]=useState(false);
-  const EVALS=[[2,'✅ Je l\'avais','var(--mint)'],[1,'½ En partie','var(--yellow)'],[0,'❌ Pas du tout','#ffd0c6']];
+  const EVALS=[[2,'Je l\'avais','var(--mint)'],[1,'½ En partie','var(--yellow)'],[0,'Pas du tout','#ffd0c6']];
   return(
     <div style={{borderTop:'2px dashed rgba(22,18,29,0.15)',paddingTop:16,marginTop:16}}>
       <p style={{fontWeight:700,fontSize:15.5,lineHeight:1.45}}><span style={{display:'inline-grid',placeItems:'center',width:26,height:26,borderRadius:'50%',background:'var(--ink)',color:'#fff',fontSize:13,marginRight:8}}>{n}</span>{q.q}</p>
       <textarea value={rep} onChange={e=>setRep(e.target.value)} placeholder="Ta réponse, en une ou deux phrases : nomme le procédé, puis explique l'effet…" style={{minHeight:90,marginTop:10}}/>
       <div style={{display:'flex',gap:8,flexWrap:'wrap',marginTop:8,alignItems:'center'}}>
-        <button onClick={()=>setHint(h=>!h)} style={{...s.btn,fontSize:12}}>💡 {hint?'Masquer l\'indice':'Indice'}</button>
-        <button onClick={()=>setModel(true)} disabled={model||rep.trim().length<10} style={{...s.btn,fontSize:12,background:'var(--violet)',color:'#fff',opacity:model||rep.trim().length<10?0.5:1}}>👁 Voir la réponse modèle</button>
+        <button onClick={()=>setHint(h=>!h)} style={{...s.btn,fontSize:12}}>{hint?'Masquer l\'indice':'Indice'}</button>
+        <button onClick={()=>setModel(true)} disabled={model||rep.trim().length<10} style={{...s.btn,fontSize:12,background:'var(--violet)',color:'#fff',opacity:model||rep.trim().length<10?0.5:1}}>Voir la réponse modèle</button>
         {!model&&rep.trim().length<10&&<button onClick={()=>setModel(true)} style={{background:'none',border:'none',textDecoration:'underline',fontSize:12,color:'var(--muted)',padding:0}}>je sèche, montre-moi</button>}
       </div>
-      {hint&&<p className="fade" style={{marginTop:10,padding:'8px 12px',background:'#fffaf0',borderLeft:'3px solid var(--coral)',borderRadius:'0 8px 8px 0',fontSize:14}}>💡 {q.i}</p>}
+      {hint&&<p className="fade" style={{marginTop:10,padding:'8px 12px',background:'#fffaf0',borderLeft:'3px solid var(--coral)',borderRadius:'0 8px 8px 0',fontSize:14}}>{q.i}</p>}
       {model&&(
         <div className="fade" style={{marginTop:12,padding:'12px 14px',background:'var(--mint)',border:'2px solid var(--ink)',borderRadius:14}}>
           <span className="kicker">Réponse modèle</span>
@@ -3396,10 +3390,10 @@ function AtelierEL(){
   if(!el) return(
     <div>
       <div className="b" style={{background:'var(--lilac)',marginBottom:16}}>
-        <span className="kicker">🧠 Atelier EL</span>
+        <span className="kicker">Atelier EL</span>
         <h3 style={{fontSize:'clamp(26px,4.5vw,36px)',margin:'10px 0 6px'}}>Explique le texte, passage par passage</h3>
         <p style={{fontSize:14.5,lineHeight:1.6,maxWidth:640}}>Comme à l'oral, tu avances dans l'ordre du texte. Pour chaque passage : un repérage sur quelques mots, puis des questions auxquelles tu réponds avec tes mots. Compare ensuite avec la réponse modèle et évalue-toi honnêtement.</p>
-        <p style={{fontSize:13,marginTop:10,fontWeight:600}}>📄 Garde ton texte sous les yeux : les questions renvoient aux numéros de lignes.</p>
+        <p style={{fontSize:13,marginTop:10,fontWeight:600}}>Garde ton texte sous les yeux : les questions renvoient aux numéros de lignes.</p>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:14}}>
         {ATELIER_EL.map((e,k)=>{
@@ -3446,7 +3440,7 @@ function AtelierEL(){
         <p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:'clamp(18px,2.6vw,22px)',lineHeight:1.45,marginTop:4}}>{el.problematique}</p>
         <p style={{fontSize:13,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.08em',color:'var(--muted)',marginTop:16}}>Les mouvements</p>
         <ol style={{margin:'6px 0 0 20px',fontSize:15,lineHeight:1.7}}>{el.mouvements.map((m,k)=><li key={k}>{m}</li>)}</ol>
-        <p style={{fontSize:13.5,marginTop:16,padding:'10px 12px',background:'var(--paper)',borderRadius:12,lineHeight:1.55}}>🎤 <strong>Astuce oral :</strong> avant d'écrire, dis ta réponse à voix haute, comme devant l'examinateur. Puis écris-la en une ou deux phrases.</p>
+        <p style={{fontSize:13.5,marginTop:16,padding:'10px 12px',background:'var(--paper)',borderRadius:12,lineHeight:1.55}}><strong>Astuce oral :</strong> avant d'écrire, dis ta réponse à voix haute, comme devant l'examinateur. Puis écris-la en une ou deux phrases.</p>
         <button onClick={()=>go(0)} style={{...s.btn,marginTop:16,padding:'12px 24px',fontSize:15,background:'var(--ink)',color:'#fff'}}>Commencer l'explication →</button>
       </div>
     </div>
@@ -3459,11 +3453,11 @@ function AtelierEL(){
       <div>
         {head}{bar}
         <div className="b" style={{background:'var(--yellow)'}}>
-          <span className="kicker">✍️ Synthèse</span>
+          <span className="kicker">Synthèse</span>
           <h3 style={{fontSize:24,margin:'10px 0 6px'}}>Réponds à la problématique en trois phrases</h3>
           <p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:17,lineHeight:1.45}}>{el.problematique}</p>
           <textarea value={synth} onChange={e=>setSynth(e.target.value)} placeholder="Ainsi, … En effet, … Enfin, …" style={{minHeight:130,marginTop:12}}/>
-          <button onClick={()=>setShowSynth(true)} disabled={synth.trim().length<20&&!showSynth} style={{...s.btn,marginTop:10,background:'var(--ink)',color:'#fff',opacity:synth.trim().length<20&&!showSynth?0.5:1}}>👁 Voir la conclusion du cours</button>
+          <button onClick={()=>setShowSynth(true)} disabled={synth.trim().length<20&&!showSynth} style={{...s.btn,marginTop:10,background:'var(--ink)',color:'#fff',opacity:synth.trim().length<20&&!showSynth?0.5:1}}>Voir la conclusion du cours</button>
           {showSynth&&<div className="fade" style={{marginTop:12,padding:'12px 14px',background:'#fff',border:'2px solid var(--ink)',borderRadius:14,fontSize:14.5,lineHeight:1.6}}>{el.synthese}</div>}
         </div>
         <div className="b" style={{background:'var(--surface)',marginTop:16}}>
@@ -3493,7 +3487,7 @@ function AtelierEL(){
           <span className="kicker" style={{background:'var(--paper)'}}>Passage {step+1}/{n}</span>
         </div>
         <h3 style={{fontSize:'clamp(22px,3.6vw,28px)',lineHeight:1.15,marginBottom:6}}>{p.t}</h3>
-        <p style={{fontSize:13.5,color:'var(--muted)',marginBottom:16}}>📄 Relis les {p.l.replace('l.','lignes')} de ton texte.</p>
+        <p style={{fontSize:13.5,color:'var(--muted)',marginBottom:16}}>Relis les {p.l.replace('l.','lignes')} de ton texte.</p>
         {p.repere&&<Repere r={p.repere}/>}
         {p.qs.map((q,qi)=><QuestionAtelier key={qi} q={q} n={qi+1} ev={evals[`${step}-${qi}`]} onEval={v=>setEval(step,qi,v)}/>)}
         <div style={{display:'flex',justifyContent:'space-between',gap:8,marginTop:20,flexWrap:'wrap'}}>
@@ -3509,17 +3503,17 @@ function AtelierEL(){
    D'après les fiches méthode de Mme Berger (commentaire, fiche outil, grille
    d'auto-évaluation, dissertation sur œuvre, fiches AP dissertation 1 à 4). */
 const METHODE_COMMENTAIRE=[
-  {titre:"Étape 1 — Lire et questionner le texte",icon:"👀",contenu:[
+  {titre:"Étape 1 — Lire et questionner le texte",contenu:[
     {sous:"Lire pour comprendre",items:["Lis le texte trois ou quatre fois, attentivement, pour éviter les contresens (= erreurs de compréhension).","À la fin, tu dois pouvoir expliquer de quoi parle le texte, de manière précise et complète."]},
     {sous:"Cerner tes premières impressions",items:["Avant de chercher mécaniquement des figures de style, demande-toi ce que tu ressens à la lecture, et pourquoi le texte a pu être écrit.","Le texte propose-t-il un topos littéraire ? Scène de rencontre, déclaration amoureuse, hymne à la nature, affrontement au théâtre…"]},
     {sous:"Questionner le texte et le paratexte",items:["Paratexte : l'auteur, l'époque (contexte historique, social, moral, politique, culturel), le titre.","Le genre de l'extrait : appuie-toi sur tes connaissances et sur les textes semblables étudiés en cours.","Les discours : narratif, explicatif, descriptif, argumentatif.","La situation d'énonciation : qui parle ? à qui ? de quoi ? quand ? où ? dans quel but ? Les visées du texte sont toujours centrales.","Si possible, le mouvement littéraire."]},
   ]},
-  {titre:"Étape 2 — L'étude détaillée du texte",icon:"🔍",contenu:[
+  {titre:"Étape 2 — L'étude détaillée du texte",contenu:[
     {sous:"Le principe",items:["Analyse ce que dit le texte, comment il le dit, et dans quels buts.","Fais sans cesse l'aller-retour entre les procédés (la forme) et l'interprétation. Ex. : le tutoiement pour s'adresser à la nature peut s'interpréter comme la quête d'un confident."]},
-    {sous:"⚠️ L'analyse à éviter",items:["« Ce texte parle de la misère, car on peut relever le champ lexical de la misère. » C'est sans intérêt !","Demande-toi toujours POURQUOI : pour inspirer la pitié (texte pathétique) ? pour peindre la réalité sans l'embellir (texte réaliste ou naturaliste) ?"]},
+    {sous:"L'analyse à éviter",items:["« Ce texte parle de la misère, car on peut relever le champ lexical de la misère. » C'est sans intérêt !","Demande-toi toujours POURQUOI : pour inspirer la pitié (texte pathétique) ? pour peindre la réalité sans l'embellir (texte réaliste ou naturaliste) ?"]},
     {sous:"Deux façons de faire",items:["Étudier le texte phrase par phrase.","Ou examiner les procédés les uns après les autres (voir « Les questions à poser au texte » et la tuile Procédés littéraires)."]},
   ]},
-  {titre:"Les questions à poser au texte (fiche outil)",icon:"🧰",contenu:[
+  {titre:"Les questions à poser au texte (fiche outil)",contenu:[
     {sous:"1. Situer le texte",items:["Paratexte : titre, date, auteur. Que sais-tu de l'époque ?","Discours dominant : narratif, descriptif, argumentatif, informatif, injonctif ?","Genre : poésie, roman, théâtre, littérature d'idées ? Quels indices ?"]},
     {sous:"2. La situation d'énonciation",items:["Qui parle, à qui, dans quelles circonstances ?","Dans un récit, on parle de narrateur ; en poésie, du poète ou de la poétesse ; on ne parle d'auteur que s'il assume son identité (autobiographie, essai).","Repère les modalisateurs (subjectivité de l'émetteur), la place du destinataire, les paroles rapportées (direct, indirect, indirect libre, narrativisé) et le pronom « on »."]},
     {sous:"3. Le lexique",items:["Mots répétés, champs lexicaux dominants (donne-leur toujours un nom : hésiter entre deux noms est déjà une piste d'interprétation).","Relations entre champs lexicaux : opposition, complémentarité, croisement ?","Connotations (mélioratif / péjoratif) et niveau de langue (vulgaire, familier, courant, soutenu)."]},
@@ -3529,16 +3523,16 @@ const METHODE_COMMENTAIRE=[
     {sous:"7. Si c'est un poème",items:["Structure (strophes, forme fixe comme le sonnet), typographie.","Type de vers (alexandrin, décasyllabe, octosyllabe), rejets, contre-rejets, enjambements.","Rimes (disposition, qualité), sonorités (allitérations, assonances), écarts par rapport à la norme."]},
     {sous:"8. Si c'est du théâtre",items:["Un texte de théâtre est fait pour être joué : moment de l'intrigue (exposition, dénouement…) ?","Didascalies, rapports de force entre personnages, registres de langue.","Double énonciation, monologue, aparté, tirade, stichomythies ; registre comique ou tragique ?"]},
   ]},
-  {titre:"Étape 3 — Construire le plan détaillé",icon:"🗂",contenu:[
+  {titre:"Étape 3 — Construire le plan détaillé",contenu:[
     {sous:"Dégager les axes",items:["Surligne de la même couleur les éléments qui évoquent la même idée.","Dégage ainsi deux ou trois grands axes : ce seront les grandes parties.","Évite le plus possible de suivre l'ordre du texte (≠ explication linéaire)."]},
     {sous:"Exemples d'axes",items:["Un portrait en mouvement · Une satire du fonctionnaire · L'expression de l'angoisse · Un texte lyrique · Une autobiographie nostalgique · Un poème provocateur"]},
     {sous:"Construire le plan",items:["Une page de brouillon par axe.","Au moins deux sous-parties par axe (au moins six en tout).","Sous chaque sous-partie, note les exemples que tu commenteras."]},
   ]},
-  {titre:"Étape 4 — L'introduction et la conclusion",icon:"🚪",contenu:[
+  {titre:"Étape 4 — L'introduction et la conclusion",contenu:[
     {sous:"L'introduction (rédigée d'abord au brouillon)",items:["1. (Facultatif) Une phrase d'accroche : le monde littéraire de l'époque, un mouvement, une fonction de la littérature, un thème…","2. La présentation du texte : auteur, œuvre, date éventuellement, genre, sujet précis de l'extrait.","3. La problématique : appuie-toi sur les visées, les intentions de l'auteur.","4. L'annonce du plan. Ex. : « Dans un premier temps, nous montrerons que ce portrait est un portrait en mouvement, puis nous nous demanderons en quoi il constitue une satire du fonctionnaire. »"]},
     {sous:"La conclusion",items:["1. Un bilan de ton développement, qui répond à la problématique.","2. Si possible, une ouverture : rapproche le texte d'autres textes que tu connais (différences, points communs)."]},
   ]},
-  {titre:"Étape 5 — Rédiger le développement",icon:"✍️",contenu:[
+  {titre:"Étape 5 — Rédiger le développement",contenu:[
     {sous:"Les règles",items:["Une phrase d'introduction annonce l'idée directrice de la partie.","Chaque sous-partie = un paragraphe argumentatif (idée, citation, analyse du procédé, interprétation).","Chaque partie peut se terminer par un bref bilan, puis une transition qui annonce la suite.","Saute des lignes (***) entre l'introduction et la 1re partie, entre les parties, et avant la conclusion."]},
     {sous:"Les critères d'évaluation",items:["L'organisation : introduction, parties organisées, conclusion, transitions ; plan pertinent et équilibré.","Le contenu : intérêt, pertinence et précision de l'analyse.","L'expression."]},
   ]},
@@ -3553,46 +3547,46 @@ const GRILLE_COMMENTAIRE=[
 ];
 
 const METHODE_DISSERTATION=[
-  {titre:"Qu'est-ce que la dissertation ?",icon:"📜",contenu:[
+  {titre:"Qu'est-ce que la dissertation ?",contenu:[
     {sous:"La définition officielle",items:["Conduire une réflexion personnelle organisée sur une question littéraire portant sur une œuvre du programme et son parcours associé.","Tu choisis un sujet parmi trois, un par œuvre. Tu t'appuies sur l'œuvre, les textes étudiés, tes lectures et ta culture personnelle. Notée sur 20."]},
     {sous:"La dissertation est…",items:["Un exercice d'écriture : entièrement rédigée, dans un français correct.","Un exercice argumentatif : il faut convaincre, avec une argumentation organisée et justifiée.","Un exercice scolaire, qui évalue l'expression, le raisonnement… et les connaissances.","Son objectif : un raisonnement nuancé et progressif, qui met en débat l'intérêt de l'œuvre."]},
   ]},
-  {titre:"Étape 1 — Comprendre le sujet",icon:"🔑",contenu:[
+  {titre:"Étape 1 — Comprendre le sujet",contenu:[
     {sous:"La méthode en 3 gestes",items:["1. Souligner les mots-clés : chaque mot qui oriente la réflexion.","2. Définir chaque mot-clé : attention aux mots polysémiques, choisis le sens qui convient au contexte.","3. Reformuler le sujet avec tes mots, sous forme de question. Si tu n'y arrives pas, c'est que tu ne l'as pas compris."]},
     {sous:"Aller plus loin",items:["Dégage l'implicite du sujet : ce qu'il ne dit pas mais qui sera indispensable pour le traiter.","Montre les enjeux : pourquoi la question est-elle intéressante ? Quelles questions soulève-t-elle ?"]},
-    {sous:"⚠️ Les pièges",items:["Les mots piégés : « prétend » peut signifier « affirme » (neutre) ou « fait semblant de » (critique). Les deux sens sont utiles !","Les formulations restrictives (« ne… que ») t'invitent à dépasser une première lecture évidente pour montrer que la réalité est plus complexe.","Ne confonds pas « comprendre le sujet » et « répondre au sujet » : à cette étape, tu ne donnes pas encore ton avis."]},
+    {sous:"Les pièges",items:["Les mots piégés : « prétend » peut signifier « affirme » (neutre) ou « fait semblant de » (critique). Les deux sens sont utiles !","Les formulations restrictives (« ne… que ») t'invitent à dépasser une première lecture évidente pour montrer que la réalité est plus complexe.","Ne confonds pas « comprendre le sujet » et « répondre au sujet » : à cette étape, tu ne donnes pas encore ton avis."]},
   ]},
-  {titre:"Étape 2 — Chercher les idées",icon:"💡",contenu:[
+  {titre:"Étape 2 — Chercher les idées",contenu:[
     {sous:"Pendant l'année",items:["Connais bien ton cours : des connaissances précises sont attendues.","Relis les œuvres, au moins partiellement.","Fais des fiches (thèmes, notions, citations), par exemple dans ton carnet de lecture.","Apprends par cœur une fiche de citations courtes sur chaque œuvre et parcours.","Constitue-toi un florilège d'exemples : des passages précis que tu sauras utiliser."]},
     {sous:"Pendant l'épreuve",items:["Fais une page d'idées : note tout ce qui te vient, par association d'idées, puis élimine le hors-sujet.","Cherche des exemples dans l'œuvre et le parcours : ils t'aideront à trouver des arguments.","Envisage plusieurs réponses possibles, plusieurs points de vue."]},
     {sous:"Argument ou exemple ?",items:["Un argument est une idée générale qui prouve une thèse. Ex. : un héros de roman peut être un personnage ordinaire, parce que le romancier veut représenter l'homme tel qu'il est.","Un exemple est un cas particulier qui illustre un argument. Ex. : dans Le Grand Meaulnes, Alain-Fournier montre la vie ordinaire d'écoliers d'un village de Sologne."]},
   ]},
-  {titre:"Étape 3 — Construire le plan",icon:"🗂",table:[
+  {titre:"Étape 3 — Construire le plan",table:[
     {cat:"Plan dialectique · pour une question fermée (oui / non)",items:["I. Thèse : oui, en apparence…","II. Antithèse : mais en réalité…","III. Synthèse : en définitive… (la troisième partie n'est pas toujours nécessaire)"]},
     {cat:"Plan analytique (thématique) · pour une question ouverte (« dans quelle mesure… », « comment… »)",items:["I. Un premier aspect de la question","II. Un deuxième aspect, qui approfondit","III. Un troisième aspect, qui ouvre"]},
     {cat:"Les qualités d'un bon plan",items:["Chaque grande partie a un titre formulé en phrase complète et affirmative, jamais une question.","Deux arguments au moins par partie (trois dans l'idéal), chacun appuyé sur au moins deux exemples.","Il est cohérent, progressif (les idées s'enchaînent logiquement) et équilibré.","Astuce : commence chaque idée par « Je veux montrer dans cette partie que… ». Si tu n'y arrives pas, ce n'est qu'un thème, pas un argument.","Le plan reste au brouillon : sur la copie, numéros et titres sont transformés en phrases."]},
   ]},
-  {titre:"Étape 4 — Rédiger l'introduction",icon:"🚪",contenu:[
+  {titre:"Étape 4 — Rédiger l'introduction",contenu:[
     {sous:"Les 4 étapes",items:["1. L'amorce : un élément de contexte, une citation, un fait littéraire, un paradoxe lié à l'œuvre.","2. Le sujet : cite-le sans le modifier, et présente l'œuvre (auteur, titre, date, genre).","3. La problématique : reformule le sujet en une question qui montre l'enjeu, la tension. Ce n'est pas une copie du sujet !","4. L'annonce du plan : « Nous verrons d'abord…, puis nous montrerons…, pour comprendre enfin… »"]},
-    {sous:"⚠️ À éviter",items:["Les amorces bateaux : « Depuis la nuit des temps… », « De tout temps, les hommes… ». Pars d'un fait précis lié à l'œuvre ou à son époque."]},
+    {sous:"À éviter",items:["Les amorces bateaux : « Depuis la nuit des temps… », « De tout temps, les hommes… ». Pars d'un fait précis lié à l'œuvre ou à son époque."]},
     {sous:"Un exemple (Manon Lescaut)",items:["« Au XVIIIe siècle, le roman est un genre suspect, accusé de corrompre les mœurs [amorce]. C'est dans ce contexte que l'abbé Prévost publie en 1731 Manon Lescaut… [présentation]. Mais le plaisir de cette lecture fascinante ne risque-t-il pas de faire oublier au lecteur la leçon morale promise ? [problématique] Nous verrons d'abord que…, avant de montrer que…, pour comprendre enfin que… [annonce du plan] »"]},
   ]},
-  {titre:"Rédiger un argument : la méthode A.E.I.",icon:"🧱",table:[
+  {titre:"Rédiger un argument : la méthode A.E.I.",table:[
     {cat:"A — Affirmer",items:["Énonce clairement ton idée en une phrase.","Ex. : Le récit à la première personne crée une empathie qui neutralise le jugement moral du lecteur."]},
     {cat:"E — Expliquer",items:["Développe : pourquoi ? comment ? Analyse.","Ex. : En confiant le récit à Des Grieux lui-même, Prévost fait du lecteur le confident du « coupable » : on finit par compatir plutôt que condamner."]},
     {cat:"I — Illustrer",items:["Donne un exemple précis tiré de l'œuvre, avec une référence ou une citation.","Ex. : Quand Des Grieux résume son histoire au Supérieur de Saint-Lazare, il reconnaît la présenter « du côté le plus favorable »."]},
-    {cat:"⚠️ Le piège",items:["Raconter l'histoire au lieu d'analyser. L'exemple doit être bref et au service de ton idée, pas un résumé de l'intrigue."]},
+    {cat:"Le piège",items:["Raconter l'histoire au lieu d'analyser. L'exemple doit être bref et au service de ton idée, pas un résumé de l'intrigue."]},
   ]},
-  {titre:"Le développement et la conclusion",icon:"🏁",contenu:[
+  {titre:"Le développement et la conclusion",contenu:[
     {sous:"Les grandes parties",items:["Une ou deux phrases présentent l'idée directrice (et annoncent les sous-parties).","Un paragraphe par argument, au moins deux exemples par argument.","Des connecteurs logiques entre les arguments, une transition entre chaque partie."]},
     {sous:"Faire référence à l'œuvre et au parcours",items:["Résumer un passage ou un texte assez long.","Citer un texte (court, et commenté).","Renvoyer à un passage précis sans forcément le citer.","Évoquer l'ensemble de l'œuvre : un thème, sa construction…"]},
     {sous:"La conclusion",items:["Un bilan qui apporte une réponse claire et nuancée à la problématique.","Une ouverture."]},
   ]},
-  {titre:"Le barème",icon:"📊",table:[
+  {titre:"Le barème",table:[
     {cat:"Expression · 4 points",items:["Le même barème que pour le commentaire."]},
     {cat:"Organisation · 4 points",items:["Une introduction, une conclusion, et au moins deux parties elles-mêmes structurées, selon un plan qui répond au sujet."]},
     {cat:"Contenu · 12 points",items:["Traitement du sujet : 5 à 6 points.","Exemples : 6 à 7 points (environ 4 pour l'œuvre intégrale, 3 pour le parcours, la lecture cursive et la culture personnelle)."]},
-    {cat:"⚠️ À retenir",items:["Tout ce que tu écris doit répondre à la question posée, et seulement à elle : le reste est du hors-sujet.","Tu peux adapter le plan d'une dissertation faite dans l'année, jamais le reprendre tel quel."]},
+    {cat:"À retenir",items:["Tout ce que tu écris doit répondre à la question posée, et seulement à elle : le reste est du hors-sujet.","Tu peux adapter le plan d'une dissertation faite dans l'année, jamais le reprendre tel quel."]},
   ]},
 ];
 
@@ -3629,7 +3623,7 @@ function FichesAccordeon({blocs}){
       {blocs.map((bloc,i)=>(
         <div key={i} style={{...s.card,padding:0,overflow:'hidden'}}>
           <button onClick={()=>setOpen(open===i?-1:i)} style={{width:'100%',textAlign:'left',padding:'1rem 1.25rem',background:open===i?'var(--paper)':'none',border:'none',cursor:'pointer',display:'flex',justifyContent:'space-between',alignItems:'center',gap:8}}>
-            <span style={{fontSize:15,fontWeight:700}}>{bloc.icon} {bloc.titre}</span>
+            <span style={{fontSize:15,fontWeight:700}}>{bloc.titre}</span>
             <span>{open===i?'▲':'▼'}</span>
           </button>
           {open===i&&(
@@ -3666,7 +3660,7 @@ function GrilleAutoEval({groupes}){
   return(
     <div className="b" style={{background:'var(--mint)',marginTop:16}}>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,flexWrap:'wrap'}}>
-        <span className="kicker">✅ Grille d'auto-évaluation</span>
+        <span className="kicker">Grille d'auto-évaluation</span>
         <span className="chip">{nb}/{total}</span>
       </div>
       <p style={{fontSize:14,margin:'10px 0 4px'}}>Avant de rendre ta copie, coche ce que tu as vérifié.</p>
@@ -3684,7 +3678,7 @@ function GrilleAutoEval({groupes}){
           })}
         </div>
       ))}
-      {nb===total&&<p className="pop" style={{fontWeight:800,marginTop:12}}>🎉 Tout est vérifié, ta copie est prête !</p>}
+      {nb===total&&<p className="pop" style={{fontWeight:800,marginTop:12}}>Tout est vérifié, ta copie est prête !</p>}
       <button onClick={()=>setCoche({})} style={{...s.btn,marginTop:12,fontSize:12}}>↺ Tout décocher</button>
     </div>
   );
@@ -3693,7 +3687,7 @@ function GrilleAutoEval({groupes}){
 function Methode(){
   const [tab,setTab]=useState('oral');
   const [quiz,setQuiz]=useState(false);
-  const TABS=[['oral',"🎤 L'oral"],['commentaire','✍️ Le commentaire'],['dissertation','🧭 La dissertation']];
+  const TABS=[['oral',"L'oral"],['commentaire','Le commentaire'],['dissertation','La dissertation']];
   const intro={
     oral:["L'oral du bac","30 minutes de préparation, 30 minutes d'épreuve : l'explication linéaire, la question de grammaire, puis l'entretien.",'var(--pink)'],
     commentaire:["Le commentaire de texte","Une épreuve de l'écrit (4 h) : analyser un texte inconnu en deux ou trois axes, à partir de ses procédés.",'var(--sky)'],
@@ -3703,7 +3697,7 @@ function Methode(){
   return(
     <div>
       <div className="b" style={{background:intro[2],marginBottom:'1.25rem'}}>
-        <span className="kicker">📐 Méthode</span>
+        <span className="kicker">Méthode</span>
         <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>{intro[0]}</h2>
         <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:640}}>{intro[1]}</p>
       </div>
@@ -3716,7 +3710,7 @@ function Methode(){
           {tab==='commentaire'&&<GrilleAutoEval groupes={GRILLE_COMMENTAIRE}/>}
         </div>
       )}
-      <button onClick={()=>setQuiz(q=>!q)} style={{...s.btn,marginTop:16,padding:'12px 20px',fontSize:14,background:quiz?'#fff':'var(--ink)',color:quiz?'var(--ink)':'#fff'}}>{quiz?'← Revenir aux fiches':'🎯 Me tester sur cette méthode'}</button>
+      <button onClick={()=>setQuiz(q=>!q)} style={{...s.btn,marginTop:16,padding:'12px 20px',fontSize:14,background:quiz?'#fff':'var(--ink)',color:quiz?'var(--ink)':'#fff'}}>{quiz?'← Revenir aux fiches':'Me tester sur cette méthode'}</button>
       {quiz&&<div className="fade" style={{marginTop:16}}><QuizGeneric key={tab} data={quizData[0]} niveaux={quizData[1]}/></div>}
     </div>
   );
@@ -3784,12 +3778,11 @@ function CartesFigures(){
   };
   if(fini) return(
     <div className="b" style={{background:'var(--yellow)',textAlign:'center'}}>
-      <p style={{fontSize:40}}>🎉</p>
       <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:28}}>{deck.length-aRevoir.length}/{deck.length} figures sues</p>
       {aRevoir.length>0&&<p style={{fontSize:14,marginTop:8}}>À revoir : {aRevoir.map(f=>f.nom).join(' · ')}</p>}
       <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap',marginTop:16}}>
         {aRevoir.length>0&&<button onClick={()=>restart(aRevoir)} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>Revoir les {aRevoir.length} ratées</button>}
-        <button onClick={()=>restart()} style={s.btn}>🔄 Tout recommencer</button>
+        <button onClick={()=>restart()} style={s.btn}>Tout recommencer</button>
       </div>
     </div>
   );
@@ -3821,8 +3814,8 @@ function CartesFigures(){
       </button>
       {flip&&(
         <div className="fade" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginTop:14}}>
-          <button onClick={()=>next(false)} style={{...s.btn,padding:'12px',fontSize:14,background:'#ffd0c6'}}>❌ À revoir</button>
-          <button onClick={()=>next(true)} style={{...s.btn,padding:'12px',fontSize:14,background:'var(--mint)'}}>✅ Je savais</button>
+          <button onClick={()=>next(false)} style={{...s.btn,padding:'12px',fontSize:14,background:'#ffd0c6'}}>À revoir</button>
+          <button onClick={()=>next(true)} style={{...s.btn,padding:'12px',fontSize:14,background:'var(--mint)'}}>Je savais</button>
         </div>
       )}
     </div>
@@ -3848,7 +3841,7 @@ function QuizFigures(){
         <Stars n={stars}/>
         <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:48,margin:'8px 0 4px'}}>{score}/{qs.length}</p>
         <p style={{fontWeight:600}}>{stars===3?'Tu reconnais les figures comme un pro !':stars>=1?'Bien ! Revois les cartes pour progresser.':'Passe par les cartes, puis retente ta chance.'}</p>
-        <button onClick={restart} style={{...s.btn,marginTop:14,background:'var(--ink)',color:'#fff'}}>🔄 Rejouer</button>
+        <button onClick={restart} style={{...s.btn,marginTop:14,background:'var(--ink)',color:'#fff'}}>Rejouer</button>
       </div>
     );
   }
@@ -3928,7 +3921,6 @@ function MemoryFigures(){
 
   if(!niv) return(
     <div className="b" style={{background:'var(--lilac)',textAlign:'center',padding:'2.25rem 1.25rem'}}>
-      <div style={{fontSize:44}}>🧠</div>
       <h3 style={{fontSize:'clamp(28px,5vw,40px)',margin:'8px 0'}}>Le Memory des figures</h3>
       <p style={{maxWidth:480,margin:'0 auto',fontSize:15,lineHeight:1.6}}>Retourne les cartes deux par deux et associe chaque <strong>figure</strong> à son <strong>exemple</strong>. Le moins de coups possible !</p>
       <div style={{display:'flex',gap:10,justifyContent:'center',flexWrap:'wrap',marginTop:18}}>
@@ -3942,18 +3934,17 @@ function MemoryFigures(){
     <div>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,flexWrap:'wrap',marginBottom:12}}>
         <span style={{display:'flex',gap:6,flexWrap:'wrap'}}>
-          <span className="chip" style={{background:'var(--yellow)'}}>⏱ {clock}</span>
-          <span className="chip">🔁 {moves} coup{moves>1?'s':''}</span>
+          <span className="chip" style={{background:'var(--yellow)'}}>{clock}</span>
+          <span className="chip">{moves} coup{moves>1?'s':''}</span>
           <span className="chip" style={{background:'var(--mint)'}}>✓ {found.length}/{NIV[niv]}</span>
         </span>
         <button onClick={()=>setNiv(null)} style={{...s.btn,fontSize:12}}>Changer de niveau</button>
       </div>
       {fini&&(
         <div className="b pop" style={{background:'var(--yellow)',textAlign:'center',marginBottom:14}}>
-          <p style={{fontSize:36}}>🎉</p>
           <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:26}}>Toutes les paires en {moves} coups et {clock} !</p>
-          <p style={{fontSize:14,marginTop:4}}>{best[niv]===moves?'🏆 Nouveau record (ou record égalé) !':`Ton record : ${best[niv]} coups.`} Le score parfait, c'est {NIV[niv]} coups.</p>
-          <button onClick={()=>start(niv)} style={{...s.btn,marginTop:12,background:'var(--ink)',color:'#fff'}}>🔄 Rejouer</button>
+          <p style={{fontSize:14,marginTop:4}}>{best[niv]===moves?'Nouveau record (ou record égalé) !':`Ton record : ${best[niv]} coups.`} Le score parfait, c'est {NIV[niv]} coups.</p>
+          <button onClick={()=>start(niv)} style={{...s.btn,marginTop:12,background:'var(--ink)',color:'#fff'}}>Rejouer</button>
         </div>
       )}
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(150px,1fr))',gap:10}}>
@@ -3992,12 +3983,12 @@ function ProcedesModule(){
   return(
     <div>
       <div className="b" style={{background:'var(--coral)',marginBottom:'1.25rem'}}>
-        <span className="kicker">🎨 Procédés littéraires</span>
+        <span className="kicker">Procédés littéraires</span>
         <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>Repérer, nommer, interpréter</h2>
         <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:640}}>Repérer un procédé ne suffit jamais : demande-toi toujours <strong>pourquoi</strong> il est utilisé. Nomme-le, cite-le, puis explique son effet et son enjeu.</p>
       </div>
       <div style={s.tabbar}>
-        {[['fiche','📚 La fiche'],['cartes','🃏 Cartes'],['memory','🧠 Memory'],['quiz','🎯 Reconnais la figure']].map(([k,l])=><button key={k} style={s.tab(tab===k)} onClick={()=>setTab(k)}>{l}</button>)}
+        {[['fiche','La fiche'],['cartes','Cartes'],['memory','Memory'],['quiz','Reconnais la figure']].map(([k,l])=><button key={k} style={s.tab(tab===k)} onClick={()=>setTab(k)}>{l}</button>)}
       </div>
       {tab==='fiche'&&(
         <div>
@@ -4043,7 +4034,7 @@ function ProcedesModule(){
 function ExplicationsLineaires({startTab,onBack}){
   const [tab,setTab]=useState(startTab||'el');
   const [oid,setOid]=useState('theatre');
-  const TABS=[['el','📝 Les EL'],['atelier','🧠 Atelier'],['flash','🃏 Flash'],['tirage','🎲 Tirage']];
+  const TABS=[['el','Les EL'],['atelier','Atelier'],['flash','Flash'],['tirage','Tirage']];
   const objCour=OBJETS.find(x=>x.id===oid)||OBJETS[0];
   return(
     <div>
@@ -4225,7 +4216,7 @@ function Stars({n}){
   return <span aria-label={`${n} étoile${n>1?'s':''} sur 3`} style={{fontSize:34,letterSpacing:4}}>{[0,1,2].map(k=><span key={k} className="pop" style={{animationDelay:`${k*0.15}s`,display:'inline-block',color:k<n?'#f5a300':'rgba(22,18,29,0.18)'}}>★</span>)}</span>;
 }
 
-function QuiParle({data=QUI_PARLE,labels=['H1','H2'],kicker="Qui parle ?",icone="🎭",unite="Réplique",amorce="Une réplique de la pièce s'affiche. À toi de dire si c'est",motParfait="Tu connais H1 et H2 par cœur !",motRate="Relis la pièce et retente ta chance !"}={}){
+function QuiParle({data=QUI_PARLE,labels=['H1','H2'],kicker="Qui parle ?",unite="Réplique",amorce="Une réplique de la pièce s'affiche. À toi de dire si c'est",motParfait="Tu connais H1 et H2 par cœur !",motRate="Relis la pièce et retente ta chance !"}={}){
   const N=10;
   const [phase,setPhase]=useState('intro');
   const [deck,setDeck]=useState([]);
@@ -4262,7 +4253,6 @@ function QuiParle({data=QUI_PARLE,labels=['H1','H2'],kicker="Qui parle ?",icone=
 
   if(phase==='intro') return(
     <div className="b" style={{background:'var(--lilac)',textAlign:'center',padding:'2.25rem 1.25rem'}}>
-      <div style={{fontSize:44}}>{icone}</div>
       <h3 style={{fontSize:'clamp(28px,5vw,40px)',margin:'8px 0'}}>{kicker}</h3>
       <p style={{maxWidth:460,margin:'0 auto',fontSize:15,lineHeight:1.6}}>{amorce} <strong>{labels[0]}</strong> ou <strong>{labels[1]}</strong> qui la prononce. {N} {unite.toLowerCase()}s, tirées au hasard à chaque partie.</p>
       <p style={{fontSize:12.5,marginTop:10,opacity:0.75}}>Astuce : touches 1 et 2 du clavier, Entrée pour continuer.</p>
@@ -4279,8 +4269,8 @@ function QuiParle({data=QUI_PARLE,labels=['H1','H2'],kicker="Qui parle ?",icone=
           <Stars n={stars}/>
           <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:56,lineHeight:1,margin:'10px 0 4px'}}>{score}/{deck.length}</p>
           <p style={{fontWeight:600}}>{mot}</p>
-          {best>=3&&<p style={{fontSize:13,marginTop:6}}>🔥 Meilleure série : {best} bonnes réponses d'affilée</p>}
-          <button onClick={start} style={{...s.btn,marginTop:16,background:'var(--ink)',color:'#fff'}}>🔄 Rejouer</button>
+          {best>=3&&<p style={{fontSize:13,marginTop:6}}>Meilleure série : {best} bonnes réponses d'affilée</p>}
+          <button onClick={start} style={{...s.btn,marginTop:16,background:'var(--ink)',color:'#fff'}}>Rejouer</button>
         </div>
         {misses.length>0&&(
           <div className="b" style={{background:'var(--surface)',marginTop:16}}>
@@ -4305,7 +4295,7 @@ function QuiParle({data=QUI_PARLE,labels=['H1','H2'],kicker="Qui parle ?",icone=
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:10,gap:8,flexWrap:'wrap'}}>
         <span className="chip">{unite} {i+1} / {deck.length}</span>
         <span style={{display:'flex',gap:8}}>
-          {streak>=2&&<span className="chip pop" key={streak} style={{background:'var(--coral)'}}>🔥 {streak} d'affilée</span>}
+          {streak>=2&&<span className="chip pop" key={streak} style={{background:'var(--coral)'}}>{streak} d'affilée</span>}
           <span className="chip" style={{background:'var(--yellow)'}}>Score : {score}</span>
         </span>
       </div>
@@ -4356,7 +4346,7 @@ const ORDRE_PIECE=[
 ];
 const ORDRE_COURT=[1,2,5,8,10,12];
 
-function OrdrePiece({tous=ORDRE_PIECE,court=ORDRE_COURT,titre="Remets la pièce dans l'ordre",icone="🧩",intro="Les étapes de la dispute sont mélangées. Clique-les dans l'ordre où elles arrivent dans la pièce. Clique sur une étape déjà placée pour la retirer.",labelCourt="Les grandes étapes",labelLong="Toute la pièce",motParfait="Parfait, tu connais la pièce sur le bout des doigts !"}={}){
+function OrdrePiece({tous=ORDRE_PIECE,court=ORDRE_COURT,titre="Remets la pièce dans l'ordre",intro="Les étapes de la dispute sont mélangées. Clique-les dans l'ordre où elles arrivent dans la pièce. Clique sur une étape déjà placée pour la retirer.",labelCourt="Les grandes étapes",labelLong="Toute la pièce",motParfait="Parfait, tu connais la pièce sur le bout des doigts !"}={}){
   const [niveau,setNiveau]=useState(null);
   const [pool,setPool]=useState([]);
   const [placed,setPlaced]=useState([]);
@@ -4376,7 +4366,6 @@ function OrdrePiece({tous=ORDRE_PIECE,court=ORDRE_COURT,titre="Remets la pièce 
 
   if(!niveau) return(
     <div className="b" style={{background:'var(--yellow)',textAlign:'center',padding:'2.25rem 1.25rem'}}>
-      <div style={{fontSize:44}}>🧩</div>
       <h3 style={{fontSize:'clamp(28px,5vw,40px)',margin:'8px 0'}}><Ital>{titre}</Ital></h3>
       <p style={{maxWidth:480,margin:'0 auto',fontSize:15,lineHeight:1.6}}>{intro}</p>
       <div style={{display:'flex',gap:10,justifyContent:'center',flexWrap:'wrap',marginTop:18}}>
@@ -4400,7 +4389,7 @@ function OrdrePiece({tous=ORDRE_PIECE,court=ORDRE_COURT,titre="Remets la pièce 
           <Stars n={stars}/>
           <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:40,lineHeight:1,margin:'8px 0 4px'}}>{nbOk}/{items.length}</p>
           <p style={{fontWeight:600}}>{nbOk===items.length?motParfait:'Les étapes en rouge ne sont pas à leur place. Regarde l\'indication, puis réessaie.'}</p>
-          <button onClick={()=>start(niveau)} style={{...s.btn,marginTop:14,background:'var(--ink)',color:'#fff'}}>🔄 Nouvelle partie</button>
+          <button onClick={()=>start(niveau)} style={{...s.btn,marginTop:14,background:'var(--ink)',color:'#fff'}}>Nouvelle partie</button>
         </div>
       )}
 
@@ -4436,7 +4425,7 @@ function OrdrePiece({tous=ORDRE_PIECE,court=ORDRE_COURT,titre="Remets la pièce 
                       {e.t}
                       {checked&&!good&&<span style={{display:'block',fontSize:12.5,fontWeight:700,marginTop:4}}>↳ en réalité, étape n° {expected.indexOf(e.id)+1}</span>}
                     </span>
-                    {checked&&<span aria-hidden="true">{good?'✅':'❌'}</span>}
+                    {checked&&<span aria-hidden="true">{good?'✓':'✗'}</span>}
                   </button>
                 </li>
               );
@@ -4460,13 +4449,11 @@ function JeuxPiece({initial}){
   return(
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:16}}>
       <button className="b" onClick={()=>setJeu('qui')} style={{background:'var(--lilac)',cursor:'pointer'}}>
-        <div style={{fontSize:40}}>🎭</div>
         <h3 style={{fontSize:28,margin:'8px 0 6px'}}>Qui parle ?</h3>
         <p style={{fontSize:14,lineHeight:1.55}}>H1 ou H2 ? Reconnais qui prononce chaque réplique, et découvre pourquoi.</p>
         <span className="chip" style={{marginTop:14}}>10 répliques · Jouer →</span>
       </button>
       <button className="b" onClick={()=>setJeu('ordre')} style={{background:'var(--yellow)',cursor:'pointer'}}>
-        <div style={{fontSize:40}}>🧩</div>
         <h3 style={{fontSize:28,margin:'8px 0 6px'}}>Remets la pièce dans l'ordre</h3>
         <p style={{fontSize:14,lineHeight:1.55}}>Reconstitue la chronologie de la dispute, des premières questions de H1 au « Oui » / « Non ! » final.</p>
         <span className="chip" style={{marginTop:14}}>2 niveaux · Jouer →</span>
@@ -4482,12 +4469,12 @@ function JeuxDiscours({initial}){
       <button onClick={()=>setJeu(null)} style={{...s.btn,marginBottom:'1rem',fontSize:12}}>← Tous les jeux</button>
       {jeu==='qui'
         ?<QuiParle data={QUI_LA_DIT} labels={["La Boétie","Un autre auteur"]}
-           kicker="Qui l'a dit ?" icone="🗣" unite="Citation"
+           kicker="Qui l'a dit ?" unite="Citation"
            amorce="Une citation du parcours s'affiche. À toi de dire si elle est de"
            motParfait="Tu reconnais la voix de La Boétie entre toutes !"
            motRate="Relis le Discours et les textes complémentaires, puis retente ta chance !"/>
         :<OrdrePiece tous={ORDRE_DISCOURS} court={ORDRE_DISCOURS_COURT}
-           titre="Remets le *Discours* dans l'ordre" icone="🧩"
+           titre="Remets le *Discours* dans l'ordre" 
            intro="Les étapes du raisonnement de La Boétie sont mélangées. Clique-les dans l'ordre où elles se suivent dans le Discours. Clique sur une étape déjà placée pour la retirer."
            labelCourt="Les grandes étapes" labelLong="Tout le raisonnement"
            motParfait="Parfait, tu suis le raisonnement de La Boétie pas à pas !"/>}
@@ -4496,13 +4483,11 @@ function JeuxDiscours({initial}){
   return(
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:16}}>
       <button className="b" onClick={()=>setJeu('qui')} style={{background:'var(--mint)',cursor:'pointer'}}>
-        <div style={{fontSize:40}}>🗣</div>
         <h3 style={{fontSize:28,margin:'8px 0 6px'}}>Qui l'a dit ?</h3>
         <p style={{fontSize:14,lineHeight:1.55}}>La Boétie ou un autre auteur du parcours ? Reconnais les voix qui défendent la liberté.</p>
         <span className="chip" style={{marginTop:14}}>{QUI_LA_DIT.length} citations · Jouer →</span>
       </button>
       <button className="b" onClick={()=>setJeu('ordre')} style={{background:'var(--yellow)',cursor:'pointer'}}>
-        <div style={{fontSize:40}}>🧩</div>
         <h3 style={{fontSize:28,margin:'8px 0 6px'}}>Remets le <em>Discours</em> dans l'ordre</h3>
         <p style={{fontSize:14,lineHeight:1.55}}>Reconstitue le raisonnement, du renversement de la question initiale à l'appel final à la liberté.</p>
         <span className="chip" style={{marginTop:14}}>2 niveaux · Jouer →</span>
@@ -4513,7 +4498,7 @@ function JeuxDiscours({initial}){
 
 /* ── RÉVISION DU JOUR ─────────────────────────────────────────────────────────
    5 questions par jour (les mêmes pour tout le monde le même jour), tirées des
-   quiz du site. La série de jours est comptée en plumes ✒️, chaque jour ajoute un
+   quiz du site. La série de jours est comptée en plumes , chaque jour ajoute un
    livre sur l'étagère, et la révision terminée débloque une citation. */
 const CITATIONS_JOUR=[
   ["[Je ne puis faire autre chose que] prier les vertueuses Dames d'élever un peu leurs esprits par-dessus leurs quenouilles et fuseaux.","Louise Labé, Épître à Clémence de Bourges (1555)","Une poétesse de la Renaissance encourage les femmes à écrire : utile pour parler de la place des femmes en littérature."],
@@ -4535,7 +4520,7 @@ const CITATIONS_JOUR=[
 ];
 const RANGS=[[0,"Page blanche","Tout commence ici."],[1,"Premier chapitre","L'histoire est lancée."],[3,"Lecture assidue","Tu prends le pli !"],[7,"Plume affûtée","Une semaine d'affilée, bravo."],[14,"Grand roman","Deux semaines : quelle constance !"],[30,"Bibliothèque de Babel","Un mois entier : ta bibliothèque devient infinie."]];
 const rangDe=n=>[...RANGS].reverse().find(r=>n>=r[0]);
-const CATS_REV={oeuvre:["🎭","L'œuvre"],grammaire:["📌","Grammaire"],figure:["🎨","Figure de style"],quiparle:["🗣","Qui parle ?"],methode:["📐","Méthode"]};
+const CATS_REV={oeuvre:["","L'œuvre"],grammaire:["","Grammaire"],figure:["","Figure de style"],quiparle:["","Qui parle ?"],methode:["","Méthode"]};
 
 function cleJour(d){d=d||new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function jourAvant(k,n){const [y,m,d]=k.split('-').map(Number);return cleJour(new Date(y,m-1,d-n));}
@@ -4616,10 +4601,10 @@ function CarteRevisionAccueil({onOpen}){
   const n=serieDe(jours,auj);const fait=jours[auj]!==undefined;const rang=rangDe(n);
   return(
     <button className="b span-6 full-m" onClick={onOpen} style={{background:'var(--yellow)',display:'flex',flexDirection:'column',gap:10}}>
-      <span className="kicker" style={{alignSelf:'flex-start'}}>📅 Révision du jour</span>
+      <span className="kicker" style={{alignSelf:'flex-start'}}>Révision du jour</span>
       <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:24,lineHeight:1.05}}>{fait?'Faite aujourd\'hui ✓':'5 questions, 2 minutes'}</span>
-      <span style={{fontSize:13.5,fontWeight:600}}>✒️ {n} jour{n>1?'s':''} d'affilée · {rang[1]}</span>
-      <span style={{fontSize:12.5}}>📚 {Object.keys(jours).length} livre{Object.keys(jours).length>1?'s':''} dans ta bibliothèque jusqu'au bac</span>
+      <span style={{fontSize:13.5,fontWeight:600}}>{n} jour{n>1?'s':''} d'affilée · {rang[1]}</span>
+      <span style={{fontSize:12.5}}>{Object.keys(jours).length} livre{Object.keys(jours).length>1?'s':''} dans ta bibliothèque jusqu'au bac</span>
       <Etagere jours={jours} auj={auj} nb={10} taille={0.8}/>
       <span style={{fontSize:13,marginTop:2}}>{fait?'Reviens demain pour ajouter un livre à ton étagère.':n>0?'Révise aujourd\'hui pour ne pas perdre ta série !':'Commence ta série aujourd\'hui →'}</span>
     </button>
@@ -4639,7 +4624,7 @@ function BibliothequeBac({jours,auj}){
   return(
     <div className="b" style={{background:'#fff8ec',marginBottom:16}}>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',gap:8,flexWrap:'wrap',marginBottom:12}}>
-        <span className="kicker">📚 Ta bibliothèque jusqu'au bac</span>
+        <span className="kicker">Ta bibliothèque jusqu'au bac</span>
         <span style={{fontSize:13,fontWeight:700}}>{nbLivres} livre{nbLivres>1?'s':''} · encore {restants} jour{restants>1?'s':''} pour la remplir</span>
       </div>
       <div style={{display:'flex',flexDirection:'column',gap:10}}>
@@ -4661,7 +4646,7 @@ function BibliothequeBac({jours,auj}){
                     </div>
                   );
                 })}
-                {y===fin.getFullYear()&&mo===fin.getMonth()&&<span title="Le bac de français" style={{fontSize:16,marginLeft:4,lineHeight:1}}>🎓</span>}
+                {y===fin.getFullYear()&&mo===fin.getMonth()&&<span title="Le bac de français" style={{fontSize:12,fontWeight:700,marginLeft:4,lineHeight:1}}>Bac</span>}
               </div>
             </div>
           );
@@ -4684,7 +4669,7 @@ function AnimLivre({jours,auj,serie,score,onDone}){
   return(
     <div onClick={fermer} role="dialog" aria-label="Un nouveau livre rejoint ta bibliothèque" style={{position:'fixed',inset:0,zIndex:2000,background:'rgba(251,246,238,0.96)',backdropFilter:'blur(3px)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'24px 16px',overflow:'hidden',cursor:'pointer',animation:`${sortie?'overlayOut':'overlayIn'} .35s ease both`}}>
       {signes.map((sg,i)=><span key={i} aria-hidden="true" style={{position:'absolute',top:0,left:`${sg.left}%`,fontFamily:'var(--serif)',fontWeight:700,fontSize:sg.size,color:sg.color,WebkitTextStroke:'1px #16121d','--rot':sg.rot,animation:`ponctuFall ${sg.dur}s ${sg.delay}s ease-in both`,pointerEvents:'none'}}>{sg.c}</span>)}
-      <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:'clamp(18px,3vw,24px)',marginBottom:18,textTransform:'capitalize'}}>📚 {nomMois}</p>
+      <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:'clamp(18px,3vw,24px)',marginBottom:18,textTransform:'capitalize'}}>{nomMois}</p>
       <div style={{width:'min(760px,100%)',animation:'shelfWobble .6s 1.75s ease-in-out both',transformOrigin:'center bottom'}}>
         <div style={{display:'flex',alignItems:'flex-end',gap:3,minHeight:110,padding:'0 6px'}}>
           {Array.from({length:nbJours},(_,i)=>{
@@ -4705,7 +4690,7 @@ function AnimLivre({jours,auj,serie,score,onDone}){
       </div>
       <div style={{textAlign:'center',marginTop:28,animation:'popIn .5s 1.8s ease-out both'}}>
         <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:'clamp(28px,6vw,48px)',lineHeight:1.05}}>+1 livre dans ta bibliothèque !</p>
-        <p style={{fontSize:'clamp(15px,2.4vw,19px)',fontWeight:700,marginTop:10}}>{score}/5 aujourd'hui · ✒️ {serie} jour{serie>1?'s':''} d'affilée</p>
+        <p style={{fontSize:'clamp(15px,2.4vw,19px)',fontWeight:700,marginTop:10}}>{score}/5 aujourd'hui · {serie} jour{serie>1?'s':''} d'affilée</p>
       </div>
       <p style={{position:'absolute',bottom:18,fontSize:12.5,opacity:0.6,animation:'popIn .4s 2.4s both'}}>Touche l'écran pour continuer</p>
     </div>
@@ -4745,8 +4730,8 @@ function RevisionDuJour({onBack}){
     <div className="b" style={{background:'var(--yellow)',marginBottom:16}}>
       <div style={{display:'flex',justifyContent:'space-between',gap:12,flexWrap:'wrap',alignItems:'flex-end'}}>
         <div>
-          <span className="kicker">📅 Révision du jour · {new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span>
-          <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 4px'}}>✒️ {n} jour{n>1?'s':''} d'affilée</h2>
+          <span className="kicker">Révision du jour · {new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span>
+          <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 4px'}}>{n} jour{n>1?'s':''} d'affilée</h2>
           <p style={{fontSize:14.5,fontWeight:700}}>{rang[1]} <span style={{fontWeight:400}}>· {rang[2]}</span></p>
           {prochain&&<p style={{fontSize:12.5,marginTop:2}}>Encore {prochain[0]-n} jour{prochain[0]-n>1?'s':''} pour devenir « {prochain[1]} ».</p>}
           {(data.meilleure||0)>n&&<p style={{fontSize:12.5}}>Ta meilleure série : {data.meilleure} jours.</p>}
@@ -4761,7 +4746,7 @@ function RevisionDuJour({onBack}){
       {entete}{biblio}
       <div className="b" style={{background:'var(--surface)',textAlign:'center',padding:'2rem 1.25rem'}}>
         <p style={{fontSize:15,lineHeight:1.6,maxWidth:520,margin:'0 auto'}}>Chaque jour, 5 nouvelles questions : l'œuvre, une figure de style, la grammaire, « qui parle ? » et la méthode. Termine-les pour ajouter un livre à ton étagère et débloquer la citation du jour.</p>
-        <div style={{display:'flex',gap:6,justifyContent:'center',flexWrap:'wrap',margin:'14px 0'}}>{qs.map((x,k)=><span key={k} className="chip">{CATS_REV[x.cat][0]} {CATS_REV[x.cat][1]}</span>)}</div>
+        <div style={{display:'flex',gap:6,justifyContent:'center',flexWrap:'wrap',margin:'14px 0'}}>{qs.map((x,k)=><span key={k} className="chip">{CATS_REV[x.cat][1]}</span>)}</div>
         <button onClick={()=>setPhase('jeu')} style={{...s.btn,padding:'12px 26px',fontSize:15,background:'var(--ink)',color:'#fff'}}>C'est parti →</button>
       </div>
     </div>
@@ -4774,17 +4759,16 @@ function RevisionDuJour({onBack}){
         {anim&&<AnimLivre jours={jours} auj={auj} serie={n} score={sc} onDone={()=>setAnim(false)}/>}
         {entete}
         <div className="b pop" style={{background:'var(--surface)',textAlign:'center',padding:'1.75rem 1.25rem'}}>
-          <p style={{fontSize:40}}>📚</p>
           <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:30}}>{sc}/5 {bonus?'(pour le plaisir)':"aujourd'hui"}</p>
           <p style={{fontSize:14.5,marginTop:4}}>{bonus?"Cette partie ne change pas ta série.":"Un nouveau livre rejoint ta bibliothèque. Reviens demain pour 5 nouvelles questions !"}</p>
           <div style={{margin:'18px auto 0',maxWidth:560,padding:'16px 18px',background:'var(--lilac)',border:'2px solid var(--ink)',borderRadius:16}}>
-            <span className="kicker">🔓 La citation du jour</span>
+            <span className="kicker">La citation du jour</span>
             <p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:'clamp(18px,2.8vw,22px)',lineHeight:1.4,marginTop:10}}>« {citation[0]} »</p>
             <p style={{fontSize:13,fontWeight:600,marginTop:6}}>{citation[1]}</p>
-            {citation[2]&&<p style={{fontSize:13,marginTop:8,paddingTop:8,borderTop:'1px dashed rgba(22,18,29,0.3)'}}>💡 {citation[2]}</p>}
+            {citation[2]&&<p style={{fontSize:13,marginTop:8,paddingTop:8,borderTop:'1px dashed rgba(22,18,29,0.3)'}}>{citation[2]}</p>}
           </div>
           <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap',marginTop:16}}>
-            <button onClick={()=>{setBonus(true);setI(0);setAns(null);setScore(0);setPhase('jeu');}} style={s.btn}>🔁 Refaire les questions</button>
+            <button onClick={()=>{setBonus(true);setI(0);setAns(null);setScore(0);setPhase('jeu');}} style={s.btn}>Refaire les questions</button>
             <button onClick={onBack} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>← Accueil</button>
           </div>
         </div>
@@ -4798,7 +4782,7 @@ function RevisionDuJour({onBack}){
     <div>
       {entete}
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,marginBottom:10}}>
-        <span className="chip">{CATS_REV[q.cat][0]} {CATS_REV[q.cat][1]} · {i+1}/5</span>
+        <span className="chip">{CATS_REV[q.cat][1]} · {i+1}/5</span>
         <span className="chip" style={{background:'var(--mint)'}}>Score : {score}</span>
       </div>
       <div style={{display:'flex',gap:4,marginBottom:14}}>{qs.map((_,k)=><div key={k} style={{flex:1,height:10,border:'2px solid var(--ink)',borderRadius:999,background:k<i||(k===i&&ans!==null)?'var(--violet)':'#fff'}}/>)}</div>
@@ -4815,7 +4799,7 @@ function RevisionDuJour({onBack}){
           <div className={'fade'+(ok?'':' shake')} style={{marginTop:14,padding:'12px 14px',borderRadius:14,border:'2px solid var(--ink)',background:ok?'var(--mint)':'#ffd9d1'}}>
             <p style={{fontWeight:800}}>{ok?'✓ Bravo !':`✗ La bonne réponse : ${q.o[q.r]}`}</p>
             {q.ex&&<p style={{fontSize:14,marginTop:4,lineHeight:1.55}}>{q.ex}</p>}
-            <button onClick={suivant} style={{...s.btn,marginTop:10,background:'var(--ink)',color:'#fff'}}>{i+1>=qs.length?'Terminer ✒️':'Question suivante →'}</button>
+            <button onClick={suivant} style={{...s.btn,marginTop:10,background:'var(--ink)',color:'#fff'}}>{i+1>=qs.length?'Terminer':'Question suivante →'}</button>
           </div>
         )}
       </div>
@@ -5088,7 +5072,6 @@ function CitTrous({corpus,onNote}){
 
   if(!niv) return(
     <div className="b" style={{background:'var(--sky)',textAlign:'center',padding:'2rem 1.25rem'}}>
-      <div style={{fontSize:44}}>🫥</div>
       <h3 style={{fontSize:'clamp(26px,5vw,36px)',margin:'8px 0'}}>Texte à trou</h3>
       <p style={{maxWidth:480,margin:'0 auto',fontSize:15,lineHeight:1.6}}>Des mots disparaissent de la citation : à toi de les retrouver. Les accents et les majuscules ne comptent pas. Huit citations par série.</p>
       {score.total>0&&<p style={{fontSize:14,fontWeight:700,marginTop:12}}>Série terminée : {score.bon}/{score.total} citations exactes.</p>}
@@ -5129,7 +5112,7 @@ function CitTrous({corpus,onNote}){
           <p className="fade" style={{marginTop:14,padding:'10px 14px',background:'var(--paper)',border:'2px solid var(--ink)',borderRadius:12,fontFamily:'var(--serif)',fontStyle:'italic',fontSize:15,lineHeight:1.6}}>« {c.t} »</p>
         )}
         {verifie&&(
-          <p className="fade" style={{fontSize:13.5,lineHeight:1.6,marginTop:12}}><strong>{toutBon?'✅ Exact.':'❌ Pas tout à fait.'}</strong> {c.idee}.</p>
+          <p className="fade" style={{fontSize:13.5,lineHeight:1.6,marginTop:12}}><strong>{toutBon?'Exact.':'Pas tout à fait.'}</strong> {c.idee}.</p>
         )}
         <button onClick={verifie?suivant:valider} style={{...s.btn,marginTop:16,width:'100%',padding:'12px',fontSize:15,background:'var(--violet)',color:'#fff'}}>
           {verifie?(i+1>=file.length?'Terminer la série':'Citation suivante →'):'Vérifier'}
@@ -5169,9 +5152,8 @@ function CitMemoire({corpus,onNote}){
 
   if(!file) return(
     <div className="b" style={{background:'var(--lilac)',textAlign:'center',padding:'2rem 1.25rem'}}>
-      <div style={{fontSize:44}}>🧠</div>
       <h3 style={{fontSize:'clamp(26px,5vw,36px)',margin:'8px 0'}}>De mémoire</h3>
-      <p style={{maxWidth:500,margin:'0 auto',fontSize:15,lineHeight:1.6}}>On te donne l'idée à prouver : écris la citation de mémoire, puis compare-toi au modèle. C'est l'exercice le plus exigeant, et de loin le plus efficace.</p>
+      <p style={{maxWidth:500,margin:'0 auto',fontSize:15,lineHeight:1.6}}>On te donne l'idée à prouver : écris la citation de mémoire, puis compare-toi au modèle.</p>
       {bilan.total>0&&<p style={{fontSize:14,fontWeight:700,marginTop:12}}>Série terminée : {bilan.su}/{bilan.total} citations sues.</p>}
       <button onClick={lancer} style={{...s.btn,marginTop:18,padding:'12px 26px',fontSize:15,background:'var(--ink)',color:'#fff'}}>Commencer →</button>
     </div>
@@ -5204,9 +5186,9 @@ function CitMemoire({corpus,onNote}){
             <p style={{fontSize:13.5,lineHeight:1.6,margin:'8px 0 0'}}>{c.prouve}</p>
             <p style={{...s.label,marginTop:16}}>Comment ça s'est passé ?</p>
             <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
-              <button onClick={()=>juger(true)} style={{...s.btn,background:'var(--mint)'}}>✅ Je la savais</button>
-              <button onClick={()=>juger(false)} style={{...s.btn,background:'var(--yellow)'}}>🤔 Presque</button>
-              <button onClick={()=>juger(false)} style={{...s.btn,background:'var(--coral)',color:'#fff'}}>❌ À revoir</button>
+              <button onClick={()=>juger(true)} style={{...s.btn,background:'var(--mint)'}}>Je la savais</button>
+              <button onClick={()=>juger(false)} style={{...s.btn,background:'var(--yellow)'}}>Presque</button>
+              <button onClick={()=>juger(false)} style={{...s.btn,background:'var(--coral)',color:'#fff'}}>À revoir</button>
             </div>
           </div>
         )}
@@ -5227,7 +5209,7 @@ function CitationsModule(){
     :CITATIONS.filter(c=>c.objet===filtre);
 
   const nb=st=>CITATIONS.filter(c=>statutCitation(c.id,srs)===st).length;
-  const MODES=[['fiches','📖 Les fiches'],['trous','🫥 Texte à trou'],['memoire','🧠 De mémoire']];
+  const MODES=[['fiches','Les fiches'],['trous','Texte à trou'],['memoire','De mémoire']];
   const FILTRES=[['tout','Toutes ('+CITATIONS.length+')'],['arevoir','À revoir ('+(nb('nouvelle')+nb('arevoir'))+')'],...CIT_GROUPES.map(([k,l])=>[k,l])];
 
   return(
@@ -5245,7 +5227,7 @@ function CitationsModule(){
       </div>
       {corpus.length===0
         ?<div className="b" style={{background:'var(--mint)',textAlign:'center',padding:'2rem'}}>
-           <p style={{fontSize:16,fontWeight:700,margin:0}}>Rien à revoir aujourd'hui 🎉</p>
+           <p style={{fontSize:16,fontWeight:700,margin:0}}>Rien à revoir aujourd'hui.</p>
            <p style={{fontSize:14,margin:'8px 0 0'}}>Reviens demain, ou choisis une autre sélection.</p>
          </div>
         :mode==='fiches'?<CitFiches corpus={corpus} srs={srs}/>
@@ -5264,8 +5246,8 @@ function CitationsModule(){
    ══════════════════════════════════════════════════════════════════════════ */
 
 const GENRES_2DE=[
-  {id:'poesie',label:"Poésie",c:'#e8826b',ico:'🪶'},
-  {id:'theatre2',label:"Théâtre",c:'#4aa3c4',ico:'🎭'},
+  {id:'poesie',label:"Poésie",c:'#e8826b',},
+  {id:'theatre2',label:"Théâtre",c:'#4aa3c4',},
 ];
 
 const FICHES_2DE={
@@ -5730,14 +5712,14 @@ const SYNT_IMITER=[
 ];
 
 const OUTILS=[
-  {id:'entretien',ico:'🎡',titre:'Entretien',desc:'La roue des questions du jury',bg:'var(--yellow)'},
-  {id:'methode',ico:'📐',titre:'Méthode',desc:"L'oral, le commentaire et la dissertation",bg:'var(--sky)'},
-  {id:'procedes',ico:'🎨',titre:'Procédés littéraires',desc:'Fiche, cartes et quiz sur les figures de style',bg:'var(--coral)'},
-  {id:'grammaire',ico:'📌',titre:'Grammaire',desc:'Fiches et quiz pour la question de grammaire',bg:'var(--pink)'},
-  {id:'els',ico:'🔎',titre:'Explications linéaires',desc:"Les EL, l'atelier, les cartes flash et le tirage au sort",bg:'var(--lilac)'},
-  {id:'mouvements',ico:'📜',titre:'Mouvements',desc:'Les 13 mouvements littéraires',bg:'var(--mint)'},
-  {id:'dissert',ico:'📝',titre:'Dissertation',desc:'Générateur de sujets et plans à remettre dans l\'ordre',bg:'var(--blue)'},
-  {id:'citations',ico:'💬',titre:'Citations',desc:'Fiches, texte à trou et restitution de mémoire',bg:'var(--pink)'},
+  {id:'entretien',titre:'Entretien',desc:'La roue des questions du jury',bg:'var(--yellow)'},
+  {id:'methode',titre:'Méthode',desc:"L'oral, le commentaire et la dissertation",bg:'var(--sky)'},
+  {id:'procedes',titre:'Procédés littéraires',desc:'Fiche, cartes et quiz sur les figures de style',bg:'var(--coral)'},
+  {id:'grammaire',titre:'Grammaire',desc:'Fiches et quiz pour la question de grammaire',bg:'var(--pink)'},
+  {id:'els',titre:'Explications linéaires',desc:"Les EL, l'atelier, les cartes flash et le tirage au sort",bg:'var(--lilac)'},
+  {id:'mouvements',titre:'Mouvements',desc:'Les 13 mouvements littéraires',bg:'var(--mint)'},
+  {id:'dissert',titre:'Dissertation',desc:'Générateur de sujets et plans à remettre dans l\'ordre',bg:'var(--blue)'},
+  {id:'citations',titre:'Citations',desc:'Fiches, texte à trou et restitution de mémoire',bg:'var(--pink)'},
 ];
 
 function Beckett({compact}){
@@ -5820,10 +5802,10 @@ function AppPremiere({onRetour}){
                 </div>
               </div>
               <div style={{display:'flex',gap:6,flexWrap:'wrap',position:'relative'}}>
-                {[['cours','📖 Cours'],['jeux','🎮 Jeux'],['parler','💬 Parler à '+nom],['quiz','🎯 Quiz']].map(([k,t])=>(
+                {[['cours','Cours'],['jeux','Jeux'],['parler','Parler à '+nom],['quiz','Quiz']].map(([k,t])=>(
                   <button key={k} className="chip" onClick={stop(()=>openObjet(o,k))} style={{cursor:'pointer'}}>{t}</button>
                 ))}
-                <button className="chip" onClick={stop(()=>openEls('el'))} style={{cursor:'pointer',background:'var(--yellow)'}}>🔎 Explications linéaires →</button>
+                <button className="chip" onClick={stop(()=>openEls('el'))} style={{cursor:'pointer',background:'var(--yellow)'}}>Explications linéaires →</button>
               </div>
               <div style={{marginTop:'auto',position:'relative'}}>
                 <div style={{display:'flex',justifyContent:'space-between',fontSize:12,fontWeight:600,marginBottom:6}}>
@@ -5848,7 +5830,6 @@ function AppPremiere({onRetour}){
           <div className="tools">
             {OUTILS.map(t=>(
               <button key={t.id} className="b" onClick={()=>t.id==='els'?openEls('el'):go(t.id)} style={{background:t.bg,display:'flex',flexDirection:'column',gap:10,padding:18}}>
-                <span className="ico">{t.ico}</span>
                 <span>
                   <span style={{display:'block',fontFamily:'var(--display)',fontWeight:800,fontSize:21,lineHeight:1.1}}>{t.titre}</span>
                   <span style={{display:'block',fontSize:13.5,marginTop:4,lineHeight:1.45}}>{t.desc}</span>
@@ -5908,7 +5889,7 @@ function PuceSrc({children}){
 function Verdict({bon,children}){
   return(
     <div className={"b fade"+(bon?"":" shake")} style={{background:bon?'var(--mint)':'var(--pink)',marginTop:14}}>
-      <p style={{fontWeight:700,fontSize:15,margin:0}}>{bon?"✅ C'est ça.":"❌ Pas encore."}</p>
+      <p style={{fontWeight:700,fontSize:15,margin:0}}>{bon?"C'est ça.":"Pas encore."}</p>
       <p style={{fontSize:13.5,lineHeight:1.6,margin:'8px 0 0'}}>{children}</p>
     </div>
   );
@@ -6172,18 +6153,18 @@ function ExoImiter({onQuitter}){
 
 /* ── LE MODULE SYNTAXE ─────────────────────────────────────────────────── */
 const EXOS_SYNT=[
-  {id:'noyau',ico:'🎯',titre:"Trouver le noyau",bg:'var(--t-ciel)',
+  {id:'noyau',titre:"Trouver le noyau",bg:'var(--t-ciel)',
    desc:"Le sujet et le verbe, dans des vers où l'ordre est bousculé. L'exercice à faire en premier si tu es perdu."},
-  {id:'ordre',ico:'🔀',titre:"Remettre en ordre",bg:'var(--t-abricot)',
-   desc:"Un vers inversé, à remettre dans l'ordre de la prose. C'est le geste qui permet ensuite de comprendre n'importe quel texte."},
-  {id:'relier',ico:'🔗',titre:"Relier deux phrases",bg:'var(--t-lilas)',
-   desc:"Juxtaposer, coordonner, subordonner : trois façons de joindre deux idées, et trois sens différents."},
-  {id:'liaison',ico:'🧩',titre:"Le bon mot de liaison",bg:'var(--t-rose)',
+  {id:'ordre',titre:"Remettre en ordre",bg:'var(--t-abricot)',
+   desc:"Un vers inversé, à remettre dans l'ordre de la prose."},
+  {id:'relier',titre:"Relier deux phrases",bg:'var(--t-lilas)',
+   desc:"Juxtaposer, coordonner, subordonner : trois façons de joindre deux idées."},
+  {id:'liaison',titre:"Le bon mot de liaison",bg:'var(--t-rose)',
    desc:"Pronoms relatifs et connecteurs logiques, dans de vraies phrases de Marot, Du Bellay et Corneille."},
-  {id:'ponctuer',ico:'❓',titre:"Ponctuer",bg:'var(--t-corail)',
-   desc:"La ponctuation a disparu : à toi de la remettre. On découvre que ponctuer, c'est déjà interpréter."},
-  {id:'imiter',ico:'✍️',titre:"Imiter une phrase",bg:'var(--t-menthe)',
-   desc:"Écrire la sienne sur le patron d'un vers. Le versant productif : c'est en construisant qu'on comprend la construction."},
+  {id:'ponctuer',titre:"Ponctuer",bg:'var(--t-corail)',
+   desc:"La ponctuation a disparu, à toi de la remettre."},
+  {id:'imiter',titre:"Imiter une phrase",bg:'var(--t-menthe)',
+   desc:"Écrire sa propre phrase sur le modèle d'un vers."},
 ];
 
 function SyntaxeModule(){
@@ -6211,14 +6192,13 @@ function SyntaxeModule(){
   return(
     <div>
       <div className="b" style={{background:'var(--sky)',marginBottom:'1.25rem'}}>
-        <span className="kicker">🛠 Travailler sa syntaxe</span>
+        <span className="kicker">Travailler sa syntaxe</span>
         <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>Construire une phrase, comprendre une phrase</h2>
-        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:660}}>Six exercices courts, tous bâtis sur les textes de l'année : Marot, Du Bellay et <em>Médée</em>. Commence par « Trouver le noyau » : savoir repérer le sujet et le verbe, c'est ce qui débloque tout le reste.</p>
+        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:660}}>Six exercices courts, tous bâtis sur les textes de l'année : Marot, Du Bellay et <em>Médée</em>. Commence par « Trouver le noyau ».</p>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(250px,1fr))',gap:16}}>
         {EXOS_SYNT.map(e=>(
           <button key={e.id} className="b" onClick={()=>setExo(e.id)} style={{background:e.bg,cursor:'pointer',textAlign:'left',display:'flex',flexDirection:'column',gap:8}}>
-            <span style={{fontSize:34}}>{e.ico}</span>
             <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:23,lineHeight:1.1}}>{e.titre}</span>
             <span style={{fontSize:13.5,lineHeight:1.5}}>{e.desc}</span>
           </button>
@@ -6249,7 +6229,7 @@ function ExoParaphrase({onQuitter}){
       <div className="b" style={{background:'var(--surface)'}}>
         <p style={{fontSize:16,lineHeight:1.65,margin:0}}><Ital>{q.ph}</Ital></p>
         <div style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:18}}>
-          {[['p','🔁 Paraphrase'],['a','🔎 Analyse']].map(([k,l])=>{
+          {[['p','Paraphrase'],['a','Analyse']].map(([k,l])=>{
             const bg=rep===null?'#fff':(k===q.t?'var(--mint)':(k===rep?'#ffd0c6':'#fff'));
             return <button key={k} onClick={()=>valider(k)} disabled={rep!==null}
               style={{flex:'1 1 150px',padding:'14px',fontSize:15,fontWeight:600,border:'2px solid var(--ink)',borderRadius:14,background:bg,boxShadow:'2px 2px 0 var(--ink)',cursor:rep===null?'pointer':'default'}}>{l}</button>;
@@ -6310,7 +6290,7 @@ function ExoRemettre({data,kicker,fond,consigne,onQuitter}){
                     border:'2px solid var(--ink)',borderRadius:13,background:fait?(juste?'var(--mint)':'#ffd0c6'):'var(--paper)',cursor:fait?'default':'pointer'}}>
                   <span style={{fontFamily:'var(--display)',fontWeight:800,width:18,flexShrink:0}}>{k+1}</span>
                   <span style={{flex:1}}><Ital>{e}</Ital></span>
-                  {fait&&<span aria-hidden="true">{juste?'✅':'❌'}</span>}
+                  {fait&&<span aria-hidden="true">{juste?'✓':'✗'}</span>}
                 </button>
               </li>
             );
@@ -6328,19 +6308,19 @@ function ExoRemettre({data,kicker,fond,consigne,onQuitter}){
 }
 
 const EXOS_COMM=[
-  {id:'fiches',ico:'📐',titre:"La méthode, étape par étape",bg:'var(--t-sable)',
+  {id:'fiches',titre:"La méthode, étape par étape",bg:'var(--t-sable)',
    desc:"Les huit étapes de l'analyse : situer, l'énonciation, le lexique, la syntaxe, les verbes, puis ce qui change selon le genre."},
-  {id:'paraphrase',ico:'🔎',titre:"Paraphrase ou analyse ?",bg:'var(--t-corail)',
-   desc:"L'erreur numéro un du commentaire. Dix phrases : laquelle redit le texte, laquelle l'explique ?"},
-  {id:'procede',ico:'🏷',titre:"Nommer le procédé",bg:'var(--t-ciel)',
+  {id:'paraphrase',titre:"Paraphrase ou analyse ?",bg:'var(--t-corail)',
+   desc:"Dix phrases : laquelle redit le texte, laquelle l'explique ?"},
+  {id:'procede',titre:"Nommer le procédé",bg:'var(--t-ciel)',
    desc:"Une citation des textes de l'année : comment s'appelle ce qui s'y passe ?"},
-  {id:'interpret',ico:'💡',titre:"Trouver l'interprétation",bg:'var(--t-menthe)',
-   desc:"La citation et le procédé te sont donnés. Reste le plus difficile et le plus payant : dire ce que ça produit."},
-  {id:'axe',ico:'🗂',titre:"Ranger dans le bon axe",bg:'var(--t-rose)',
+  {id:'interpret',titre:"Trouver l'interprétation",bg:'var(--t-menthe)',
+   desc:"La citation et le procédé te sont donnés. À toi de dire l'effet produit."},
+  {id:'axe',titre:"Ranger dans le bon axe",bg:'var(--t-rose)',
    desc:"Une remarque, deux axes possibles. Apprendre à classer ses analyses avant de rédiger."},
-  {id:'paragraphe',ico:'📝',titre:"Le paragraphe dans l'ordre",bg:'var(--t-lilas)',
+  {id:'paragraphe',titre:"Le paragraphe dans l'ordre",bg:'var(--t-lilas)',
    desc:"Idée directrice, citation, procédé, interprétation, conclusion : remets un vrai paragraphe dans l'ordre."},
-  {id:'intro',ico:'🚪',titre:"L'introduction dans l'ordre",bg:'var(--t-lagune)',
+  {id:'intro',titre:"L'introduction dans l'ordre",bg:'var(--t-lagune)',
    desc:"Accroche, présentation, situation de l'extrait, problématique, annonce du plan."},
 ];
 
@@ -6385,14 +6365,13 @@ function CommentaireModule(){
   return(
     <div>
       <div className="b" style={{background:'var(--violet)',color:'#fff',marginBottom:'1.25rem'}}>
-        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>✍️ Le commentaire</span>
+        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>Le commentaire</span>
         <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>Analyser un texte, et le dire</h2>
-        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:660}}>La méthode d'abord, puis six exercices pour s'y entraîner, tous sur les textes de l'année. Commence par « Paraphrase ou analyse ? » : c'est là que presque tout se joue.</p>
+        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:660}}>La méthode d'abord, puis six exercices pour s'y entraîner, tous sur les textes de l'année. Commence par « Paraphrase ou analyse ? ».</p>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(250px,1fr))',gap:16}}>
         {EXOS_COMM.map(e=>(
           <button key={e.id} className="b" onClick={()=>setExo(e.id)} style={{background:e.bg,cursor:'pointer',textAlign:'left',display:'flex',flexDirection:'column',gap:8}}>
-            <span style={{fontSize:34}}>{e.ico}</span>
             <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:23,lineHeight:1.1}}>{e.titre}</span>
             <span style={{fontSize:13.5,lineHeight:1.5}}>{e.desc}</span>
           </button>
@@ -6496,14 +6475,14 @@ function VocabFlash({liste,c}){
     <div className="b" style={{background:'var(--mint)',textAlign:'center',padding:'2rem 1.25rem'}}>
       <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:44,lineHeight:1,margin:0}}>{su}/{file.length}</p>
       <p style={{fontWeight:600,marginTop:8}}>{su===file.length?"Tout le vocabulaire est su !":"Reprends les cartes que tu as ratées."}</p>
-      <button onClick={relancer} style={{...s.btn,marginTop:16,background:'var(--ink)',color:'#fff'}}>🔄 Refaire le paquet</button>
+      <button onClick={relancer} style={{...s.btn,marginTop:16,background:'var(--ink)',color:'#fff'}}>Refaire le paquet</button>
     </div>
   );
   return(
     <div>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:8,flexWrap:'wrap'}}>
         <span className="chip" style={{background:'var(--yellow)'}}>Carte {i+1}/{file.length} · {su} sues</span>
-        <button onClick={relancer} style={{...s.btn,fontSize:12}}>🔄 Recommencer</button>
+        <button onClick={relancer} style={{...s.btn,fontSize:12}}>Recommencer</button>
       </div>
       <button onClick={()=>setFace(true)} disabled={face}
         className="b" style={{width:'100%',textAlign:'left',background:face?'var(--surface)':c,color:face?'inherit':'#fff',minHeight:200,cursor:face?'default':'pointer',display:'flex',flexDirection:'column',justifyContent:'center',gap:12}}>
@@ -6517,8 +6496,8 @@ function VocabFlash({liste,c}){
       </button>
       {face&&(
         <div className="fade" style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:14}}>
-          <button onClick={()=>juger(true)} style={{...s.btn,flex:'1 1 150px',padding:'12px',background:'var(--mint)'}}>✅ Je savais</button>
-          <button onClick={()=>juger(false)} style={{...s.btn,flex:'1 1 150px',padding:'12px',background:'var(--coral)',color:'#fff'}}>❌ À revoir</button>
+          <button onClick={()=>juger(true)} style={{...s.btn,flex:'1 1 150px',padding:'12px',background:'var(--mint)'}}>Je savais</button>
+          <button onClick={()=>juger(false)} style={{...s.btn,flex:'1 1 150px',padding:'12px',background:'var(--coral)',color:'#fff'}}>À revoir</button>
         </div>
       )}
     </div>
@@ -6546,14 +6525,14 @@ function VocabQuiz({liste}){
     <div className="b" style={{background:score===file.length?'var(--mint)':'var(--yellow)',textAlign:'center',padding:'2rem 1.25rem'}}>
       <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:44,lineHeight:1,margin:0}}>{score}/{file.length}</p>
       <p style={{fontWeight:600,marginTop:8}}>{score===file.length?"Sans faute !":"Relis les fiches, puis retente."}</p>
-      <button onClick={relancer} style={{...s.btn,marginTop:16,background:'var(--ink)',color:'#fff'}}>🔄 Dix autres mots</button>
+      <button onClick={relancer} style={{...s.btn,marginTop:16,background:'var(--ink)',color:'#fff'}}>Dix autres mots</button>
     </div>
   );
   return(
     <div>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:8,flexWrap:'wrap'}}>
         <span className="chip" style={{background:'var(--yellow)'}}>{i+1}/{file.length} · {score} justes</span>
-        <button onClick={relancer} style={{...s.btn,fontSize:12}}>🔄 Recommencer</button>
+        <button onClick={relancer} style={{...s.btn,fontSize:12}}>Recommencer</button>
       </div>
       <div className="b" style={{background:'var(--surface)'}}>
         <span className="kicker" style={{background:'var(--sky)'}}>De quel mot s'agit-il ?</span>
@@ -6576,11 +6555,11 @@ function VocabQuiz({liste}){
 
 function VocabModule({liste,c}){
   const [mode,setMode]=useState('fiches');
-  const MODES=[['fiches','📖 Les mots'],['flash','🃏 Cartes flash'],['quiz','🎯 Quiz']];
+  const MODES=[['fiches','Les mots'],['flash','Cartes flash'],['quiz','Quiz']];
   return(
     <div>
       <div className="b" style={{background:'var(--mint)',marginBottom:'1.1rem'}}>
-        <span className="kicker">🔤 Vocabulaire de la séquence</span>
+        <span className="kicker">Vocabulaire de la séquence</span>
         <p style={{fontSize:14,lineHeight:1.6,margin:'10px 0 0',maxWidth:620}}>{liste.length} mots à connaître. Lis-les d'abord, puis teste-toi avec les cartes, et finis par le quiz — c'est l'effort de rappel qui fixe la mémoire, pas la relecture.</p>
       </div>
       <div style={s.tabbar}>
@@ -6600,9 +6579,9 @@ function VocabModule({liste,c}){
    Les réponses restent dans le navigateur de l'élève.
    ══════════════════════════════════════════════════════════════════════════ */
 const CARNET_GENRES=[
-  {id:'poesie',ico:'🪶',label:"Un recueil de poésie"},
-  {id:'roman',ico:'📖',label:"Un roman"},
-  {id:'theatre',ico:'🎭',label:"Une pièce de théâtre"},
+  {id:'poesie',label:"Un recueil de poésie"},
+  {id:'roman',label:"Un roman"},
+  {id:'theatre',label:"Une pièce de théâtre"},
 ];
 /* Dans les questions, « q » et « aide » peuvent être une chaîne (valable pour
    les trois genres) ou un objet {poesie, roman, theatre}. « pour » limite une
@@ -6610,114 +6589,114 @@ const CARNET_GENRES=[
 function txtGenre(v,g){return typeof v==='string'?v:(v[g]||v.poesie);}
 
 const CARNET_SECTIONS=[
-  {id:'couv',ico:'🎨',titre:"La couverture",c:'var(--t-rose)',
-   intro:"Avant même d'ouvrir le livre, il dit déjà quelque chose.",
+  {id:'couv',titre:"La couverture",c:'var(--t-rose)',
+   intro:"Ce que tu vois avant d'ouvrir le livre.",
    q:[
     {id:'c1',q:"Décris la couverture de ton livre. Qu'annonce-t-elle de l'œuvre ?",
-     aide:"Les couleurs, l'image, la typographie du titre. Et surtout : à quoi t'attends-tu en la regardant ?"},
+     aide:"Regarde les couleurs, l'image, la typographie du titre. À quoi t'attends-tu ?"},
     {id:'c2',q:"Imagine ta propre couverture, celle qui te donnerait envie de lire ce livre. Décris-la.",
-     aide:"Tu peux aussi la dessiner dans ton carnet. L'idée est de montrer ce que tu as retenu de l'œuvre."},
+     aide:"Tu peux aussi la dessiner dans ton carnet."},
     {id:'c3',q:"Fais un nuage de mots à partir de la quatrième de couverture. Quels mots reviennent, lesquels t'intriguent ?",
-     aide:"Note-les en vrac, puis entoure les trois qui te paraissent les plus importants."},
+     aide:"Note-les en vrac, puis entoure les trois plus importants."},
    ]},
-  {id:'repere',ico:'🧭',titre:"Se repérer dans l'œuvre",c:'var(--t-ciel)',
-   intro:"Un recueil n'est pas un roman : il faut d'abord en reconnaître l'architecture.",
+  {id:'repere',titre:"Se repérer dans l'œuvre",c:'var(--t-ciel)',
+   intro:"Comment le livre est organisé, et comment tu l'as lu.",
    q:[
     {id:'r1',q:{poesie:"Le recueil est-il divisé en sections ? Comment s'appellent-elles ?",roman:"Le roman est-il divisé en parties, en chapitres ? Portent-ils des titres ?",theatre:"Combien la pièce compte-t-elle d'actes et de scènes ?"},
-     aide:{poesie:"S'il y en a, les titres des sections sont souvent la meilleure porte d'entrée dans l'œuvre.",roman:"Les titres de chapitres, quand il y en a, annoncent souvent la construction du roman.",theatre:"Regarde aussi la longueur de chaque acte : elle dit où se concentre l'action."}},
+     aide:{poesie:"Regarde la table des matières.",roman:"S'il y a des titres, que t'apprennent-ils ?",theatre:"Compare aussi la longueur des actes."}},
     {id:'r2',pour:['poesie'],q:"Combien de poèmes le recueil contient-il ? Sont-ils longs, courts, réguliers ?",
-     aide:"Un coup d'œil à la table des matières suffit."},
+     aide:"Aide-toi de la table des matières."},
     {id:'r3',q:"Comment l'as-tu lu : d'une traite, par morceaux, au hasard ? Qu'est-ce que ça a changé ?",
-     aide:"Le conseil de départ était de l'ouvrir au hasard pour s'en imprégner. Est-ce que ça a marché pour toi ?"},
+     aide:"Tu pouvais l'ouvrir au hasard. L'as-tu fait ?"},
    ]},
-  {id:'histoire',ico:'🏛',titre:"L'œuvre dans l'histoire",c:'var(--t-lilas)',
-   intro:"Trois informations suffisent, à condition qu'elles soient justes et utiles.",
+  {id:'histoire',titre:"L'œuvre dans l'histoire",c:'var(--t-lilas)',
+   intro:"L'époque, l'auteur ou l'autrice, le mouvement.",
    q:[
-    {id:'h1',q:"De quand date le recueil ? Que se passait-il à cette époque ?",
-     aide:"Une ou deux phrases. On ne te demande pas un cours d'histoire, mais de situer."},
-    {id:'h2',q:"Que sais-tu de l'auteur ou de l'autrice ? Une chose seulement, mais vérifiée, et qui éclaire le recueil.",
-     aide:"Attention : ce n'est pas un carnet d'informations. Pas de biographie recopiée."},
+    {id:'h1',q:"De quand date l'œuvre ? Que se passait-il à cette époque ?",
+     aide:"Une ou deux phrases suffisent."},
+    {id:'h2',q:"Que sais-tu de l'auteur ou de l'autrice ? Une chose seulement, mais vérifiée, et qui éclaire l'œuvre.",
+     aide:"Ne recopie pas une biographie."},
     {id:'h3',q:"À quel mouvement littéraire peux-tu le rattacher ? À quoi le vois-tu ?",
-     aide:"Si tu ne sais pas, dis-le, et explique plutôt à quoi le recueil te fait penser."},
+     aide:"Si tu ne sais pas, écris à quoi l'œuvre te fait penser."},
    ]},
-  {id:'ton',ico:'🎭',titre:"Les tonalités et la forme",c:'var(--t-abricot)',
-   intro:"Un registre se reconnaît à ce qu'il cherche à produire sur le lecteur.",
+  {id:'ton',titre:"Les tonalités et la forme",c:'var(--t-abricot)',
+   intro:"Les registres et la manière dont le texte est écrit.",
    q:[
     {id:'t1',q:{poesie:"Note un poème pour chaque tonalité que tu repères : lyrique, comique, tragique, satirique…",roman:"Note un passage pour chaque tonalité que tu repères : lyrique, comique, tragique, satirique…",theatre:"Note une scène pour chaque tonalité que tu repères : comique, tragique, pathétique, satirique…"},
-     aide:"Une référence suffit pour chacune. Tu n'es pas obligé de toutes les trouver."},
+     aide:"Donne une référence pour chacune. Tu n'es pas obligé de toutes les trouver."},
     {id:'t2',pour:['poesie','theatre'],q:{poesie:"Les poèmes sont-ils en vers réguliers, en vers libres, en prose ?",theatre:"La pièce est-elle en vers ou en prose ? Si elle est en vers, lesquels ?"},
-     aide:{poesie:"Et si cela change d'un poème à l'autre : à quel moment, et pourquoi à ton avis ?",theatre:"La tragédie classique est en alexandrins. Un écart est toujours significatif."}},
+     aide:{poesie:"Si cela change d'un poème à l'autre, dis où.",theatre:"La tragédie classique est en alexandrins. Repère les passages qui ne le sont pas."}},
     {id:'t3',pour:['poesie'],q:"Reconnais-tu une forme fixe ? Un sonnet, un blason, une chanson ?",
-     aide:"Compte les vers et les strophes d'un poème qui revient souvent."},
+     aide:"Compte les vers et les strophes."},
    ]},
-  {id:'theme',ico:'💭',titre:"Les thèmes et le fond",c:'var(--t-menthe)',
-   intro:"Ce que l'œuvre dit du monde, et ce que tu en penses.",
+  {id:'theme',titre:"Les thèmes et le fond",c:'var(--t-menthe)',
+   intro:"De quoi parle l'œuvre, et ce que tu en penses.",
    q:[
     {id:'f1',q:{poesie:"Quels thèmes reviennent d'un poème à l'autre ?",roman:"Quels thèmes traversent le roman d'un bout à l'autre ?",theatre:"Quels thèmes reviennent d'une scène à l'autre ?"},
-     aide:"Deux ou trois suffisent, à condition de pouvoir citer un passage pour chacun."},
+     aide:"Choisis-en deux ou trois, avec un passage pour chacun."},
     {id:'f2',q:"L'œuvre a-t-elle une visée philosophique, esthétique, humoristique, politique ?",
      aide:"Plusieurs réponses sont possibles. Dis laquelle domine."},
     {id:'f3',q:"Partages-tu cette vision du monde, ou y es-tu au contraire tout à fait opposé ?",
-     aide:"C'est une vraie question, pas une politesse. Un désaccord argumenté vaut mieux qu'un accord mou."},
+     aide:"Tu as le droit de ne pas être d'accord. Explique pourquoi."},
    ]},
-  {id:'avis',ico:'⭐',titre:"Ton avis personnel",c:'var(--t-corail)',
-   intro:"La partie qui compte le plus. Aucune impression n'est illégitime ou inintéressante.",
+  {id:'avis',titre:"Ton avis personnel",c:'var(--t-corail)',
+   intro:"Ce que tu as aimé, ce que tu n'as pas aimé, et pourquoi.",
    q:[
     {id:'a1',q:{poesie:"Quels points communs entre les poèmes qui t'ont paru faciles ou agréables à lire ? Qu'est-ce qui te plaît le plus quand tu lis un poème ?",roman:"Quels points communs entre les passages qui t'ont paru faciles ou agréables à lire ? Qu'est-ce qui te plaît le plus quand tu lis un roman ?",theatre:"Quels points communs entre les scènes qui t'ont paru faciles ou agréables à lire ? Qu'est-ce qui te plaît le plus quand tu lis du théâtre ?"},
-     aide:"Le rythme ? les images ? la brièveté ? le sujet ? Essaie d'être précis."},
+     aide:"Le rythme, les images, la brièveté, le sujet…"},
     {id:'a2',q:"Et ceux qui t'ont déplu : peux-tu en dégager les caractéristiques ?",
-     aide:"« Je n'ai pas aimé » n'est pas une réponse. « Je n'ai pas aimé parce que » en est une."},
+     aide:"Dis ce qui t'a déplu, avec un exemple."},
     {id:'a3',q:{poesie:"Quelles difficultés rencontres-tu dans la lecture des poèmes ? Qu'est-ce qui te décourage parfois ?",roman:"Quelles difficultés rencontres-tu dans la lecture de ce roman ? Qu'est-ce qui te décourage parfois ?",theatre:"Quelles difficultés rencontres-tu dans la lecture d'une pièce ? Qu'est-ce qui te décourage parfois ?"},
-     aide:"Sois honnête : c'est précisément ce qu'on te demande ici."},
+     aide:"Le vocabulaire, la longueur, le manque d'action…"},
     {id:'a4',q:{poesie:"Quels poèmes as-tu sautés ? Lesquels as-tu lus avec difficulté ? avec plaisir ? à voix haute ?",roman:"Quels passages as-tu sautés ? Lesquels as-tu lus avec difficulté ? avec plaisir ?",theatre:"Quelles scènes as-tu lues avec difficulté ? avec plaisir ? à voix haute ?"},
-     aide:"Lire à voix haute change tout. Essaie, si ce n'est pas déjà fait."},
+     aide:"Si tu n'as rien lu à voix haute, essaie avec un court passage."},
     {id:'a5',q:"Relie une de tes émotions à un procédé : pourquoi as-tu ressenti cela ? La construction du texte ? le style ? la surprise ? la longueur du passage ?",
-     aide:"C'est l'exercice le plus difficile, et celui qui prépare le mieux l'oral : passer de l'impression à son explication."},
+     aide:"Pars d'un passage précis, puis cherche comment il est écrit."},
     {id:'a6',q:{poesie:"Quel poème t'a marqué, et pourquoi ?",roman:"Quel passage t'a marqué, et pourquoi ?",theatre:"Quelle scène t'a marqué, et pourquoi ?"},
-     aide:"Question classique le jour du bac. Prépare une réponse que tu pourras tenir deux minutes."},
+     aide:"On peut te le demander à l'oral du bac. Prépare de quoi en parler deux minutes."},
     {id:'a7',q:"Quel autre titre imaginerais-tu pour cette œuvre ?",
-     aide:"Autre question d'entretien. Elle teste si tu as saisi l'unité de l'œuvre."},
+     aide:"Explique ton choix en une phrase."},
     {id:'a8',q:"Quelle musique, quelle peinture, quelle œuvre d'art associerais-tu à cette œuvre ? Explique pourquoi.",
-     aide:"Le pourquoi compte plus que le choix. C'est là que tu montres ta lecture."},
+     aide:"Développe surtout le pourquoi."},
     {id:'a9',q:"Note trois citations que tu pourras apprendre par cœur.",
-     aide:"Courtes. Une citation qu'on ne peut pas restituer exactement ne sert à rien."},
+     aide:"Choisis-les courtes, pour les retenir exactement."},
    ]},
 ];
 
 const CARNET_BAC={
-  id:'bac',ico:'🎤',titre:"Les questions du jury",c:'var(--t-lagune)',
-  intro:"Celles qu'on pose vraiment à l'entretien. Les travailler maintenant, c'est s'avancer de deux ans.",
+  id:'bac',titre:"Les questions du jury",c:'var(--t-lagune)',
+  intro:"Des questions posées à l'entretien du bac, pour t'entraîner dès maintenant.",
   q:[
     {id:'b1',q:"Qu'avez-vous ressenti en lisant cette œuvre ? Pourquoi ?",
-     aide:"La question d'ouverture la plus fréquente. Le « pourquoi » est la moitié de la réponse."},
+     aide:"Cette question ouvre souvent l'entretien. Réponds aussi au « pourquoi »."},
     {id:'b2',q:"A-t-elle eu un impact sur vous ? Lequel ?",
-     aide:"Un impact peut être minuscule : une phrase qui revient, une envie de relire autrement."},
+     aide:"Par exemple une phrase que tu as retenue, ou une envie de relire."},
     {id:'b3',q:"Vous a-t-elle fait réfléchir ? En quoi ?",
-     aide:"Nomme l'idée précise, pas « ça m'a fait réfléchir sur la vie »."},
+     aide:"Donne une idée précise."},
     {id:'b4',q:"Vous a-t-elle ému ? Pourquoi ? Quel passage vous a le plus ému ?",
-     aide:"Prépare le passage, et sache le citer. Une émotion sans texte ne convainc pas."},
+     aide:"Prépare un passage que tu sais citer."},
     {id:'b5',q:"Vous attendiez-vous à lire une telle œuvre ? Pourquoi ?",
-     aide:"Raconte ce que tu croyais avant d'ouvrir le livre, et ce qui t'a surpris."},
+     aide:"Raconte ce que tu imaginais avant d'ouvrir le livre, puis ce qui t'a surpris."},
     {id:'b6',q:"Que pensez-vous du titre choisi par l'auteur ? Vous semble-t-il judicieux ?",
-     aide:"Demande-toi ce que le titre annonce, et s'il tient sa promesse."},
+     aide:"Qu'annonce le titre ? Est-ce bien ce qu'on trouve dans le livre ?"},
     {id:'b7',q:"Vous a-t-il semblé facile d'entrer dans l'œuvre ? Pourquoi ?",
-     aide:"La difficulté est une réponse légitime, à condition d'en expliquer la cause."},
+     aide:"Si c'était difficile, dis-le et explique pourquoi."},
     {id:'b8',q:{poesie:"Quels poèmes avez-vous trouvés les plus intéressants, et pourquoi ?",roman:"Quels passages avez-vous trouvés les plus intéressants, et pourquoi ?",theatre:"Quelles scènes avez-vous trouvées les plus intéressantes, et pourquoi ?"},
-     aide:"Deux suffisent, mais sache les retrouver dans le livre."},
+     aide:"Choisis-en deux et note les pages."},
     {id:'b9',q:"Êtes-vous d'accord avec les idées défendues par l'auteur ? Pourquoi ?",
-     aide:"Un désaccord argumenté fait toujours meilleure impression qu'un accord vague."},
+     aide:"Appuie-toi sur un passage, que tu sois d'accord ou non."},
     {id:'b10',q:"À quelle musique, quelle image, quel objet associeriez-vous l'œuvre ? Pourquoi ?",
-     aide:"Le jury adore cette question. Le pourquoi compte plus que le choix."},
+     aide:"Développe surtout le pourquoi."},
     {id:'b11',q:"Pensez-vous que cette œuvre peut encore nous intéresser aujourd'hui ? En quoi ?",
-     aide:"Évite « c'est toujours d'actualité ». Dis en quoi, précisément, et pour qui."},
+     aide:"Donne un exemple précis."},
     {id:'b12',q:"De quels détails pensez-vous vous souvenir dans plusieurs années ?",
-     aide:"Une question qui désarçonne si on ne l'a pas préparée, et qui se prépare très bien."},
+     aide:"Une image, une phrase, un personnage, un lieu…"},
     {id:'b13',q:"Que vous a apporté la lecture de cette œuvre ?",
-     aide:"Une réponse honnête, même modeste, vaut mieux qu'une grande phrase creuse."},
+     aide:"Une réponse simple convient très bien."},
     {id:'b14',q:"La recommanderiez-vous ? Pourquoi ?",
-     aide:"À qui, surtout. C'est ce « à qui » qui montre que tu as compris le livre."},
+     aide:"Dis aussi à qui."},
     {id:'b15',q:"Si vous ne deviez conserver qu'une seule page de l'œuvre, laquelle choisiriez-vous ? Pourquoi ?",
-     aide:"La meilleure question pour préparer une citation apprise par cœur."},
+     aide:"Tu peux y prendre une citation à apprendre par cœur."},
   ],
   conseils:[
     "Proposez des réponses argumentées et précises.",
@@ -6726,24 +6705,16 @@ const CARNET_BAC={
   ]};
 
 const CARNET_ECRITURE={
-  id:'ecriture',ico:'✍️',titre:"La partie écriture",c:'var(--t-sable)',pour:['poesie'],
-  intro:"Trois productions à faire figurer dans le carnet de poésie. Tu peux les préparer ici.",
+  id:'ecriture',titre:"La partie écriture",c:'var(--t-sable)',pour:['poesie'],
+  intro:"Les trois textes à écrire pour le carnet de poésie.",
   q:[
     {id:'e1',q:"Ta définition de la poésie.",
-     aide:"La tienne, pas celle du dictionnaire. Tu peux la formuler comme une phrase, une liste, un poème."},
+     aide:"Avec tes mots, sous la forme que tu veux : une phrase, une liste, un poème."},
     {id:'e2',q:"Ton pastiche du poème de Ponge, « Le Cageot ».",
-     aide:"Choisis un objet aussi banal que le cageot, et décris-le avec le même sérieux. Le comique vient du décalage."},
+     aide:"Choisis un objet banal et décris-le avec le plus grand sérieux."},
     {id:'e3',q:"Ton blason ou ton contre-blason.",
-     aide:"Octosyllabes ou décasyllabes, rimes plates, une trentaine de vers. Éloge pour le blason, blâme pour le contre-blason."},
+     aide:"En octosyllabes ou en décasyllabes, à rimes plates, une trentaine de vers. Le blason fait l'éloge, le contre-blason blâme."},
   ]};
-
-const CARNET_BAREME=[
-  ["Partie écriture — qualité de la production","5"],
-  ["Partie lecture — respect des consignes","4"],
-  ["Partie lecture — qualité des analyses et implication","5"],
-  ["Présentation du carnet","3"],
-  ["Expression — orthographe, syntaxe, niveau de langue","3"],
-];
 
 /* ── stockage ───────────────────────────────────────────────────────────── */
 function litCarnet(){try{return JSON.parse(localStorage.getItem('carnet_2de')||'{}');}catch(e){return {};}}
@@ -6772,7 +6743,7 @@ function CarnetSection({sec,rep,onRep,onQuitter,genre,questions}){
   return(
     <div>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:8,flexWrap:'wrap'}}>
-        <span className="chip" style={{background:'var(--yellow)'}}>{sec.ico} {faits}/{questions.length} répondues</span>
+        <span className="chip" style={{background:'var(--yellow)'}}>{faits}/{questions.length} répondues</span>
         <button onClick={onQuitter} style={{...s.btn,fontSize:12}}>← Le carnet</button>
       </div>
       <div key={q.id} className="carte-in b" style={{background:sec.c}}>
@@ -6783,7 +6754,7 @@ function CarnetSection({sec,rep,onRep,onQuitter,genre,questions}){
             {sec.conseils.map(c=><li key={c}>{c}</li>)}
           </ul>
         )}
-        <button onClick={()=>setAide(a=>!a)} style={{...s.btn,fontSize:12.5,marginTop:12}}>{aide?'Masquer le coup de pouce':'💡 Un coup de pouce'}</button>
+        <button onClick={()=>setAide(a=>!a)} style={{...s.btn,fontSize:12.5,marginTop:12}}>{aide?"Masquer l'aide":'Aide'}</button>
         {aide&&<p className="fade" style={{fontSize:13.5,lineHeight:1.6,margin:'10px 0 0',padding:'10px 13px',background:'rgba(255,255,255,0.75)',border:'2px solid var(--ink)',borderRadius:12}}>{txtGenre(q.aide,genre)}</p>}
         <textarea value={rep[q.id]||''} onChange={e=>onRep(q.id,e.target.value)}
           placeholder="Écris ici, puis recopie dans ton carnet…"
@@ -6794,7 +6765,7 @@ function CarnetSection({sec,rep,onRep,onQuitter,genre,questions}){
             style={{...s.btn,opacity:i===0?0.4:1}}>← Précédente</button>
           {i+1<questions.length
             ?<button onClick={()=>{setI(i+1);setAide(false);}} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>Suivante →</button>
-            :<button onClick={onQuitter} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>Terminer cette partie ✓</button>}
+            :<button onClick={onQuitter} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>Terminer cette partie</button>}
         </div>
       </div>
     </div>
@@ -6815,7 +6786,7 @@ function CarnetBilan({rep,onQuitter,genre,sections}){
   return(
     <div>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12,gap:8,flexWrap:'wrap'}}>
-        <span className="chip" style={{background:'var(--yellow)'}}>📔 Tout ce que tu as écrit</span>
+        <span className="chip" style={{background:'var(--yellow)'}}>Tout ce que tu as écrit</span>
         <button onClick={onQuitter} style={{...s.btn,fontSize:12}}>← Le carnet</button>
       </div>
       {!texte
@@ -6825,14 +6796,14 @@ function CarnetBilan({rep,onQuitter,genre,sections}){
          </div>
         :<>
           <button onClick={copier} style={{...s.btn,width:'100%',padding:'13px',fontSize:15,background:copie?'var(--mint)':'var(--violet)',color:copie?'var(--ink)':'#fff',marginBottom:14}}>
-            {copie?'✓ Copié !':'📋 Tout copier'}
+            {copie?'✓ Copié !':'Tout copier'}
           </button>
           {toutes.map(sec=>{
             const l=sec.q.filter(q=>(rep[q.id]||'').trim());
             if(!l.length) return null;
             return(
               <div key={sec.id} className="b" style={{background:'var(--surface)',marginBottom:12}}>
-                <span className="kicker" style={{background:sec.c}}>{sec.ico} {sec.titre}</span>
+                <span className="kicker" style={{background:sec.c}}>{sec.titre}</span>
                 {l.map(q=>(
                   <div key={q.id} style={{marginTop:14}}>
                     <p style={{fontSize:13,fontWeight:700,color:'var(--muted)',margin:0,lineHeight:1.45}}>{txtGenre(q.q,genre)}</p>
@@ -6871,15 +6842,14 @@ function CarnetModule(){
   if(!genre) return(
     <div>
       <div className="b" style={{background:'var(--violet)',color:'#fff',marginBottom:'1.25rem'}}>
-        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>📔 Carnet de lecture</span>
+        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>Carnet de lecture</span>
         <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>Qu'est-ce que tu lis ?</h2>
-        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:620}}>Les questions ne sont pas les mêmes selon ce que tu as choisi : on ne lit pas un recueil de poèmes comme un roman. Dis-le, et je n'affiche que celles qui te concernent.</p>
+        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:620}}>Les questions changent selon le genre de l'œuvre.</p>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:14}}>
         {CARNET_GENRES.map((g,k)=>(
           <button key={g.id} className="b carte-in" onClick={()=>choisir(g.id)}
             style={{background:['var(--t-rose)','var(--t-ciel)','var(--t-lagune)'][k],cursor:'pointer',textAlign:'left',display:'flex',flexDirection:'column',gap:8,animationDelay:(k*0.07)+'s'}}>
-            <span style={{fontSize:36}}>{g.ico}</span>
             <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:22,lineHeight:1.15}}>{g.label}</span>
           </button>
         ))}
@@ -6911,23 +6881,21 @@ function CarnetModule(){
     <div style={{position:'relative'}}>
       {pct===100&&<Confettis/>}
       <div className="b" style={{background:'var(--violet)',color:'#fff',marginBottom:'1.1rem'}}>
-        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>📔 Carnet de lecture</span>
-        <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>Ton carnet, pas une fiche Wikipédia</h2>
-        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:660}}>Le carnet sert à garder tes impressions et tes émotions de première lecture. Réponds aux questions qui t'inspirent, dans l'ordre que tu veux, puis recopie-les dans ton carnet. Tout reste enregistré sur cet appareil.</p>
+        <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'10px 0 6px'}}>Mon carnet de lecture</h2>
+        <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:660}}>Note ici tes impressions de lecture. Réponds aux questions qui t'inspirent, dans l'ordre que tu veux, puis recopie tes réponses dans ton carnet. Elles restent enregistrées sur cet appareil.</p>
         <div className="jauge" style={{marginTop:16}}>
           <div className="jauge-plein" style={{width:pct+'%'}}/>
-          <span className="jauge-plume" style={{left:'calc('+pct+'% - 12px)'}}>🪶</span>
         </div>
-        <p style={{fontSize:13,fontWeight:700,margin:'10px 0 0'}}>{faits} question{faits>1?'s':''} sur {total}{pct===100?" — carnet complet ! 🎉":""}</p>
+        <p style={{fontSize:13,fontWeight:700,margin:'10px 0 0'}}>{faits} question{faits>1?'s':''} sur {total}{pct===100?", carnet complet":""}</p>
       </div>
       <div style={{display:'flex',alignItems:'center',gap:10,flexWrap:'wrap',marginBottom:'1.1rem'}}>
-        <span className="chip" style={{background:'var(--t-lagune)'}}>{gInfo.ico} {gInfo.label}</span>
+        <span className="chip" style={{background:'var(--t-lagune)'}}>{gInfo.label}</span>
         <button onClick={()=>setGenre(null)} style={{...s.btn,fontSize:12}}>Changer</button>
       </div>
 
       <div style={{display:'flex',gap:10,flexWrap:'wrap',marginBottom:'1.1rem'}}>
-        <button onClick={auHasard} className={secousse?'shake':''} style={{...s.btn,padding:'12px 18px',fontSize:15,background:'var(--yellow)'}}>🎲 Une question au hasard</button>
-        <button onClick={()=>setVue('bilan')} style={{...s.btn,padding:'12px 18px',fontSize:15,background:'var(--ink)',color:'#fff'}}>📔 Voir tout ce que j'ai écrit</button>
+        <button onClick={auHasard} className={secousse?'shake':''} style={{...s.btn,padding:'12px 18px',fontSize:15,background:'var(--yellow)'}}>Une question au hasard</button>
+        <button onClick={()=>setVue('bilan')} style={{...s.btn,padding:'12px 18px',fontSize:15,background:'var(--ink)',color:'#fff'}}>Voir tout ce que j'ai écrit</button>
       </div>
 
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(250px,1fr))',gap:14}}>
@@ -6938,7 +6906,6 @@ function CarnetModule(){
             <button key={s2.id} className="b carte-in" onClick={()=>setVue(s2.id)}
               style={{background:s2.c,cursor:'pointer',textAlign:'left',display:'flex',flexDirection:'column',gap:8,animationDelay:(k*0.06)+'s',position:'relative'}}>
               {fini&&<span className="tampon" aria-hidden="true">✓</span>}
-              <span style={{fontSize:32}}>{s2.ico}</span>
               <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:21,lineHeight:1.15}}>{s2.titre}</span>
               <span style={{fontSize:13.5,lineHeight:1.5}}>{s2.intro}</span>
               <span className="chip" style={{alignSelf:'flex-start',marginTop:4,background:fini?'var(--ink)':'#fff',color:fini?'#fff':'var(--ink)'}}>{f}/{s2.q.length}</span>
@@ -6948,17 +6915,11 @@ function CarnetModule(){
       </div>
 
       <div className="b" style={{background:'var(--t-rose)',marginTop:'1.1rem'}}>
-        <span className="kicker">⚠️ Les deux pièges</span>
-        <p style={{fontSize:14,lineHeight:1.6,margin:'10px 0 0'}}>Ce n'est pas un carnet d'informations : ne recopie pas la fiche Wikipédia de l'œuvre.</p>
-        <p style={{fontSize:14,lineHeight:1.6,margin:'8px 0 0'}}>Aucune impression n'est illégitime ou inintéressante — mais « librement » ne veut pas dire « peu stratégiquement ». Deux lignes pour dire que l'œuvre était soporifique et trop longue n'est pas une critique constructive, et ne joue pas en ta faveur.</p>
+        <span className="kicker">À éviter</span>
+        <p style={{fontSize:14,lineHeight:1.6,margin:'10px 0 0'}}>Ne recopie pas la page Wikipédia de l'œuvre : on veut lire tes impressions.</p>
+        <p style={{fontSize:14,lineHeight:1.6,margin:'8px 0 0'}}>Tu as le droit de ne pas aimer, mais explique pourquoi. Deux lignes pour dire que c'était long et ennuyeux ne suffisent pas.</p>
       </div>
 
-      <div className="b" style={{background:'var(--surface)',marginTop:12}}>
-        <span className="kicker" style={{background:'var(--yellow)'}}>Le barème</span>
-        <ul style={{margin:'12px 0 0 18px',fontSize:13.5,lineHeight:1.9}}>
-          {CARNET_BAREME.map(([l,n])=><li key={l}>{l} — <strong>{n} points</strong></li>)}
-        </ul>
-      </div>
     </div>
   );
 }
@@ -6967,11 +6928,11 @@ function CarnetModule(){
 function GenreModule({genre,onBack}){
   const f=FICHES_2DE[genre.id];
   const [tab,setTab]=useState('fiches');
-  const TABS=[['fiches','📖 Fiches de révision'],['vocab','🔤 Vocabulaire']];
+  const TABS=[['fiches','Fiches de révision'],['vocab','Vocabulaire']];
   return(
     <div>
       <div className="b" style={{background:genre.c,color:'#fff',marginBottom:'1.25rem'}}>
-        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>{genre.ico} {genre.label} · {f.seq}</span>
+        <span className="kicker" style={{background:'var(--yellow)',color:'var(--ink)'}}>{genre.label} · {f.seq}</span>
         <h2 style={{fontSize:'clamp(24px,4vw,34px)',lineHeight:1.05,margin:'10px 0 4px'}}>{f.oeuvre}</h2>
         <p style={{fontSize:14,opacity:0.92,margin:0}}><Ital>{f.sous}</Ital></p>
       </div>
@@ -7085,11 +7046,11 @@ function AppSeconde({onRetour}){
   const go=v=>{setVue(v);window.scrollTo(0,0);};
   const ouvrir=g=>{setGenre(g);setVue('genre');window.scrollTo(0,0);};
   const OUTILS_2DE=[
-    {id:'mouvements',ico:'🗺',titre:'Mouvements littéraires',desc:"Les grands mouvements, leurs repères et leurs textes",bg:'var(--t-lilas)'},
-    {id:'procedes',ico:'🎨',titre:'Figures de style',desc:"La fiche, les cartes, le memory et le quiz",bg:'var(--t-corail)'},
-    {id:'syntaxe',ico:'🛠',titre:'Travailler sa syntaxe',desc:"Six exercices sur les textes de l'année",bg:'var(--t-ciel)'},
-    {id:'commentaire',ico:'✍️',titre:'Le commentaire',desc:"La méthode en huit étapes, et six exercices",bg:'var(--t-sable)'},
-    {id:'carnet',ico:'📔',titre:'Mon carnet de lecture',desc:"Des questions pour t'aider à le remplir",bg:'var(--t-rose)'},
+    {id:'mouvements',titre:'Mouvements littéraires',desc:"Les grands mouvements, leurs repères et leurs textes",bg:'var(--t-lilas)'},
+    {id:'procedes',titre:'Figures de style',desc:"La fiche, les cartes, le memory et le quiz",bg:'var(--t-corail)'},
+    {id:'syntaxe',titre:'Travailler sa syntaxe',desc:"Six exercices sur les textes de l'année",bg:'var(--t-ciel)'},
+    {id:'commentaire',titre:'Le commentaire',desc:"La méthode en huit étapes, et six exercices",bg:'var(--t-sable)'},
+    {id:'carnet',titre:'Mon carnet de lecture',desc:"Des questions pour t'aider à le remplir",bg:'var(--t-rose)'},
   ];
   return(
     <div style={{maxWidth:1000,margin:'0 auto',padding:'1rem 1rem 6rem'}}>
@@ -7119,7 +7080,7 @@ function AppSeconde({onRetour}){
               return(
                 <div key={g.id} className="b click span-3" onClick={()=>ouvrir(g)} style={{background:g.c,color:lisible(g.c),display:'flex',flexDirection:'column',gap:14}}>
                   <div className="deco" aria-hidden="true" style={{position:'absolute',right:-70,top:-70,width:170,height:170,borderRadius:'50%',background:gi===0?'var(--pink)':'var(--sky)',border:'2px solid var(--ink)'}}/>
-                  <span className="kicker" style={{color:'var(--ink)',background:'var(--yellow)',alignSelf:'flex-start',position:'relative'}}>{g.ico} {g.label}</span>
+                  <span className="kicker" style={{color:'var(--ink)',background:'var(--yellow)',alignSelf:'flex-start',position:'relative'}}>{g.label}</span>
                   <div style={{position:'relative'}}>
                     <p style={{fontSize:12.5,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.09em',opacity:0.85,margin:'0 0 4px'}}>{f.seq}</p>
                     <h3 style={{fontSize:'clamp(24px,3.2vw,33px)',lineHeight:1.05,paddingRight:28}}>{f.oeuvre}</h3>
@@ -7139,7 +7100,6 @@ function AppSeconde({onRetour}){
           <div className="tools">
             {OUTILS_2DE.map(t=>(
               <button key={t.id} className="b" onClick={()=>go(t.id)} style={{background:t.bg,display:'flex',flexDirection:'column',gap:10,padding:18}}>
-                <span className="ico">{t.ico}</span>
                 <span>
                   <span style={{display:'block',fontFamily:'var(--display)',fontWeight:800,fontSize:21,lineHeight:1.1}}>{t.titre}</span>
                   <span style={{display:'block',fontSize:13.5,marginTop:4,lineHeight:1.45}}>{t.desc}</span>
