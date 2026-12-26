@@ -99,13 +99,15 @@ button.b:not(:disabled):hover,.b.click:hover{transform:translate(-2px,-2px);box-
 .carte-in{animation:carteIn .45s cubic-bezier(.2,.8,.3,1) both}
 .jauge{position:relative;height:14px;border-radius:999px;border:2px solid var(--ink);background:rgba(255,255,255,0.3);overflow:visible}
 .jauge-plein{height:100%;border-radius:999px;background:var(--yellow);transition:width .6s cubic-bezier(.2,.8,.3,1)}
+@keyframes plumeEcrit{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,1px)}50%{transform:translate(-8px,0)}75%{transform:translate(-3px,-1px)}}
+.plume-ecrit{animation:plumeEcrit 2.4s ease-in-out infinite}
 .tampon{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);
   background:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:18px;
   animation:tamponPose .5s cubic-bezier(.2,1.4,.4,1) both;z-index:2}
 .confettis{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none;z-index:5}
 .confettis span{position:absolute;top:0;width:9px;height:14px;border:2px solid var(--ink);border-radius:2px;animation:chute linear both}
 @media (prefers-reduced-motion:reduce){
-  .carte-in,.tampon{animation:none}
+  .carte-in,.tampon,.plume-ecrit{animation:none}
   .confettis{display:none}
 }
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -7288,28 +7290,37 @@ function preparer(q,rnd){
   return {...q,bonne:q.o[0],o,r:o.indexOf(q.o[0])};
 }
 
-/* Le singe de cour, d'après Du Bellay : il réagit aux réponses */
-function SingeDeCour({humeur='neutre',taille=84}){
+/* La femme qui écrit : elle accompagne le quiz et réagit aux réponses */
+function FemmeQuiEcrit({humeur='neutre',taille=84}){
   return(
-    <svg width={taille} height={taille} viewBox="0 0 120 120" aria-hidden="true" style={{flexShrink:0,overflow:'visible'}} stroke="#16121d" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
-      {Array.from({length:11}).map((_,k)=>{const a=Math.PI*(0.02+k*0.096);return <circle key={k} cx={60+Math.cos(a)*44} cy={84+Math.sin(a)*22} r="10" fill="#fff"/>;})}
-      <circle cx="22" cy="62" r="12" fill="#a8683c"/><circle cx="98" cy="62" r="12" fill="#a8683c"/>
-      <circle cx="22" cy="62" r="5" fill="#f4cfa4" stroke="none"/><circle cx="98" cy="62" r="5" fill="#f4cfa4" stroke="none"/>
-      <circle cx="60" cy="62" r="36" fill="#a8683c"/>
-      <path d="M60 50C50 38 32 44 34 60C35 68 40 70 38 78C42 94 78 94 82 78C80 70 85 68 86 60C88 44 70 38 60 50Z" fill="#f4cfa4" strokeWidth="2.5"/>
+    <svg width={taille} height={taille} viewBox="0 0 120 120" aria-hidden="true" style={{flexShrink:0}} stroke="#16121d" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
+      <circle cx="50" cy="12" r="9" fill="#b5532f"/>
+      <path d="M27 42C24 20 36 14 50 14C65 14 76 21 73 42C73 50 70 55 66 57H34C30 55 27 50 27 42Z" fill="#b5532f"/>
+      <path d="M43 54h14v14H43z" fill="#eebf98"/>
+      <path d="M14 104C14 78 26 68 42 65Q50 73 58 65C74 68 84 78 86 104Z" fill="#35a07c"/>
+      <path d="M42 65Q50 73 58 65L62 70Q50 82 38 70Z" fill="#fff"/>
+      <path d="M33 38C33 30 40 25 50 25C60 25 67 30 67 38C67 52 59 60 50 60C41 60 33 52 33 38Z" fill="#f6d0ab"/>
+      <path d="M32 39C33 27 42 24 55 24C50 31 41 34 32 39Z" fill="#b5532f"/>
+      <path d="M55 24C62 26 67 30 68 40C63 36 58 31 55 24Z" fill="#b5532f"/>
       {humeur==='content'
-        ?<g fill="none"><path d="M42 61q6-8 12 0"/><path d="M66 61q6-8 12 0"/></g>
-        :<g stroke="none" fill="#16121d"><circle cx="48" cy="60" r="4.5"/><circle cx="72" cy="60" r="4.5"/></g>}
-      {humeur==='rate'&&<g fill="none"><path d="M40 50l12 4"/><path d="M80 50l-12 4"/></g>}
-      <path d="M57 69h.1M63 69h.1" strokeWidth="4"/>
-      {humeur==='content'?<path d="M45 76q15 16 30 0z" fill="#fff"/>:humeur==='rate'?<path d="M50 83q10-9 20 0" fill="none"/>:<path d="M50 79q10 5 20 0" fill="none"/>}
-      <path d="M24 38C24 16 50 8 72 12C92 15 100 26 96 38C74 30 46 30 24 38Z" fill="#6c4ce0"/>
-      <path d="M84 20C92 2 110 2 114 10C108 12 104 20 88 26Z" fill="#ffd23f"/>
+        ?<g fill="none"><path d="M39 43q4-5 8 0"/><path d="M54 43q4-5 8 0"/></g>
+        :<g stroke="none" fill="#16121d"><circle cx="43" cy="43" r="2.7"/><circle cx="58" cy="43" r="2.7"/></g>}
+      {humeur==='rate'&&<g fill="none" strokeWidth="2"><path d="M39 38l7-2"/><path d="M62 38l-7-2"/></g>}
+      {humeur==='content'?<path d="M44 50q6 7 12 0z" fill="#fff" strokeWidth="2"/>:humeur==='rate'?<path d="M46 53q5-3 9 0" fill="none" strokeWidth="2"/>:<path d="M46 51q4 3 9 0" fill="none" strokeWidth="2"/>}
+      <path d="M4 102h112v9H4z" fill="#7a4a22"/>
+      <path d="M44 102L52 92H104L98 102Z" fill="#fff"/>
+      <path d="M58 98h16M61 95h10" strokeWidth="1.6"/>
+      <g className={humeur==='rate'?'':'plume-ecrit'}>
+        <path d="M80 97C84 78 92 60 110 48C113 64 104 82 86 88Z" fill="#ffd23f"/>
+        <path d="M80 97C87 82 95 68 106 56" fill="none" strokeWidth="1.8"/>
+        <path d="M66 84C73 82 82 82 88 85C90 90 86 94 80 93C74 94 68 94 64 94Z" fill="#f6d0ab"/>
+        <path d="M54 80C60 78 66 80 70 83L67 96C58 97 50 95 46 92Z" fill="#35a07c"/>
+      </g>
     </svg>
   );
 }
-const DIT_JUSTE=["Juste.","Bien vu.","Le roi applaudit, alors moi aussi.","Exact.","Je vais faire semblant de l'avoir su."];
-const DIT_RATE=["Raté.","Je ne savais pas non plus.","Pas cette fois.","J'aurais répondu pareil, et j'aurais eu tort."];
+const DIT_JUSTE=["Juste.","Bien vu.","Exact.","C'est noté."];
+const DIT_RATE=["Raté.","Pas cette fois.","Lis l'explication, puis on continue."];
 
 /* Une question, à choix ou à toucher. onFini(juste) passe à la suivante. */
 function CarteJeu({q,onFini,dernier}){
@@ -7353,7 +7364,7 @@ function CarteJeu({q,onFini,dernier}){
       {fait!==null&&(
         <div className="fade" role="status" style={{marginTop:16}}>
           <div style={{display:'flex',gap:12,alignItems:'center'}}>
-            <span className="pop" style={{display:'inline-flex'}}><SingeDeCour humeur={fait?'content':'rate'} taille={72}/></span>
+            <span className="pop" style={{display:'inline-flex'}}><FemmeQuiEcrit humeur={fait?'content':'rate'} taille={72}/></span>
             <p style={{flex:1,fontWeight:700,fontSize:15,padding:'11px 14px',border:'2px solid var(--ink)',borderRadius:16,background:fait?'var(--mint)':'#ffd9d1'}}>{fait?DIT_JUSTE[mot%DIT_JUSTE.length]:DIT_RATE[mot%DIT_RATE.length]}</p>
           </div>
           <p style={{fontSize:14.5,lineHeight:1.6,marginTop:12}}><Ital>{q.ex}</Ital></p>
@@ -7375,7 +7386,7 @@ function SerieJeu({liste}){
   if(i>=file.length) return(
     <div className="b" style={{background:rates.length?'var(--yellow)':'var(--mint)',textAlign:'center',padding:'1.75rem 1.25rem'}}>
       {!rates.length&&<Confettis/>}
-      <span style={{display:'inline-flex'}}><SingeDeCour humeur={rates.length?'neutre':'content'} taille={96}/></span>
+      <span style={{display:'inline-flex'}}><FemmeQuiEcrit humeur={rates.length?'neutre':'content'} taille={96}/></span>
       <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:42,lineHeight:1.1}}>{file.length-rates.length}/{file.length}</p>
       <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap',marginTop:14}}>
         {rates.length>0&&<button onClick={()=>relancer(rates.map(orig).filter(Boolean))} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>Refaire mes erreurs</button>}
@@ -7478,7 +7489,7 @@ function QuizDuJour2de({onBack,onTravailler,onFait,verrou}){
     <div>
       <div className="b" style={{background:'var(--yellow)',marginBottom:16}}>
         <div style={{display:'flex',gap:16,alignItems:'center',flexWrap:'wrap'}}>
-          <SingeDeCour taille={110}/>
+          <FemmeQuiEcrit taille={110}/>
           <div style={{flex:'1 1 230px',minWidth:0}}>
             <span className="kicker">{new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span>
             <h2 style={{fontSize:'clamp(32px,6vw,48px)',lineHeight:1,margin:'10px 0 8px'}}>Un jour, un quiz</h2>
@@ -7509,7 +7520,7 @@ function QuizDuJour2de({onBack,onTravailler,onFait,verrou}){
         {anim&&<AnimLivre jours={jours} auj={auj} serie={n} score={sc} sur={10} onDone={()=>setAnim(false)}/>}
         <div className="b pop" style={{background:er.length?'var(--yellow)':'var(--mint)',textAlign:'center',padding:'1.6rem 1.25rem',marginBottom:16,overflow:'visible'}}>
           {!er.length&&!anim&&<Confettis/>}
-          <span style={{display:'inline-flex'}}><SingeDeCour humeur={sc>=6?'content':'neutre'} taille={96}/></span>
+          <span style={{display:'inline-flex'}}><FemmeQuiEcrit humeur={sc>=6?'content':'neutre'} taille={96}/></span>
           <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:46,lineHeight:1.1}}>{sc}/{qs.length}</p>
           <p style={{fontSize:15,fontWeight:600,marginTop:4}}>{refait?"Cette partie ne change pas ta série.":n+" jour"+(n>1?'s':'')+" d'affilée · "+rang[1]}</p>
         </div>
