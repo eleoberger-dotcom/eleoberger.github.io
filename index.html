@@ -99,13 +99,25 @@ button.b:not(:disabled):hover,.b.click:hover{transform:translate(-2px,-2px);box-
 .carte-in{animation:carteIn .45s cubic-bezier(.2,.8,.3,1) both}
 .jauge{position:relative;height:14px;border-radius:999px;border:2px solid var(--ink);background:rgba(255,255,255,0.3);overflow:visible}
 .jauge-plein{height:100%;border-radius:999px;background:var(--yellow);transition:width .6s cubic-bezier(.2,.8,.3,1)}
+/* ouverture du quiz dans l'application : un livre tombe, s'ouvre, tourne ses pages */
+.ouvre{position:fixed;inset:0;z-index:2000;background:var(--paper);display:flex;align-items:center;justify-content:center;perspective:1100px;cursor:pointer;animation:overlayOut .35s 2.35s ease both}
+.ouvre-livre{position:relative;width:min(38vw,170px);aspect-ratio:3/4;transform-style:preserve-3d;animation:livreTombe 2.3s cubic-bezier(.3,.8,.35,1) both}
+.ouvre-livre>span{position:absolute;inset:0;border:2.5px solid var(--ink);border-radius:3px 12px 12px 3px;transform-origin:left center;backface-visibility:visible}
+.ouvre-fond{background:#fff;display:grid;place-items:center;text-align:center;box-shadow:6px 6px 0 var(--ink)}
+.ouvre-page{background:linear-gradient(90deg,#efe6d6,#fff 22%);animation:pageOuvre .75s cubic-bezier(.45,.05,.35,1) both}
+.ouvre-couv{animation:pageOuvre .85s .5s cubic-bezier(.45,.05,.35,1) both}
+@keyframes livreTombe{0%{transform:translateY(-90vh) rotate(-24deg)}20%{transform:translateY(0) rotate(4deg)}26%{transform:translateY(-12px) rotate(-1deg)}32%{transform:translateY(0) rotate(0)}52%,86%{transform:translateX(50%)}100%{transform:translateX(50%) scale(1.5)}}
+@keyframes pageOuvre{from{transform:rotateY(0)}to{transform:rotateY(var(--fin,-179deg))}}
+.tourne{transform-origin:left center;animation:tournePage .5s cubic-bezier(.25,.75,.35,1) both}
+@keyframes tournePage{from{transform:perspective(1300px) rotateY(68deg);opacity:0}to{transform:none;opacity:1}}
 .tampon{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);
   background:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:18px;
   animation:tamponPose .5s cubic-bezier(.2,1.4,.4,1) both;z-index:2}
 .confettis{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none;z-index:5}
 .confettis span{position:absolute;top:0;width:9px;height:14px;border:2px solid var(--ink);border-radius:2px;animation:chute linear both}
 @media (prefers-reduced-motion:reduce){
-  .carte-in,.tampon{animation:none}
+  .carte-in,.tampon,.tourne{animation:none}
+  .ouvre{display:none}
   .confettis{display:none}
 }
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -4503,22 +4515,22 @@ function JeuxDiscours({initial}){
    quiz du site. La série de jours est comptée en plumes , chaque jour ajoute un
    livre sur l'étagère, et la révision terminée débloque une citation. */
 const CITATIONS_JOUR=[
-  ["[Je ne puis faire autre chose que] prier les vertueuses Dames d'élever un peu leurs esprits par-dessus leurs quenouilles et fuseaux.","Louise Labé, Épître à Clémence de Bourges (1555)","Une poétesse de la Renaissance encourage les femmes à écrire : utile pour parler de la place des femmes en littérature."],
-  ["Je suis moi-même la matière de mon livre.","Montaigne, Essais, « Au lecteur »","L'écriture de soi, de l'essai à l'autobiographie."],
-  ["L'art n'est pas une étude de la réalité positive ; c'est une recherche de la vérité idéale.","George Sand, La Mare au diable","Pour opposer réalisme et idéalisme dans le roman."],
-  ["Vingt fois sur le métier remettez votre ouvrage.","Boileau, L'Art poétique","L'écriture comme travail patient, idéal de l'écrivain classique."],
-  ["Écrire ! pouvoir écrire ! cela signifie la longue rêverie devant la feuille blanche…","Colette, La Vagabonde","L'écriture entre rêverie, désir et difficulté."],
-  ["Je voudrais bien savoir si la grande règle de toutes les règles n'est pas de plaire.","Molière, La Critique de L'École des femmes","Plaire au public, première règle du théâtre : utile pour toute réflexion sur le spectateur."],
-  ["Une femme doit avoir de l'argent et une chambre à soi si elle veut écrire de la fiction.","Virginia Woolf, Une chambre à soi","Les conditions matérielles de l'écriture, et les obstacles faits aux femmes."],
-  ["Il n'y a ni règles ni modèles.","Victor Hugo, Préface de Cromwell","Le romantisme contre les règles du théâtre classique."],
-  ["Il faut que la femme s'écrive.","Hélène Cixous, Le Rire de la Méduse","Écrire, pour les femmes, c'est prendre la parole sur elles-mêmes."],
+  ["[Je ne puis faire autre chose que] prier les vertueuses Dames d'élever un peu leurs esprits par-dessus leurs quenouilles et fuseaux.","Louise Labé, *Épître à Clémence de Bourges* (1555)","Une poétesse de la Renaissance encourage les femmes à écrire : utile pour parler de la place des femmes en littérature."],
+  ["Je suis moi-même la matière de mon livre.","Montaigne, *Essais*, « Au lecteur »","L'écriture de soi, de l'essai à l'autobiographie."],
+  ["L'art n'est pas une étude de la réalité positive ; c'est une recherche de la vérité idéale.","George Sand, *La Mare au diable*","Pour opposer réalisme et idéalisme dans le roman."],
+  ["Vingt fois sur le métier remettez votre ouvrage.","Boileau, *L'Art poétique*","L'écriture comme travail patient, idéal de l'écrivain classique."],
+  ["Écrire ! pouvoir écrire ! cela signifie la longue rêverie devant la feuille blanche…","Colette, *La Vagabonde*","L'écriture entre rêverie, désir et difficulté."],
+  ["Je voudrais bien savoir si la grande règle de toutes les règles n'est pas de plaire.","Molière, *La Critique de L'École des femmes*","Plaire au public, première règle du théâtre : utile pour toute réflexion sur le spectateur."],
+  ["Une femme doit avoir de l'argent et une chambre à soi si elle veut écrire de la fiction.","Virginia Woolf, *Une chambre à soi*","Les conditions matérielles de l'écriture, et les obstacles faits aux femmes."],
+  ["Il n'y a ni règles ni modèles.","Victor Hugo, Préface de *Cromwell*","Le romantisme contre les règles du théâtre classique."],
+  ["Il faut que la femme s'écrive.","Hélène Cixous, *Le Rire de la Méduse*","Écrire, pour les femmes, c'est prendre la parole sur elles-mêmes."],
   ["Ce qui me semble beau, ce que je voudrais faire, c'est un livre sur rien.","Flaubert, Lettre à Louise Colet (1852)","Une œuvre tenue par le seul style… comme une pièce bâtie sur un « rien » chez Sarraute."],
-  ["Écrire, c'est hurler sans bruit.","Marguerite Duras, Écrire","L'écriture comme cri silencieux : pense au non-dit et à la sous-conversation chez Sarraute."],
-  ["Tu m'as donné ta boue et j'en ai fait de l'or.","Baudelaire, projet d'épilogue des Fleurs du mal","La poésie transforme le laid en beau."],
-  ["J'écrirai pour venger ma race.","Annie Ernaux, Journal (cité dans son discours du prix Nobel)","Écrire pour son milieu social : la littérature comme revanche."],
+  ["Écrire, c'est hurler sans bruit.","Marguerite Duras, *Écrire*","L'écriture comme cri silencieux : pense au non-dit et à la sous-conversation chez Sarraute."],
+  ["Tu m'as donné ta boue et j'en ai fait de l'or.","Baudelaire, projet d'épilogue des *Fleurs du mal*","La poésie transforme le laid en beau."],
+  ["J'écrirai pour venger ma race.","Annie Ernaux, *Journal* (cité dans son discours du prix Nobel)","Écrire pour son milieu social : la littérature comme revanche."],
   ["Le Poète se fait voyant par un long, immense et raisonné dérèglement de tous les sens.","Rimbaud, Lettre du voyant","Le poète qui invente une langue nouvelle pour voir autrement."],
-  ["[Les tropismes sont] des mouvements indéfinissables, qui glissent très rapidement aux limites de notre conscience.","Nathalie Sarraute, préface de L'Ère du soupçon","La matière même de son œuvre, et de Pour un oui ou pour un non."],
-  ["La vraie vie, la vie enfin découverte et éclaircie, […] c'est la littérature.","Proust, Le Temps retrouvé","La littérature, plus vraie que la vie : idéale pour conclure une dissertation."],
+  ["[Les tropismes sont] des mouvements indéfinissables, qui glissent très rapidement aux limites de notre conscience.","Nathalie Sarraute, préface de *L'Ère du soupçon*","La matière même de son œuvre, et de *Pour un oui ou pour un non*."],
+  ["La vraie vie, la vie enfin découverte et éclaircie, […] c'est la littérature.","Proust, *Le Temps retrouvé*","La littérature, plus vraie que la vie : idéale pour conclure une dissertation."],
 ];
 const RANGS=[[0,"Page blanche","Tout commence ici."],[1,"Premier chapitre","L'histoire est lancée."],[3,"Lecture assidue","Tu prends le pli !"],[7,"Plume affûtée","Une semaine d'affilée, bravo."],[14,"Grand roman","Deux semaines : quelle constance !"],[30,"Bibliothèque de Babel","Un mois entier : ta bibliothèque devient infinie."]];
 const rangDe=n=>[...RANGS].reverse().find(r=>n>=r[0]);
@@ -4705,7 +4717,8 @@ function RevisionDuJour({onBack,onFait,verrou}){
   const jours=data.jours||{};
   const dejaFait=jours[auj]!==undefined;
   const qs=useMemo(()=>questionsDuJour(auj),[auj]);
-  const [phase,setPhase]=useState(dejaFait?'fini':'intro');
+  const [ouverture]=useState(!!verrou&&!dejaFait);
+  const [phase,setPhase]=useState(dejaFait?'fini':verrou?'jeu':'intro');
   const [i,setI]=useState(0);
   const [ans,setAns]=useState(null);
   const [score,setScore]=useState(0);
@@ -4745,14 +4758,12 @@ function RevisionDuJour({onBack,onFait,verrou}){
 
   if(phase==='intro') return(
     <div>
-      {entete}{!verrou&&biblio}
+      {entete}{biblio}
       <div className="b" style={{background:'var(--surface)',textAlign:'center',padding:'2rem 1.25rem'}}>
         <p style={{fontSize:15,lineHeight:1.6,maxWidth:520,margin:'0 auto'}}>Chaque jour, 5 nouvelles questions : l'œuvre, une figure de style, la grammaire, « qui parle ? » et la méthode. Termine-les pour ajouter un livre à ton étagère et débloquer la citation du jour.</p>
-        {verrou&&<p style={{fontSize:15,fontWeight:700,marginTop:10}}>Termine la révision du jour pour ouvrir le reste de l'application.</p>}
         <div style={{display:'flex',gap:6,justifyContent:'center',flexWrap:'wrap',margin:'14px 0'}}>{qs.map((x,k)=><span key={k} className="chip">{CATS_REV[x.cat][1]}</span>)}</div>
         <button onClick={()=>setPhase('jeu')} style={{...s.btn,padding:'12px 26px',fontSize:15,background:'var(--ink)',color:'#fff'}}>C'est parti →</button>
       </div>
-      {verrou&&<div style={{marginTop:16}}>{biblio}</div>}
     </div>
   );
 
@@ -4768,8 +4779,8 @@ function RevisionDuJour({onBack,onFait,verrou}){
           <div style={{margin:'18px auto 0',maxWidth:560,padding:'16px 18px',background:'var(--lilac)',border:'2px solid var(--ink)',borderRadius:16}}>
             <span className="kicker">La citation du jour</span>
             <p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:'clamp(18px,2.8vw,22px)',lineHeight:1.4,marginTop:10}}>« {citation[0]} »</p>
-            <p style={{fontSize:13,fontWeight:600,marginTop:6}}>{citation[1]}</p>
-            {citation[2]&&<p style={{fontSize:13,marginTop:8,paddingTop:8,borderTop:'1px dashed rgba(22,18,29,0.3)'}}>{citation[2]}</p>}
+            <p style={{fontSize:13,fontWeight:600,marginTop:6}}><Ital>{citation[1]}</Ital></p>
+            {citation[2]&&<p style={{fontSize:13,marginTop:8,paddingTop:8,borderTop:'1px dashed rgba(22,18,29,0.3)'}}><Ital>{citation[2]}</Ital></p>}
           </div>
           <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap',marginTop:16}}>
             <button onClick={()=>{setBonus(true);setI(0);setAns(null);setScore(0);setPhase('jeu');}} style={s.btn}>Refaire les questions</button>
@@ -4784,25 +4795,26 @@ function RevisionDuJour({onBack,onFait,verrou}){
   const ok=ans!==null&&ans===q.r;
   return(
     <div>
-      {entete}
+      {ouverture&&<OuvreQuiz couleur="#7b6ef0" titre="Révision du jour"/>}
+      {verrou?<TitreVerrou>Révision du jour</TitreVerrou>:entete}
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,marginBottom:10}}>
         <span className="chip">{CATS_REV[q.cat][1]} · {i+1}/5</span>
         <span className="chip" style={{background:'var(--mint)'}}>Score : {score}</span>
       </div>
       <div style={{display:'flex',gap:4,marginBottom:14}}>{qs.map((_,k)=><div key={k} style={{flex:1,height:10,border:'2px solid var(--ink)',borderRadius:999,background:k<i||(k===i&&ans!==null)?'var(--violet)':'#fff'}}/>)}</div>
-      <div className="b" style={{background:'var(--surface)'}}>
-        <p key={i} className="fade" style={{fontSize:17,fontWeight:700,lineHeight:1.45}}>{q.q}</p>
+      <div key={i} className="b tourne" style={{background:'var(--surface)'}}>
+        <p key={i} className="fade" style={{fontSize:17,fontWeight:700,lineHeight:1.45}}><Ital>{q.q}</Ital></p>
         <div style={{display:'flex',flexDirection:'column',gap:8,marginTop:14}}>
           {q.o.map((o,k)=>{
             let bg='#fff';
             if(ans!==null){if(k===q.r)bg='var(--mint)';else if(k===ans)bg='#ffd0c6';}
-            return <button key={k} onClick={()=>choisir(k)} disabled={ans!==null} style={{textAlign:'left',padding:'11px 14px',fontSize:14.5,lineHeight:1.45,border:'2px solid var(--ink)',borderRadius:14,background:bg,boxShadow:ans===null?'2px 2px 0 var(--ink)':'none',cursor:ans===null?'pointer':'default'}}>{o}</button>;
+            return <button key={k} onClick={()=>choisir(k)} disabled={ans!==null} style={{textAlign:'left',padding:'11px 14px',fontSize:14.5,lineHeight:1.45,border:'2px solid var(--ink)',borderRadius:14,background:bg,boxShadow:ans===null?'2px 2px 0 var(--ink)':'none',cursor:ans===null?'pointer':'default'}}><Ital>{o}</Ital></button>;
           })}
         </div>
         {ans!==null&&(
           <div className={'fade'+(ok?'':' shake')} style={{marginTop:14,padding:'12px 14px',borderRadius:14,border:'2px solid var(--ink)',background:ok?'var(--mint)':'#ffd9d1'}}>
-            <p style={{fontWeight:800}}>{ok?'✓ Bravo !':`✗ La bonne réponse : ${q.o[q.r]}`}</p>
-            {q.ex&&<p style={{fontSize:14,marginTop:4,lineHeight:1.55}}>{q.ex}</p>}
+            <p style={{fontWeight:800}}><Ital>{ok?'✓ Bravo !':`✗ La bonne réponse : ${q.o[q.r]}`}</Ital></p>
+            {q.ex&&<p style={{fontSize:14,marginTop:4,lineHeight:1.55}}><Ital>{q.ex}</Ital></p>}
             <button onClick={suivant} style={{...s.btn,marginTop:10,background:'var(--ink)',color:'#fff'}}>{i+1>=qs.length?'Terminer':'Question suivante →'}</button>
           </div>
         )}
@@ -5783,6 +5795,31 @@ const OUTILS=[
 /* Dans l'application installée, le quiz du jour s'ouvre en premier et débloque
    le reste. Sur le site, tout reste ouvert. */
 const EN_APPLI=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+function OuvreQuiz({couleur,titre}){
+  const [la,setLa]=useState(true);
+  useEffect(()=>{const x=setTimeout(()=>setLa(false),2700);return()=>clearTimeout(x);},[]);
+  if(!la)return null;
+  return(
+    <div className="ouvre" onClick={()=>setLa(false)} aria-hidden="true">
+      <div className="ouvre-livre">
+        <span className="ouvre-fond"><b style={{fontFamily:'var(--display)',fontWeight:800,fontSize:'clamp(19px,5.4vw,25px)',lineHeight:1.05,padding:8}}>{titre}</b></span>
+        {[3,2,1].map(k=><span key={k} className="ouvre-page" style={{animationDelay:(0.62+k*0.17)+'s',transformStyle:'preserve-3d','--fin':(-178+k*4)+'deg',translate:'0 0 '+(4-k)*0.3+'px'}}/>)}
+        <span className="ouvre-couv" style={{background:couleur,translate:'0 0 1.3px'}}/>
+      </div>
+    </div>
+  );
+}
+function TitreVerrou({children}){
+  return(
+    <header style={{margin:'0.5rem 0 1.25rem'}}>
+      <h1 style={{fontSize:'clamp(32px,8vw,48px)',lineHeight:1}}>{children}</h1>
+      <p style={{fontSize:14.5,color:'var(--muted)',marginTop:6}}>Réponds à tout pour ouvrir l'application.</p>
+    </header>
+  );
+}
+function RetourLivres({onRetour}){
+  return <p style={{textAlign:'center',marginTop:'2rem'}}><button onClick={onRetour} style={{background:'none',border:'none',padding:8,fontSize:12.5,color:'var(--muted)',textDecoration:'underline'}}>Je me suis trompé de livre</button></p>;
+}
 function faitAujourdhui(lire){const j=lire().jours||{};return j[cleJour()]!==undefined;}
 
 /* L'avatar de Mme Berger : sur le bouton « Une question ? » et dans le quiz des secondes */
@@ -5849,18 +5886,18 @@ function AppPremiere({onRetour}){
   try{progAll=JSON.parse(localStorage.getItem('quiz_progress')||'{}');}catch(e){}
   return(
     <div style={{maxWidth:1000,margin:'0 auto',padding:'1rem 1rem 6rem'}}>
-      <nav style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,marginBottom:view==='home'?'1.5rem':'1.25rem'}}>
+      {!verrou&&<nav style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,marginBottom:view==='home'?'1.5rem':'1.25rem'}}>
         <button onClick={home} style={{background:'none',border:'none',display:'flex',alignItems:'center',gap:10,padding:0}}>
           <span style={{width:38,height:38,borderRadius:12,background:'var(--coral)',border:'2px solid var(--ink)',boxShadow:'2px 2px 0 var(--ink)',display:'grid',placeItems:'center',fontFamily:'var(--display)',fontWeight:800,fontSize:19}}>B</span>
           <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:16}}>Vers le bac</span>
         </button>
         <span style={{display:'flex',alignItems:'center',gap:10}}>
-          {view==='home'||verrou
+          {view==='home'
             ?<span className="masque-tel" style={{fontSize:12.5,color:'var(--muted)',fontWeight:500}}>Mme Berger · 1ères G</span>
             :<button onClick={home} style={{...s.btn,fontSize:12}}>← Accueil</button>}
           <button onClick={onRetour} title="Revenir au choix de la classe" style={{...s.btn,fontSize:12}}>⇄ Classe</button>
         </span>
-      </nav>
+      </nav>}
 
       {view==='home'&&(
         <div>
@@ -5934,7 +5971,7 @@ function AppPremiere({onRetour}){
         </div>
       )}
 
-      {view!=='home'&&<Beckett compact/>}
+      {view!=='home'&&!verrou&&<Beckett compact/>}
       {view==='objet'&&cur&&<ObjetModule key={startTab+(startGame||'')} objet={cur} onBack={home} startTab={startTab} startGame={startGame}/>}
       {view==='els'&&<ExplicationsLineaires key={elsTab} startTab={elsTab} onBack={home}/>}
       {view==='mouvements'&&<MouvementsModule onBack={home}/>}
@@ -5945,12 +5982,13 @@ function AppPremiere({onRetour}){
       {view==='revision'&&<RevisionDuJour onBack={home} verrou={verrou} onFait={()=>setVerrou(false)}/>}
       {view==='procedes'&&<ProcedesModule/>}
       {view==='grammaire'&&<Grammaire/>}
-      <a href="mailto:eleo.berger@gmail.com?subject=Question%20-%20Révision%20oral%20bac%20français"
+      {verrou&&<RetourLivres onRetour={onRetour}/>}
+      {!verrou&&<a href="mailto:eleo.berger@gmail.com?subject=Question%20-%20Révision%20oral%20bac%20français"
         title="Envoyer une question à Mme Berger"
         style={{position:'fixed',bottom:'1.25rem',right:'1.25rem',background:'var(--yellow)',border:'2px solid var(--ink)',borderRadius:999,padding:'0.45rem 0.9rem 0.45rem 0.45rem',fontSize:12,textDecoration:'none',boxShadow:'var(--shadow)',display:'flex',alignItems:'center',gap:8,zIndex:999,color:'#1a1a18',fontFamily:'inherit'}}>
         <AvatarBerger/>
         <span style={{fontWeight:700}}>Une question ?</span>
-      </a>
+      </a>}
     </div>
   );
 }
@@ -7314,7 +7352,7 @@ function CarteJeu({q,onFini,dernier}){
   const verifier=()=>setFait(sel.length===q.cible.length&&sel.every(k=>q.cible.includes(k)));
   const gros={...s.btn,marginTop:14,width:'100%',padding:'13px',fontSize:15};
   return(
-    <div className="b carte-in" style={{background:'var(--surface)'}}>
+    <div className="b carte-in tourne" style={{background:'var(--surface)'}}>
       {q.cit&&<p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:18,lineHeight:1.55,margin:'0 0 4px'}}><Ital>{'« '+q.cit+' »'}</Ital></p>}
       {q.def&&<p style={{fontSize:16,lineHeight:1.6,margin:'0 0 10px',padding:'10px 13px',background:'var(--paper)',border:'2px solid var(--ink)',borderRadius:12}}><Ital>{q.def}</Ital></p>}
       {q.cit&&q.src&&<p style={{fontSize:12,color:'var(--muted)',fontWeight:600,margin:'0 0 12px'}}><Ital>{q.src}</Ital></p>}
@@ -7441,7 +7479,8 @@ function QuizDuJour2de({onBack,onTravailler,onFait,verrou}){
   const qs=useMemo(()=>questions2de(auj),[auj]);
   // une partie commencée puis quittée reprend où elle en était
   const repris=!fait&&data.cours&&data.cours.jour===auj?data.cours:null;
-  const [phase,setPhase]=useState(fait?'fini':'intro');
+  const [ouverture]=useState(!!verrou&&!fait);
+  const [phase,setPhase]=useState(fait?'fini':verrou?'jeu':'intro');
   const [i,setI]=useState(repris?repris.i:0);
   const [rates,setRates]=useState(repris?repris.rates:[]);
   const [suite,setSuite]=useState(0);
@@ -7473,7 +7512,6 @@ function QuizDuJour2de({onBack,onTravailler,onFait,verrou}){
             <span className="kicker">{new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span>
             <h2 style={{fontSize:'clamp(32px,6vw,48px)',lineHeight:1,margin:'10px 0 8px'}}>Un jour, un quiz</h2>
             <p style={{fontSize:15,lineHeight:1.5}}>Dix questions sur la syntaxe, les figures de style, l'orthographe et le vocabulaire. À la fin, un livre rejoint ton étagère.</p>
-            {verrou&&<p style={{fontSize:15,fontWeight:700,marginTop:8}}>Termine le quiz pour ouvrir le reste de l'application.</p>}
           </div>
         </div>
         <button onClick={()=>setPhase('jeu')} style={{...s.btn,marginTop:18,width:'100%',padding:'15px',fontSize:17,background:'var(--ink)',color:'#fff'}}>{i>0?"Reprendre à la question "+(i+1):"Commencer"} →</button>
@@ -7534,6 +7572,8 @@ function QuizDuJour2de({onBack,onTravailler,onFait,verrou}){
   const q=qs[i];
   return(
     <div>
+      {ouverture&&<OuvreQuiz couleur="#35a07c" titre="Un jour, un quiz"/>}
+      {verrou&&<TitreVerrou>Un jour, un quiz</TitreVerrou>}
       <div style={{display:'flex',gap:4,marginBottom:12}} role="img" aria-label={"Question "+(i+1)+" sur "+qs.length}>
         {qs.map((_,k)=><div key={k} style={{flex:1,height:12,border:'2px solid var(--ink)',borderRadius:999,background:k<i?(rates.includes(k)?'var(--coral)':'var(--mint)'):k===i?'var(--yellow)':'#fff'}}/>)}
       </div>
@@ -7580,18 +7620,18 @@ function AppSeconde({onRetour}){
   );
   return(
     <div style={{maxWidth:1000,margin:'0 auto',padding:'1rem 1rem 6rem'}}>
-      <nav style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,marginBottom:'1.5rem'}}>
+      {!verrou&&<nav style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,marginBottom:'1.5rem'}}>
         <button onClick={accueil} style={{background:'none',border:'none',display:'flex',alignItems:'center',gap:10,padding:0,cursor:'pointer'}}>
           <span style={{width:38,height:38,borderRadius:12,background:'var(--mint)',border:'2px solid var(--ink)',boxShadow:'2px 2px 0 var(--ink)',display:'grid',placeItems:'center',fontFamily:'var(--display)',fontWeight:800,fontSize:19}}>B</span>
           <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:16}}>Français · 2des</span>
         </button>
         <span style={{display:'flex',alignItems:'center',gap:10}}>
-          {vue==='home'||verrou
+          {vue==='home'
             ?<span className="masque-tel" style={{fontSize:12.5,color:'var(--muted)',fontWeight:500}}>Mme Berger · 2des</span>
             :<button onClick={accueil} style={{...s.btn,fontSize:12}}>← Accueil</button>}
           <button onClick={onRetour} title="Revenir au choix de la classe" style={{...s.btn,fontSize:12}}>⇄ Classe</button>
         </span>
-      </nav>
+      </nav>}
 
       {vue==='home'&&(
         <div>
@@ -7642,6 +7682,7 @@ function AppSeconde({onRetour}){
       {vue==='vocab'&&<VocabAccueil depart={depart}/>}
       {vue==='commentaire'&&<CommentaireModule/>}
       {vue==='carnet'&&<CarnetModule/>}
+      {verrou&&<RetourLivres onRetour={onRetour}/>}
     </div>
   );
 }
