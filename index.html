@@ -99,15 +99,13 @@ button.b:not(:disabled):hover,.b.click:hover{transform:translate(-2px,-2px);box-
 .carte-in{animation:carteIn .45s cubic-bezier(.2,.8,.3,1) both}
 .jauge{position:relative;height:14px;border-radius:999px;border:2px solid var(--ink);background:rgba(255,255,255,0.3);overflow:visible}
 .jauge-plein{height:100%;border-radius:999px;background:var(--yellow);transition:width .6s cubic-bezier(.2,.8,.3,1)}
-@keyframes plumeEcrit{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,1px)}50%{transform:translate(-8px,0)}75%{transform:translate(-3px,-1px)}}
-.plume-ecrit{animation:plumeEcrit 2.4s ease-in-out infinite}
 .tampon{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);
   background:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:18px;
   animation:tamponPose .5s cubic-bezier(.2,1.4,.4,1) both;z-index:2}
 .confettis{position:absolute;inset:0 0 auto 0;height:0;pointer-events:none;z-index:5}
 .confettis span{position:absolute;top:0;width:9px;height:14px;border:2px solid var(--ink);border-radius:2px;animation:chute linear both}
 @media (prefers-reduced-motion:reduce){
-  .carte-in,.tampon,.plume-ecrit{animation:none}
+  .carte-in,.tampon{animation:none}
   .confettis{display:none}
 }
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -5787,6 +5785,36 @@ const OUTILS=[
 const EN_APPLI=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
 function faitAujourdhui(lire){const j=lire().jours||{};return j[cleJour()]!==undefined;}
 
+/* L'avatar de Mme Berger : sur le bouton « Une question ? » et dans le quiz des secondes */
+function AvatarBerger({humeur='neutre',taille=34}){
+  return(
+    <svg width={taille} height={taille} viewBox="0 0 34 34" aria-hidden="true" style={{flexShrink:0,borderRadius:'50%'}}>
+      <circle cx="17" cy="17" r="17" fill="#f5f0ff"/>
+      <ellipse cx="17" cy="32" rx="12" ry="7" fill="#5b3cc4"/>
+      <ellipse cx="17" cy="27" rx="8" ry="4" fill="#f0ede8"/>
+      <rect x="14" y="22" width="6" height="6" rx="3" fill="#e8c8a0"/>
+      <rect x="5" y="10" width="7" height="22" rx="3" fill="#3a2010"/>
+      <rect x="22" y="10" width="7" height="22" rx="3" fill="#3a2010"/>
+      <ellipse cx="17" cy="9" rx="11" ry="7" fill="#3a2010"/>
+      <ellipse cx="17" cy="17" rx="9" ry="10" fill="#e8c8a0"/>
+      <path d="M8 18 Q6 22 7 26" fill="none" stroke="#3a2010" strokeWidth="2.5" strokeLinecap="round"/>
+      <path d="M26 18 Q28 22 27 26" fill="none" stroke="#3a2010" strokeWidth="2.5" strokeLinecap="round"/>
+      {humeur==='content'
+        ?<g fill="none" stroke="#2a1a0a" strokeWidth="1.3" strokeLinecap="round"><path d="M11 15.6 Q13 13 15 15.6"/><path d="M19 15.6 Q21 13 23 15.6"/></g>
+        :<g><ellipse cx="13" cy="15" rx="2" ry="1.8" fill="#2a1a0a"/><ellipse cx="21" cy="15" rx="2" ry="1.8" fill="#2a1a0a"/><circle cx="12.3" cy="14.3" r="0.7" fill="white" opacity="0.8"/><circle cx="20.3" cy="14.3" r="0.7" fill="white" opacity="0.8"/></g>}
+      <path d="M10 12 Q13 10.5 16 12" fill="none" stroke="#3a2010" strokeWidth="0.9" strokeLinecap="round"/>
+      <path d="M18 12 Q21 10.5 24 12" fill="none" stroke="#3a2010" strokeWidth="0.9" strokeLinecap="round"/>
+      {humeur==='content'
+        ?<path d="M12 20.5 Q17 26.5 22 20.5 Z" fill="#fff" stroke="#a07060" strokeWidth="1" strokeLinejoin="round"/>
+        :humeur==='rate'
+        ?<path d="M13.5 23 Q17 20.8 20.5 23" fill="none" stroke="#a07060" strokeWidth="1.1" strokeLinecap="round"/>
+        :<path d="M12 21 Q17 25 22 21" fill="none" stroke="#a07060" strokeWidth="1.1" strokeLinecap="round"/>}
+      <circle cx="8" cy="17" r="1.2" fill="#5b3cc4"/>
+      <circle cx="26" cy="17" r="1.2" fill="#5b3cc4"/>
+    </svg>
+  );
+}
+
 function Beckett({compact}){
   if(compact) return(
     <figure style={{display:'flex',gap:10,alignItems:'baseline',flexWrap:'wrap',padding:'10px 16px',marginBottom:'1.5rem',background:'var(--mint)',border:'2px solid var(--ink)',borderRadius:999,boxShadow:'2px 2px 0 var(--ink)'}}>
@@ -5920,27 +5948,7 @@ function AppPremiere({onRetour}){
       <a href="mailto:eleo.berger@gmail.com?subject=Question%20-%20Révision%20oral%20bac%20français"
         title="Envoyer une question à Mme Berger"
         style={{position:'fixed',bottom:'1.25rem',right:'1.25rem',background:'var(--yellow)',border:'2px solid var(--ink)',borderRadius:999,padding:'0.45rem 0.9rem 0.45rem 0.45rem',fontSize:12,textDecoration:'none',boxShadow:'var(--shadow)',display:'flex',alignItems:'center',gap:8,zIndex:999,color:'#1a1a18',fontFamily:'inherit'}}>
-        <svg width="34" height="34" viewBox="0 0 34 34">
-          <circle cx="17" cy="17" r="17" fill="#f5f0ff"/>
-          <ellipse cx="17" cy="32" rx="12" ry="7" fill="#5b3cc4"/>
-          <ellipse cx="17" cy="27" rx="8" ry="4" fill="#f0ede8"/>
-          <rect x="14" y="22" width="6" height="6" rx="3" fill="#e8c8a0"/>
-          <rect x="5" y="10" width="7" height="22" rx="3" fill="#3a2010"/>
-          <rect x="22" y="10" width="7" height="22" rx="3" fill="#3a2010"/>
-          <ellipse cx="17" cy="9" rx="11" ry="7" fill="#3a2010"/>
-          <ellipse cx="17" cy="17" rx="9" ry="10" fill="#e8c8a0"/>
-          <path d="M8 18 Q6 22 7 26" fill="none" stroke="#3a2010" strokeWidth="2.5" strokeLinecap="round"/>
-          <path d="M26 18 Q28 22 27 26" fill="none" stroke="#3a2010" strokeWidth="2.5" strokeLinecap="round"/>
-          <ellipse cx="13" cy="15" rx="2" ry="1.8" fill="#2a1a0a"/>
-          <ellipse cx="21" cy="15" rx="2" ry="1.8" fill="#2a1a0a"/>
-          <circle cx="12.3" cy="14.3" r="0.7" fill="white" opacity="0.8"/>
-          <circle cx="20.3" cy="14.3" r="0.7" fill="white" opacity="0.8"/>
-          <path d="M10 12 Q13 10.5 16 12" fill="none" stroke="#3a2010" strokeWidth="0.9" strokeLinecap="round"/>
-          <path d="M18 12 Q21 10.5 24 12" fill="none" stroke="#3a2010" strokeWidth="0.9" strokeLinecap="round"/>
-          <path d="M12 21 Q17 25 22 21" fill="none" stroke="#a07060" strokeWidth="1.1" strokeLinecap="round"/>
-          <circle cx="8" cy="17" r="1.2" fill="#5b3cc4"/>
-          <circle cx="26" cy="17" r="1.2" fill="#5b3cc4"/>
-        </svg>
+        <AvatarBerger/>
         <span style={{fontWeight:700}}>Une question ?</span>
       </a>
     </div>
@@ -7290,37 +7298,8 @@ function preparer(q,rnd){
   return {...q,bonne:q.o[0],o,r:o.indexOf(q.o[0])};
 }
 
-/* La femme qui écrit : elle accompagne le quiz et réagit aux réponses */
-function FemmeQuiEcrit({humeur='neutre',taille=84}){
-  return(
-    <svg width={taille} height={taille} viewBox="0 0 120 120" aria-hidden="true" style={{flexShrink:0}} stroke="#16121d" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
-      <circle cx="50" cy="12" r="9" fill="#b5532f"/>
-      <path d="M27 42C24 20 36 14 50 14C65 14 76 21 73 42C73 50 70 55 66 57H34C30 55 27 50 27 42Z" fill="#b5532f"/>
-      <path d="M43 54h14v14H43z" fill="#eebf98"/>
-      <path d="M14 104C14 78 26 68 42 65Q50 73 58 65C74 68 84 78 86 104Z" fill="#35a07c"/>
-      <path d="M42 65Q50 73 58 65L62 70Q50 82 38 70Z" fill="#fff"/>
-      <path d="M33 38C33 30 40 25 50 25C60 25 67 30 67 38C67 52 59 60 50 60C41 60 33 52 33 38Z" fill="#f6d0ab"/>
-      <path d="M32 39C33 27 42 24 55 24C50 31 41 34 32 39Z" fill="#b5532f"/>
-      <path d="M55 24C62 26 67 30 68 40C63 36 58 31 55 24Z" fill="#b5532f"/>
-      {humeur==='content'
-        ?<g fill="none"><path d="M39 43q4-5 8 0"/><path d="M54 43q4-5 8 0"/></g>
-        :<g stroke="none" fill="#16121d"><circle cx="43" cy="43" r="2.7"/><circle cx="58" cy="43" r="2.7"/></g>}
-      {humeur==='rate'&&<g fill="none" strokeWidth="2"><path d="M39 38l7-2"/><path d="M62 38l-7-2"/></g>}
-      {humeur==='content'?<path d="M44 50q6 7 12 0z" fill="#fff" strokeWidth="2"/>:humeur==='rate'?<path d="M46 53q5-3 9 0" fill="none" strokeWidth="2"/>:<path d="M46 51q4 3 9 0" fill="none" strokeWidth="2"/>}
-      <path d="M4 102h112v9H4z" fill="#7a4a22"/>
-      <path d="M44 102L52 92H104L98 102Z" fill="#fff"/>
-      <path d="M58 98h16M61 95h10" strokeWidth="1.6"/>
-      <g className={humeur==='rate'?'':'plume-ecrit'}>
-        <path d="M80 97C84 78 92 60 110 48C113 64 104 82 86 88Z" fill="#ffd23f"/>
-        <path d="M80 97C87 82 95 68 106 56" fill="none" strokeWidth="1.8"/>
-        <path d="M66 84C73 82 82 82 88 85C90 90 86 94 80 93C74 94 68 94 64 94Z" fill="#f6d0ab"/>
-        <path d="M54 80C60 78 66 80 70 83L67 96C58 97 50 95 46 92Z" fill="#35a07c"/>
-      </g>
-    </svg>
-  );
-}
 const DIT_JUSTE=["Juste.","Bien vu.","Exact.","C'est noté."];
-const DIT_RATE=["Raté.","Pas cette fois.","Lis l'explication, puis on continue."];
+const DIT_RATE=["Pas cette fois.","Lis l'explication, puis on continue."];
 
 /* Une question, à choix ou à toucher. onFini(juste) passe à la suivante. */
 function CarteJeu({q,onFini,dernier}){
@@ -7364,7 +7343,7 @@ function CarteJeu({q,onFini,dernier}){
       {fait!==null&&(
         <div className="fade" role="status" style={{marginTop:16}}>
           <div style={{display:'flex',gap:12,alignItems:'center'}}>
-            <span className="pop" style={{display:'inline-flex'}}><FemmeQuiEcrit humeur={fait?'content':'rate'} taille={72}/></span>
+            <span className="pop" style={{display:'inline-flex'}}><AvatarBerger humeur={fait?'content':'rate'} taille={72}/></span>
             <p style={{flex:1,fontWeight:700,fontSize:15,padding:'11px 14px',border:'2px solid var(--ink)',borderRadius:16,background:fait?'var(--mint)':'#ffd9d1'}}>{fait?DIT_JUSTE[mot%DIT_JUSTE.length]:DIT_RATE[mot%DIT_RATE.length]}</p>
           </div>
           <p style={{fontSize:14.5,lineHeight:1.6,marginTop:12}}><Ital>{q.ex}</Ital></p>
@@ -7386,7 +7365,7 @@ function SerieJeu({liste}){
   if(i>=file.length) return(
     <div className="b" style={{background:rates.length?'var(--yellow)':'var(--mint)',textAlign:'center',padding:'1.75rem 1.25rem'}}>
       {!rates.length&&<Confettis/>}
-      <span style={{display:'inline-flex'}}><FemmeQuiEcrit humeur={rates.length?'neutre':'content'} taille={96}/></span>
+      <span style={{display:'inline-flex'}}><AvatarBerger humeur={rates.length?'neutre':'content'} taille={96}/></span>
       <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:42,lineHeight:1.1}}>{file.length-rates.length}/{file.length}</p>
       <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap',marginTop:14}}>
         {rates.length>0&&<button onClick={()=>relancer(rates.map(orig).filter(Boolean))} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>Refaire mes erreurs</button>}
@@ -7489,7 +7468,7 @@ function QuizDuJour2de({onBack,onTravailler,onFait,verrou}){
     <div>
       <div className="b" style={{background:'var(--yellow)',marginBottom:16}}>
         <div style={{display:'flex',gap:16,alignItems:'center',flexWrap:'wrap'}}>
-          <FemmeQuiEcrit taille={110}/>
+          <AvatarBerger taille={110}/>
           <div style={{flex:'1 1 230px',minWidth:0}}>
             <span className="kicker">{new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span>
             <h2 style={{fontSize:'clamp(32px,6vw,48px)',lineHeight:1,margin:'10px 0 8px'}}>Un jour, un quiz</h2>
@@ -7520,7 +7499,7 @@ function QuizDuJour2de({onBack,onTravailler,onFait,verrou}){
         {anim&&<AnimLivre jours={jours} auj={auj} serie={n} score={sc} sur={10} onDone={()=>setAnim(false)}/>}
         <div className="b pop" style={{background:er.length?'var(--yellow)':'var(--mint)',textAlign:'center',padding:'1.6rem 1.25rem',marginBottom:16,overflow:'visible'}}>
           {!er.length&&!anim&&<Confettis/>}
-          <span style={{display:'inline-flex'}}><FemmeQuiEcrit humeur={sc>=6?'content':'neutre'} taille={96}/></span>
+          <span style={{display:'inline-flex'}}><AvatarBerger humeur={sc>=6?'content':'neutre'} taille={96}/></span>
           <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:46,lineHeight:1.1}}>{sc}/{qs.length}</p>
           <p style={{fontSize:15,fontWeight:600,marginTop:4}}>{refait?"Cette partie ne change pas ta série.":n+" jour"+(n>1?'s':'')+" d'affilée · "+rang[1]}</p>
         </div>
