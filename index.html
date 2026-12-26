@@ -1508,7 +1508,7 @@ function ObjetModule({objet,onBack,startTab,startGame}){
 }
 
 function Ital({children}){
-  const parts=String(children==null?'':children).split(/(\*[^*]+\*)/);
+  const parts=String(children==null?'':children).replace(/« /g,'«\u00a0').replace(/ ([»?!:;])/g,'\u00a0$1').split(/(\*[^*]+\*)/);
   return <>{parts.map((p,k)=>(p.length>2&&p.startsWith('*')&&p.endsWith('*'))
     ?<em key={k}>{p.slice(1,-1)}</em>
     :<React.Fragment key={k}>{p}</React.Fragment>)}</>;
@@ -3976,8 +3976,8 @@ function MemoryFigures(){
   );
 }
 
-function ProcedesModule(){
-  const [tab,setTab]=useState('fiche');
+function ProcedesModule({seconde,depart}){
+  const [tab,setTab]=useState(depart||(seconde?'reperer':'fiche'));
   const familles=[...new Set(FIGURES.map(f=>f.fam))];
   const couleurs=['var(--yellow)','var(--sky)','var(--pink)','var(--mint)','var(--lilac)','#ffe1d6','#fff3c4'];
   return(
@@ -3988,8 +3988,10 @@ function ProcedesModule(){
         <p style={{fontSize:14.5,lineHeight:1.55,maxWidth:640}}>Repérer un procédé ne suffit jamais : demande-toi toujours <strong>pourquoi</strong> il est utilisé. Nomme-le, cite-le, puis explique son effet et son enjeu.</p>
       </div>
       <div style={s.tabbar}>
-        {[['fiche','La fiche'],['cartes','Cartes'],['memory','Memory'],['quiz','Reconnais la figure']].map(([k,l])=><button key={k} style={s.tab(tab===k)} onClick={()=>setTab(k)}>{l}</button>)}
+        {[...(seconde?[['reperer','Repérer dans les textes'],['analyser','Analyser']]:[]),['fiche','La fiche'],['cartes','Cartes'],['memory','Memory'],['quiz','Reconnais la figure']].map(([k,l])=><button key={k} style={s.tab(tab===k)} onClick={()=>setTab(k)}>{l}</button>)}
       </div>
+      {tab==='reperer'&&<SerieJeu key="r" liste={FIG_2DE}/>}
+      {tab==='analyser'&&<SerieJeu key="a" liste={ANALYSE_2DE}/>}
       {tab==='fiche'&&(
         <div>
           {PROC_CATEGORIES.map((cat,ci)=>(
@@ -4579,7 +4581,7 @@ function DosLivre({k,h,highlight}){
 const largeurLivre=k=>0.75+((graine(k)>>8)%6)*0.1;
 const hauteurLivre=(k,base)=>base*(0.82+((graine(k)>>12)%8)*0.035);
 
-function Etagere({jours,auj,nb=14,taille=1}){
+function Etagere({jours,auj,nb=14,taille=1,sur=5}){
   return(
     <div aria-label="Ton étagère : un livre par jour de révision" style={{display:'flex',alignItems:'flex-end',gap:2*taille,padding:`0 ${6*taille}px`,borderBottom:`${5*taille}px solid #7a4a22`,minHeight:64*taille}}>
       {Array.from({length:nb},(_,i)=>{
@@ -4587,7 +4589,7 @@ function Etagere({jours,auj,nb=14,taille=1}){
         const fait=jours[k]!==undefined;
         const hh=hauteurLivre(k,58*taille);
         return(
-          <div key={k} title={`${k}${fait?` · ${jours[k]}/5`:''}`} style={{flex:`0 0 ${15*taille*largeurLivre(k)}px`,display:'flex',alignItems:'flex-end'}}>
+          <div key={k} title={`${k}${fait?` · ${jours[k]}/${sur}`:''}`} style={{flex:`0 0 ${15*taille*largeurLivre(k)}px`,display:'flex',alignItems:'flex-end'}}>
             {fait?<DosLivre k={k} h={hh}/>:<div style={{width:'100%',height:hh*0.5,border:`1.5px dashed ${k===auj?'var(--ink)':'rgba(22,18,29,0.22)'}`,borderBottom:'none',borderRadius:'3px 3px 0 0'}}/>}
           </div>
         );
@@ -4596,24 +4598,24 @@ function Etagere({jours,auj,nb=14,taille=1}){
   );
 }
 
-function CarteRevisionAccueil({onOpen}){
-  const data=lireRevision();const jours=data.jours||{};const auj=cleJour();
+function CarteRevisionAccueil({onOpen,lire=lireRevision,titre='Révision du jour',accroche='5 questions, 2 minutes',jusque="jusqu'au bac",sur=5}){
+  const data=lire();const jours=data.jours||{};const auj=cleJour();
   const n=serieDe(jours,auj);const fait=jours[auj]!==undefined;const rang=rangDe(n);
   return(
     <button className="b span-6 full-m" onClick={onOpen} style={{background:'var(--yellow)',display:'flex',flexDirection:'column',gap:10}}>
-      <span className="kicker" style={{alignSelf:'flex-start'}}>Révision du jour</span>
-      <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:24,lineHeight:1.05}}>{fait?'Faite aujourd\'hui ✓':'5 questions, 2 minutes'}</span>
+      <span className="kicker" style={{alignSelf:'flex-start'}}>{titre}</span>
+      <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:24,lineHeight:1.05}}>{fait?'Terminé pour aujourd\'hui ✓':accroche}</span>
       <span style={{fontSize:13.5,fontWeight:600}}>{n} jour{n>1?'s':''} d'affilée · {rang[1]}</span>
-      <span style={{fontSize:12.5}}>{Object.keys(jours).length} livre{Object.keys(jours).length>1?'s':''} dans ta bibliothèque jusqu'au bac</span>
-      <Etagere jours={jours} auj={auj} nb={10} taille={0.8}/>
+      <span style={{fontSize:12.5}}>{Object.keys(jours).length} livre{Object.keys(jours).length>1?'s':''} dans ta bibliothèque {jusque}</span>
+      <Etagere jours={jours} auj={auj} nb={10} taille={0.8} sur={sur}/>
       <span style={{fontSize:13,marginTop:2}}>{fait?'Reviens demain pour ajouter un livre à ton étagère.':n>0?'Révise aujourd\'hui pour ne pas perdre ta série !':'Commence ta série aujourd\'hui →'}</span>
     </button>
   );
 }
 
-function BibliothequeBac({jours,auj}){
+function BibliothequeBac({jours,auj,fin:finTxt=DATE_ECRIT,titre="Ta bibliothèque jusqu'au bac",bout='Bac',sur=5,note}){
   const couleurs=['#6c4ce0','#ff7a59','#ffd23f','#9ee6b8','#ffb3d1','#8fc4ff','#d9ccff'];
-  const fin=new Date(DATE_ECRIT);
+  const fin=new Date(finTxt);
   const cles=Object.keys(jours).sort();
   const [ay,am]=(cles[0]&&cles[0]<auj?cles[0]:auj).split('-').map(Number);
   const mois=[];
@@ -4624,7 +4626,7 @@ function BibliothequeBac({jours,auj}){
   return(
     <div className="b" style={{background:'#fff8ec',marginBottom:16}}>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',gap:8,flexWrap:'wrap',marginBottom:12}}>
-        <span className="kicker">Ta bibliothèque jusqu'au bac</span>
+        <span className="kicker">{titre}</span>
         <span style={{fontSize:13,fontWeight:700}}>{nbLivres} livre{nbLivres>1?'s':''} · encore {restants} jour{restants>1?'s':''} pour la remplir</span>
       </div>
       <div style={{display:'flex',flexDirection:'column',gap:10}}>
@@ -4641,23 +4643,23 @@ function BibliothequeBac({jours,auj}){
                   const futur=k>auj;
                   const hh=hauteurLivre(k,58);
                   return(
-                    <div key={k} title={`${i+1} ${m.toLocaleDateString('fr-FR',{month:'long'})}${fait?` · ${jours[k]}/5`:''}`} style={{flex:`${largeurLivre(k)} 1 0`,minWidth:0,maxWidth:24,display:'flex',alignItems:'flex-end'}}>
+                    <div key={k} title={`${i+1} ${m.toLocaleDateString('fr-FR',{month:'long'})}${fait?` · ${jours[k]}/${sur}`:''}`} style={{flex:`${largeurLivre(k)} 1 0`,minWidth:0,maxWidth:24,display:'flex',alignItems:'flex-end'}}>
                       {fait?<DosLivre k={k} h={hh}/>:<div style={{width:'100%',height:hh*0.45,border:k===auj?'1.5px solid var(--ink)':`1px dashed ${futur?'rgba(22,18,29,0.18)':'rgba(22,18,29,0.35)'}`,borderBottom:'none',borderRadius:'2px 2px 0 0'}}/>}
                     </div>
                   );
                 })}
-                {y===fin.getFullYear()&&mo===fin.getMonth()&&<span title="Le bac de français" style={{fontSize:12,fontWeight:700,marginLeft:4,lineHeight:1}}>Bac</span>}
+                {y===fin.getFullYear()&&mo===fin.getMonth()&&<span style={{fontSize:12,fontWeight:700,marginLeft:4,lineHeight:1}}>{bout}</span>}
               </div>
             </div>
           );
         })}
       </div>
-      <p style={{fontSize:12,marginTop:10,color:'var(--muted)'}}>Un emplacement par jour jusqu'à l'écrit du bac ({LABEL_ECRIT}) : {total} livres possibles. Chaque révision du jour terminée en ajoute un.</p>
+      <p style={{fontSize:12,marginTop:10,color:'var(--muted)'}}>{note||<>Un emplacement par jour jusqu'à l'écrit du bac ({LABEL_ECRIT}) : {total} livres possibles. Chaque révision du jour terminée en ajoute un.</>}</p>
     </div>
   );
 }
 
-function AnimLivre({jours,auj,serie,score,onDone}){
+function AnimLivre({jours,auj,serie,score,sur=5,onDone}){
   const [sortie,setSortie]=useState(false);
   const fermer=()=>{if(sortie)return;setSortie(true);setTimeout(onDone,350);};
   useEffect(()=>{const t=setTimeout(fermer,4300);return()=>clearTimeout(t);},[]);
@@ -4690,14 +4692,14 @@ function AnimLivre({jours,auj,serie,score,onDone}){
       </div>
       <div style={{textAlign:'center',marginTop:28,animation:'popIn .5s 1.8s ease-out both'}}>
         <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:'clamp(28px,6vw,48px)',lineHeight:1.05}}>+1 livre dans ta bibliothèque !</p>
-        <p style={{fontSize:'clamp(15px,2.4vw,19px)',fontWeight:700,marginTop:10}}>{score}/5 aujourd'hui · {serie} jour{serie>1?'s':''} d'affilée</p>
+        <p style={{fontSize:'clamp(15px,2.4vw,19px)',fontWeight:700,marginTop:10}}>{score}/{sur} aujourd'hui · {serie} jour{serie>1?'s':''} d'affilée</p>
       </div>
       <p style={{position:'absolute',bottom:18,fontSize:12.5,opacity:0.6,animation:'popIn .4s 2.4s both'}}>Touche l'écran pour continuer</p>
     </div>
   );
 }
 
-function RevisionDuJour({onBack}){
+function RevisionDuJour({onBack,onFait,verrou}){
   const auj=cleJour();
   const [data,setData]=useState(lireRevision);
   const jours=data.jours||{};
@@ -4719,7 +4721,7 @@ function RevisionDuJour({onBack}){
     if(!dejaFait&&!bonus){
       const nouvJours={...jours,[auj]:sc};
       const nd={...data,jours:nouvJours,meilleure:Math.max(data.meilleure||0,serieDe(nouvJours,auj))};
-      setData(nd);ecrireRevision(nd);setAnim(true);
+      setData(nd);ecrireRevision(nd);setAnim(true);onFait&&onFait();
     }
     setPhase('fini');
   };
@@ -4743,12 +4745,14 @@ function RevisionDuJour({onBack}){
 
   if(phase==='intro') return(
     <div>
-      {entete}{biblio}
+      {entete}{!verrou&&biblio}
       <div className="b" style={{background:'var(--surface)',textAlign:'center',padding:'2rem 1.25rem'}}>
         <p style={{fontSize:15,lineHeight:1.6,maxWidth:520,margin:'0 auto'}}>Chaque jour, 5 nouvelles questions : l'œuvre, une figure de style, la grammaire, « qui parle ? » et la méthode. Termine-les pour ajouter un livre à ton étagère et débloquer la citation du jour.</p>
+        {verrou&&<p style={{fontSize:15,fontWeight:700,marginTop:10}}>Termine la révision du jour pour ouvrir le reste de l'application.</p>}
         <div style={{display:'flex',gap:6,justifyContent:'center',flexWrap:'wrap',margin:'14px 0'}}>{qs.map((x,k)=><span key={k} className="chip">{CATS_REV[x.cat][1]}</span>)}</div>
         <button onClick={()=>setPhase('jeu')} style={{...s.btn,padding:'12px 26px',fontSize:15,background:'var(--ink)',color:'#fff'}}>C'est parti →</button>
       </div>
+      {verrou&&<div style={{marginTop:16}}>{biblio}</div>}
     </div>
   );
 
@@ -5461,7 +5465,7 @@ const COMM_PROCEDE=[
   {cit:"Je vois mon crime en l'une, en l'autre mon excuse",src:"Corneille, *Médée*",
    o:["Un chiasme","Une anaphore","Une antithèse seule","Une litote"],r:0,
    ex:"Chiasme : crime / l'une puis l'autre / excuse. La construction en croix enferme Jason entre les deux femmes."},
-  {cit:"Ils vont le caresser, bien qu'ils crèvent de rage",src:"Du Bellay, *Les Regrets*",
+  {cit:"Ils le vont caresser, bien qu'ils crèvent de rage",src:"Du Bellay, *Les Regrets*",
    o:["Une subordonnée de concession","Une subordonnée de cause","Une subordonnée de conséquence","Une subordonnée de but"],r:0,
    ex:"« bien que » exprime la concession : ils agissent à l'inverse de ce qu'ils éprouvent. C'est là que se loge l'hypocrisie."},
   {cit:"Pauvres gens misérables, peuples insensés, nations opiniâtres",src:"La Boétie, *Discours de la servitude volontaire*",
@@ -5578,7 +5582,19 @@ const SYNT_NOYAU=[
    aide:"Phrase courte et nette : un groupe nominal sujet, le verbe être, un attribut."},
   {mots:["Je","vous","perds,","mes","enfants"],sujet:[0],verbe:[2],
    src:"Corneille, *Médée*",
-   aide:"« mes enfants » n'est ni sujet ni COD : c'est une apostrophe, *Médée* les interpelle."},
+   aide:"« mes enfants » n'est ni sujet ni COD : c'est une apostrophe, Médée les interpelle."},
+  {mots:["Jason","me","répudie"],sujet:[0],verbe:[2],
+   src:"Corneille, *Médée*",
+   aide:"« me » est un COD, placé entre le sujet et le verbe."},
+  {mots:["Votre","pays","vous","hait"],sujet:[0,1],verbe:[3],
+   src:"Corneille, *Médée*",
+   aide:"« vous » est un COD : c'est le pays qui hait."},
+  {mots:["À","Corinthe","règne","le","roi","Créon"],sujet:[3,4,5],verbe:[2],
+   src:"d'après Corneille, *Médée*",
+   aide:"Le sujet est placé après le verbe. « À Corinthe » est un complément de lieu."},
+  {mots:["Devant","le","roi,","les","courtisans","se","prennent","à","rire"],sujet:[3,4],verbe:[6],
+   src:"d'après Du Bellay, *Les Regrets*",
+   aide:"« Devant le roi » est un complément. Ce sont les courtisans qui rient."},
   ];
 
 /* 2. Remettre le vers en ordre canonique (sujet – verbe – complément) */
@@ -5615,12 +5631,12 @@ const SYNT_RELIER=[
       "Ils crèvent de rage ; ils vont le caresser."],
    r:0,
    ex:"« bien que » est une conjonction de subordination qui exprime la concession : ils font une chose alors qu'ils éprouvent le contraire. C'est exactement ce que Du Bellay écrit, et c'est là que se loge l'hypocrisie."},
-  {p1:"Jason regrette *Médée*.",p2:"Jason adore Créuse.",
+  {p1:"Jason regrette Médée.",p2:"Jason adore Créuse.",
    but:"Mettre les deux sur le même plan, par coordination",
-   o:["Je regrette *Médée*, et j'adore Créuse.",
-      "Bien que je regrette *Médée*, j'adore Créuse.",
-      "Je regrette *Médée* parce que j'adore Créuse.",
-      "Regrettant *Médée*, j'adore Créuse."],
+   o:["Je regrette Médée, et j'adore Créuse.",
+      "Bien que je regrette Médée, j'adore Créuse.",
+      "Je regrette Médée parce que j'adore Créuse.",
+      "Regrettant Médée, j'adore Créuse."],
    r:0,
    ex:"La coordination par « et » met les deux sentiments à égalité, sans en subordonner un à l'autre : c'est précisément le dilemme, et aucune des deux propositions ne l'emporte."},
   {p1:"Le maître se moque.",p2:"Les courtisans feront le pareil.",
@@ -5631,12 +5647,12 @@ const SYNT_RELIER=[
       "Quand bien même leur maître se moquerait, ils feraient le pareil."],
    r:0,
    ex:"« si » + présent dans la subordonnée, futur dans la principale : la condition est présentée comme probable. Du Bellay enchaîne trois « si » pour montrer l'automatisme des courtisans."},
-  {p1:"*Médée* a un courage inflexible.",p2:"*Médée* aime ses enfants.",
+  {p1:"Médée a un courage inflexible.",p2:"Médée aime ses enfants.",
    but:"Subordonner par une relative",
-   o:["*Médée*, qui aime ses enfants, a un courage inflexible.",
-      "*Médée* aime ses enfants : elle a un courage inflexible.",
-      "*Médée* a un courage inflexible et aime ses enfants.",
-      "Puisque *Médée* aime ses enfants, elle a un courage inflexible."],
+   o:["Médée, qui aime ses enfants, a un courage inflexible.",
+      "Médée aime ses enfants : elle a un courage inflexible.",
+      "Médée a un courage inflexible et aime ses enfants.",
+      "Puisque Médée aime ses enfants, elle a un courage inflexible."],
    r:0,
    ex:"La relative « qui aime ses enfants » enchâsse une information dans la phrase sans la mettre au premier plan. C'est ce qui permet à Médée de dire de Jason : « Il aime ses enfants, ce courage inflexible : son faible est découvert. »"},
   {p1:"Jason souffre en amant.",p2:"Jason souffre en père.",
@@ -5647,6 +5663,30 @@ const SYNT_RELIER=[
       "Il souffre en amant, et aussi en père."],
    r:0,
    ex:"« Il faut que » impose le subjonctif dans la complétive : « qu'il souffre ». Le mode traduit la volonté de Médée, pas un fait constaté."},
+  {p1:"Médée a aidé Jason.",p2:"Jason l'abandonne.",
+   but:"Exprimer une opposition, par une subordonnée",
+   o:["Bien que Médée l'ait aidé, Jason l'abandonne.",
+      "Comme Médée l'a aidé, Jason l'abandonne.",
+      "Médée a aidé Jason et il l'abandonne.",
+      "Médée a aidé Jason, donc il l'abandonne."],
+   r:0,
+   ex:"« bien que » exprime l'opposition et demande le subjonctif : « ait aidé »."},
+  {p1:"Le roi rit.",p2:"Les courtisans rient aussi.",
+   but:"Exprimer le temps, par une subordonnée",
+   o:["Quand le roi rit, les courtisans rient aussi.",
+      "Le roi rit, mais les courtisans rient aussi.",
+      "Pour que le roi rie, les courtisans rient aussi.",
+      "Bien que le roi rie, les courtisans rient aussi."],
+   r:0,
+   ex:"« quand » introduit une subordonnée de temps. « pour que » dirait le but, « bien que » l'opposition."},
+  {p1:"Marot écrit un blason.",p2:"Ce blason fait l'éloge d'un détail du corps.",
+   but:"Éviter la répétition, par une relative",
+   o:["Marot écrit un blason qui fait l'éloge d'un détail du corps.",
+      "Marot écrit un blason que fait l'éloge d'un détail du corps.",
+      "Marot écrit un blason et ce blason fait l'éloge d'un détail du corps.",
+      "Marot écrit un blason, car il fait l'éloge d'un détail du corps."],
+   r:0,
+   ex:"« qui » remplace « ce blason » et devient sujet de « fait »."},
 ];
 
 /* 4. Le bon mot de liaison */
@@ -5666,9 +5706,27 @@ const SYNT_LIAISON=[
   {phrase:"Les courtisans acceptent tout ___ obtenir les faveurs des puissants",o:["pour","car","mais","donc"],r:0,
    src:"Du Bellay, *Les Regrets*",
    ex:"« pour » + infinitif exprime le but. « car » et « donc » diraient la cause et la conséquence, ce qui renverserait le sens."},
-  {phrase:"*Médée* a tout donné à Jason ; ___, il la répudie",o:["pourtant","ainsi","donc","car"],r:0,
+  {phrase:"Médée a tout donné à Jason ; ___, il la répudie",o:["pourtant","ainsi","donc","car"],r:0,
    src:"Corneille, *Médée*",
    ex:"« pourtant » marque l'opposition entre ce qu'elle a fait et ce qu'elle reçoit. C'est le ressort de toute la pièce."},
+  {phrase:"La vengeance ___ Médée rêve est terrible",o:["dont","que","qui","où"],r:0,
+   src:"à propos de *Médée*",
+   ex:"On rêve de quelque chose : « dont » remplace un complément introduit par « de »."},
+  {phrase:"Corinthe est la ville ___ Médée et Jason ont trouvé refuge",o:["où","que","dont","qui"],r:0,
+   src:"à propos de *Médée*",
+   ex:"« où » remplace un complément de lieu : ils ont trouvé refuge dans cette ville."},
+  {phrase:"Le roi ___ les courtisans imitent rit de bon cœur",o:["que","qui","dont","où"],r:0,
+   src:"à propos des *Regrets*",
+   ex:"« que » est COD de « imitent » : les courtisans imitent le roi."},
+  {phrase:"Médée est magicienne : elle a ___ les moyens de se venger seule",o:["donc","car","or","ni"],r:0,
+   src:"à propos de *Médée*",
+   ex:"« donc » introduit la conséquence."},
+  {phrase:"___ le blason fait l'éloge du corps, le contre-blason le blâme",o:["Alors que","Parce que","Pour que","Dès que"],r:0,
+   src:"à propos de Marot",
+   ex:"« alors que » marque l'opposition entre les deux genres."},
+  {phrase:"Créon bannit Médée ___ il craint sa colère",o:["parce qu'","bien qu'","pour qu'","afin qu'"],r:0,
+   src:"à propos de *Médée*",
+   ex:"« parce que » donne la cause, avec l'indicatif « craint ». Les trois autres demandent le subjonctif."},
   ];
 
 /* 5. Ponctuer */
@@ -5684,7 +5742,7 @@ const SYNT_PONCTUER=[
   {src:"Corneille, *Médée*",
    segments:["Il aime ses enfants","ce courage inflexible","Son faible est découvert","par eux il est sensible"],
    signes:[",",":",";","."],
-   note:"Les deux-points annoncent la conclusion que *Médée* tire de son observation ; le point-virgule relie deux propositions de même rang. Toute sa stratégie tient dans cette ponctuation."},
+   note:"Les deux-points annoncent la conclusion que Médée tire de son observation ; le point-virgule relie deux propositions de même rang. Toute sa stratégie tient dans cette ponctuation."},
   ];
 
 /* 6. Imiter une phrase */
@@ -5722,6 +5780,11 @@ const OUTILS=[
   {id:'citations',titre:'Citations',desc:'Fiches, texte à trou et restitution de mémoire',bg:'var(--pink)'},
 ];
 
+/* Dans l'application installée, le quiz du jour s'ouvre en premier et débloque
+   le reste. Sur le site, tout reste ouvert. */
+const EN_APPLI=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+function faitAujourdhui(lire){const j=lire().jours||{};return j[cleJour()]!==undefined;}
+
 function Beckett({compact}){
   if(compact) return(
     <figure style={{display:'flex',gap:10,alignItems:'baseline',flexWrap:'wrap',padding:'10px 16px',marginBottom:'1.5rem',background:'var(--mint)',border:'2px solid var(--ink)',borderRadius:999,boxShadow:'2px 2px 0 var(--ink)'}}>
@@ -5741,13 +5804,14 @@ function Beckett({compact}){
 }
 
 function AppPremiere({onRetour}){
-  const [view,setView]=useState('home');
+  const [verrou,setVerrou]=useState(()=>EN_APPLI&&!faitAujourdhui(lireRevision));
+  const [view,setView]=useState(verrou?'revision':'home');
   const [cur,setCur]=useState(null);
   const [startTab,setStartTab]=useState('cours');
   const [startGame,setStartGame]=useState(null);
   const [elsTab,setElsTab]=useState('el');
   const openEls=t=>{setElsTab(t||'el');setView('els');window.scrollTo(0,0);};
-  const home=()=>{setView('home');setCur(null);window.scrollTo(0,0);};
+  const home=()=>{if(verrou)return;setView('home');setCur(null);window.scrollTo(0,0);};
   const go=v=>{setView(v);window.scrollTo(0,0);};
   const openObjet=(o,tab,game)=>{setCur(o);setStartTab(tab||'cours');setStartGame(game||null);setView('objet');window.scrollTo(0,0);};
   const stop=f=>e=>{e.stopPropagation();f();};
@@ -5761,7 +5825,7 @@ function AppPremiere({onRetour}){
           <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:16}}>Vers le bac</span>
         </button>
         <span style={{display:'flex',alignItems:'center',gap:10}}>
-          {view==='home'
+          {view==='home'||verrou
             ?<span className="masque-tel" style={{fontSize:12.5,color:'var(--muted)',fontWeight:500}}>Mme Berger · 1ères G</span>
             :<button onClick={home} style={{...s.btn,fontSize:12}}>← Accueil</button>}
           <button onClick={onRetour} title="Revenir au choix de la classe" style={{...s.btn,fontSize:12}}>⇄ Classe</button>
@@ -5848,7 +5912,7 @@ function AppPremiere({onRetour}){
       {view==='citations'&&<CitationsModule/>}
       {view==='entretien'&&<Entretien/>}
       {view==='methode'&&<Methode/>}
-      {view==='revision'&&<RevisionDuJour onBack={home}/>}
+      {view==='revision'&&<RevisionDuJour onBack={home} verrou={verrou} onFait={()=>setVerrou(false)}/>}
       {view==='procedes'&&<ProcedesModule/>}
       {view==='grammaire'&&<Grammaire/>}
       <a href="mailto:eleo.berger@gmail.com?subject=Question%20-%20Révision%20oral%20bac%20français"
@@ -6167,8 +6231,8 @@ const EXOS_SYNT=[
    desc:"Écrire sa propre phrase sur le modèle d'un vers."},
 ];
 
-function SyntaxeModule(){
-  const [exo,setExo]=useState(null);
+function SyntaxeModule({depart}){
+  const [exo,setExo]=useState(depart||null);
   const fin=()=>setExo(null);
   if(exo==='noyau') return <ExoNoyau onQuitter={fin}/>;
   if(exo==='ordre') return <ExoOrdre onQuitter={fin}/>;
@@ -6405,6 +6469,10 @@ const VOCAB_2DE={
     {t:"Périphrase",d:"Désigner une chose par une expression au lieu de son nom.",ex:"« ces vieux singes de cour » pour les courtisans."},
     {t:"La Pléiade",d:"Groupe de poètes du XVIe siècle, autour de Ronsard et Du Bellay, qui veut enrichir et illustrer la langue française.",ex:"Du Bellay publie en 1549 *Défense et illustration de la langue française*."},
     {t:"Pétrarquisme",d:"L'imitation de Pétrarque et de son sonnet amoureux, modèle dominant de la poésie du XVIe siècle.",ex:"Du Bellay en détourne la forme vers la satire et la nostalgie du pays natal."},
+    {t:"Contrefaire",texte:true,d:"Imiter quelqu'un, parfois pour se moquer.",ex:"« Sinon en leur marcher les princes contrefaire » : les courtisans copient la démarche des princes."},
+    {t:"Appareil",texte:true,d:"Au XVIe siècle, tenue de cérémonie, faite pour être vue.",ex:"« Et se vêtir, comme eux, d'un pompeux appareil. »"},
+    {t:"Complaire",texte:true,d:"Chercher à plaire à quelqu'un en allant dans son sens.",ex:"« Plutôt auront-ils vu, afin de lui complaire, / La lune en plein midi, à minuit le soleil. »"},
+    {t:"Caresser",texte:true,d:"Au XVIe siècle, flatter quelqu'un, lui faire de grandes démonstrations d'amitié.",ex:"« Ils le vont caresser, bien qu'ils crèvent de rage. »"},
     {t:"Courtisan",d:"Celui qui vit à la cour et cherche les faveurs du prince. Le personnage entre dans les lettres au XVIe siècle, quand les rois centralisent la cour.",ex:"La Boétie en fait un « tyranneau », Du Bellay un « vieux singe de cour »."},
   ],
   theatre2:[
@@ -6428,6 +6496,12 @@ const VOCAB_2DE={
     {t:"Registre pathétique",d:"Celui qui cherche à émouvoir, à faire éprouver au spectateur la souffrance d'un personnage. Le tragique écrase, le pathétique attendrit."},
     {t:"Confident",d:"Personnage secondaire à qui le héros se confie, et qui permet au spectateur d'entendre ses pensées sans monologue.",ex:"Nérine pour Médée, Pollux pour Jason."},
     {t:"Récit",d:"Au théâtre, la narration par un personnage d'un événement qu'on ne peut pas montrer sur scène.",ex:"Conséquence directe de la règle de bienséance."},
+    {t:"Répudier",texte:true,d:"Renvoyer son épouse et rompre le mariage.",ex:"« Jason me répudie ! et qui l'aurait pu croire ? »"},
+    {t:"Hyménée",texte:true,d:"Le mariage, dans la langue de la tragédie.",ex:"« Souverains protecteurs des lois de l'hyménée »"},
+    {t:"Forfait",texte:true,d:"Un crime très grave.",ex:"« M'ose-t-il bien quitter après tant de forfaits ? »"},
+    {t:"Revers",texte:true,d:"Un changement brutal de situation, qui tourne mal.",ex:"« Dans un si grand revers que vous reste-t-il ? »"},
+    {t:"Foi",texte:true,d:"La fidélité à la parole donnée.",ex:"« Votre pays vous hait, votre époux est sans foi »"},
+    {t:"Bannir",texte:true,d:"Chasser quelqu'un d'un pays, avec interdiction d'y revenir.",ex:"Créon bannit Médée de Corinthe."},
     {t:"Mythe",d:"Récit traditionnel que chaque époque réinterprète à sa façon.",ex:"Médée traverse les siècles, d'Euripide à Sénèque, de Corneille à Pasolini."},
   ],
 };
@@ -6988,7 +7062,7 @@ function InstallerAppli(){
     window.addEventListener('appinstalled',installe);
     return()=>{window.removeEventListener('installable',pret);window.removeEventListener('appinstalled',installe);};
   },[]);
-  const ouverteEnAppli=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  const ouverteEnAppli=EN_APPLI;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(ouverteEnAppli)return null;
   if(fait)return <p role="status" style={{marginTop:'2.2rem',fontSize:14,fontWeight:600}}>C'est installé : cherche l'icône « Français » parmi tes applications.</p>;
@@ -7039,19 +7113,481 @@ function ChoixNiveau({onChoisir}){
   );
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   UN JOUR, UN QUIZ (secondes)
+   Dix questions par jour, les mêmes pour toute la classe : deux de syntaxe,
+   deux de repérage, deux d'analyse, deux d'orthographe, deux de vocabulaire.
+   Les questions tournent : aucune ne revient avant que sa liste soit épuisée.
+   À la fin, chaque erreur renvoie à l'exercice qui permet de la travailler.
+
+   Une question : {q, cit?, src?, proc?, ex} et
+     - à choix : o (réponses), la bonne est toujours la première ;
+     - à toucher : mots (le texte découpé) et cible (les positions justes).
+   ══════════════════════════════════════════════════════════════════════════ */
+const MAROT="Marot, « Blason du beau tétin »",BELLAY="Du Bellay, *Les Regrets*",CORN="Corneille, *Médée*";
+
+const FIG_2DE=[
+  {cit:"Tetin refait, plus blanc qu'un œuf",src:MAROT,o:["Une comparaison","Une métaphore","Une personnification","Une litote"],ex:"L'outil de comparaison est « plus… que ». Sans outil, ce serait une métaphore."},
+  {cit:"Tetin de satin blanc tout neuf",src:MAROT,o:["Une métaphore","Une comparaison","Une antithèse","Une litote"],ex:"Le tétin est dit « de satin » sans outil de comparaison : c'est une métaphore."},
+  {cit:"Tetin qui fais honte à la rose",src:MAROT,o:["Une personnification","Une comparaison","Un chiasme","Un euphémisme"],ex:"La rose éprouve de la honte, un sentiment humain : elle est personnifiée."},
+  {cit:"Tetin qui n'as rien que la peau",src:"Marot, « Blason du laid tétin »",o:["Une hyperbole","Une litote","Un chiasme","Une métonymie"],ex:"Le poète exagère la maigreur pour faire rire : c'est une hyperbole."},
+  {cit:"La lune en plein midi, à minuit le soleil",src:BELLAY,o:["Un chiasme","Un parallélisme","Une anaphore","Une litote"],ex:"Lune / midi, puis minuit / soleil : l'ordre s'inverse, c'est un chiasme. Dans un parallélisme, l'ordre serait le même."},
+  {cit:"Ces vieux singes de cour",src:BELLAY,o:["Une périphrase","Une comparaison","Une litote","Une anaphore"],ex:"Le poète désigne les courtisans sans employer leur nom : c'est une périphrase."},
+  {cit:"bien qu'ils crèvent de rage",src:BELLAY,o:["Une hyperbole","Un euphémisme","Une litote","Une comparaison"],ex:"« Crever de rage » exagère la colère : c'est une hyperbole."},
+  {cit:"Je regrette Médée, et j'adore Créuse",src:CORN,o:["Un parallélisme","Un chiasme","Une litote","Une métonymie"],ex:"Je + verbe + nom, deux fois dans le même ordre : c'est un parallélisme."},
+  {cit:"Je vois mon crime en l'une, en l'autre mon excuse",src:CORN,o:["Un chiasme","Un parallélisme","Une anaphore","Une périphrase"],ex:"Crime / l'une, puis l'autre / excuse : l'ordre s'inverse, c'est un chiasme."},
+  {cit:"Jason me répudie ! et qui l'aurait pu croire ?",src:CORN,o:["Une question rhétorique","Une périphrase","Un chiasme","Une litote"],ex:"Médée n'attend pas de réponse. Elle est seule en scène et dit sa stupeur."},
+  {cit:"Et la terre, et la mer, et l'enfer, et les cieux",src:CORN,o:["Une énumération","Un oxymore","Une litote","Une comparaison"],ex:"Quatre noms se suivent, reliés par « et » : c'est une énumération."},
+  {cit:"Me peut-il bien quitter après tant de bienfaits ? / M'ose-t-il bien quitter après tant de forfaits ?",src:CORN,o:["Un parallélisme","Un chiasme","Une périphrase","Un euphémisme"],ex:"Les deux vers ont la même construction : c'est un parallélisme."},
+  {cit:"Souverains protecteurs des lois de l'hyménée",src:CORN,o:["Une périphrase","Un chiasme","Une antithèse","Une litote"],ex:"Médée s'adresse aux dieux du mariage sans les nommer : c'est une périphrase."},
+  {cit:"S'il a manqué d'amour, manque-t-il de mémoire ?",src:CORN,o:["Une question rhétorique","Une comparaison","Un oxymore","Une gradation"],ex:"La question accuse Jason et n'attend pas de réponse."},
+  {q:"Touche les deux mots qui s'opposent et qui riment.",mots:["Me","peut-il","bien","quitter","après","tant","de","bienfaits ?","M'ose-t-il","bien","quitter","après","tant","de","forfaits ?"],cible:[7,14],src:CORN,ex:"« Bienfaits » et « forfaits » (des crimes) s'opposent à la rime : c'est une antithèse."},
+  {q:"Touche le mot répété devant chaque nom de l'énumération.",mots:["Et","la","terre,","et","la","mer,","et","l'enfer,","et","les","cieux"],cible:[0,3,6,8],src:CORN,ex:"La répétition de « et » allonge l'énumération : la liste paraît sans fin."},
+  {q:"Touche le mot qui fait la métaphore animale.",mots:["Ces","vieux","singes","de","cour,","qui","ne","savent","rien","faire"],cible:[2],src:BELLAY,ex:"Les courtisans sont assimilés à des singes, sans outil de comparaison."},
+  {q:"Touche les deux mots qui forment l'outil de comparaison.",mots:["Tetin","refait,","plus","blanc","qu'un","œuf"],cible:[2,4],src:MAROT,ex:"« Plus… que » introduit la comparaison entre le tétin et l'œuf."},
+  {q:"Touche les deux moments placés au centre du chiasme.",mots:["La","lune","en","plein","midi,","à","minuit","le","soleil"],cible:[4,6],src:BELLAY,ex:"Lune / midi / minuit / soleil : les deux heures sont au centre, les deux astres aux extrémités."},
+];
+
+const EFFET="Quel est l'effet produit ?";
+const ANALYSE_2DE=[
+  {cit:"Ces vieux singes de cour",proc:"périphrase et métaphore animale",src:BELLAY,o:["Elle rabaisse les courtisans : ils ne savent qu'imiter, comme des singes.","Elle montre l'affection du poète pour les animaux de la cour.","Elle situe la scène dans la ménagerie d'un prince.","Elle rend hommage à l'expérience des plus vieux courtisans."],ex:"Le singe est l'animal qui imite. La métaphore ridiculise des gens qui copient leur maître."},
+  {cit:"Tetin refait, plus blanc qu'un œuf, / Tetin de satin blanc tout neuf",proc:"anaphore de « Tetin »",src:MAROT,o:["Elle donne au poème l'allure d'une litanie, comme une prière adressée au corps.","Elle montre que le poète manque de mots pour décrire ce qu'il voit.","Elle ralentit le récit pour préparer un coup de théâtre.","Elle crée un contraste entre deux parties du corps."],ex:"Le mot revient en tête de vers, comme un nom qu'on invoque : l'éloge devient une célébration."},
+  {cit:"Tetin qui fais honte à la rose",proc:"personnification de la rose",src:MAROT,o:["Elle place le tétin au-dessus de la fleur, modèle habituel de la beauté.","Elle montre que la rose est fanée et que le temps passe.","Elle annonce la critique du corps qui va suivre.","Elle rappelle que le poète préfère les fleurs aux femmes."],ex:"La rose sert d'ordinaire à célébrer la beauté. Ici, elle est battue."},
+  {cit:"La lune en plein midi, à minuit le soleil",proc:"chiasme",src:BELLAY,o:["Il montre un monde à l'envers, où les courtisans mentent pour plaire.","Il décrit une éclipse que le poète a observée à Rome.","Il donne un rythme calme qui adoucit le portrait.","Il montre que les courtisans veillent toute la nuit."],ex:"L'ordre des mots se renverse comme la réalité : pour plaire au maître, on affirme l'impossible."},
+  {cit:"Ils le vont caresser, bien qu'ils crèvent de rage",proc:"opposition entre le geste et le sentiment",src:BELLAY,o:["Elle fait apparaître l'hypocrisie : leurs gestes contredisent ce qu'ils ressentent.","Elle montre leur courage face à un rival plus puissant.","Elle prouve que leur colère finit toujours par passer.","Elle excuse les courtisans, victimes de la dureté du maître."],ex:"« Caresser » veut dire flatter. La subordonnée en « bien que » révèle la rage cachée derrière."},
+  {cit:"Ils se prennent à rire, et ne savent pourquoi.",proc:"chute du sonnet",src:BELLAY,o:["Elle réduit les courtisans à des pantins, qui rient parce que le roi rit.","Elle termine le poème sur un moment de joie partagée.","Elle montre que le roi fait des plaisanteries trop difficiles.","Elle adoucit la satire et rend les courtisans sympathiques."],ex:"Le dernier vers porte la pointe : ils rient sans raison, par pure imitation."},
+  {cit:"Si leur maître se moque, ils feront le pareil",proc:"« si » + présent, puis futur",src:BELLAY,o:["Il rend l'imitation automatique : le maître agit, les courtisans suivent.","Il exprime un doute sur l'obéissance des courtisans.","Il présente un rêve que le poète aimerait voir se réaliser.","Il donne aux courtisans un ordre auquel ils résistent."],ex:"Le futur présente la suite comme certaine. Les courtisans réagissent comme des machines."},
+  {cit:"Seigneur, je ne saurais regarder d'un bon œil",proc:"première personne",src:BELLAY,o:["Elle engage le poète, qui donne son jugement dès le premier vers.","Elle montre que le poète a une mauvaise vue.","Elle cache l'avis du poète derrière celui du Seigneur.","Elle annonce un poème d'amour adressé à un prince."],ex:"Le « je » assume la critique : la satire commence tout de suite."},
+  {cit:"Jason me répudie ! et qui l'aurait pu croire ?",proc:"exclamation, puis question rhétorique",src:CORN,o:["Elles font entendre le choc de Médée, qui n'arrive pas à y croire.","Elles montrent que Médée se moque gaiement de Jason.","Elles servent à demander un renseignement au public.","Elles prouvent que Médée avait tout prévu."],ex:"La ponctuation coupe le vers et fait entendre l'émotion."},
+  {cit:"Me peut-il bien quitter après tant de bienfaits ? / M'ose-t-il bien quitter après tant de forfaits ?",proc:"parallélisme",src:CORN,o:["Il réunit ce que Médée a donné et les crimes qu'elle a commis pour Jason.","Il montre que Médée a oublié ce qu'elle a fait.","Il met Jason et Créon sur un pied d'égalité.","Il annonce que Médée va pardonner à Jason."],ex:"Les deux vers se répondent : les bienfaits de Médée étaient aussi des forfaits."},
+  {cit:"Moi, / Moi, dis-je, et c'est assez.",proc:"répétition de « moi »",src:CORN,o:["Elle affirme la puissance de Médée, qui n'a besoin de personne.","Elle montre que Médée hésite et cherche ses mots.","Elle traduit sa honte d'avoir été abandonnée.","Elle prouve qu'elle attend le secours de Jason."],ex:"Nérine lui demande ce qui lui reste. Médée répond par elle-même, deux fois."},
+  {cit:"Et la terre, et la mer, et l'enfer, et les cieux",proc:"énumération",src:CORN,o:["Elle donne à Médée un pouvoir immense, à l'échelle du monde.","Elle dresse la liste des lieux que Médée a visités.","Elle montre que Médée a peur de ce qui l'entoure.","Elle ralentit la scène pour décrire le décor."],ex:"Médée dit rassembler en elle toutes ces forces : la magicienne se place au-dessus des humains."},
+  {cit:"Je regrette Médée, et j'adore Créuse",proc:"parallélisme",src:CORN,o:["Il met les deux sentiments sur le même plan et montre un Jason partagé.","Il prouve que Jason n'aime ni l'une ni l'autre.","Il montre que Jason a choisi sans hésiter.","Il présente les deux femmes comme des amies."],ex:"La même construction sert pour les deux femmes : le vers est partagé en deux, comme Jason."},
+  {cit:"De l'amour aussitôt je passe à la colère",proc:"antithèse et adverbe « aussitôt »",src:CORN,o:["Ils rendent le basculement brutal : un sentiment chasse l'autre.","Ils montrent que Médée met longtemps à se décider.","Ils prouvent que Médée n'a jamais aimé personne.","Ils font sourire le spectateur au milieu du drame."],ex:"L'amour ouvre le vers, la colère le ferme, et « aussitôt » ne laisse aucun délai."},
+].map(x=>({...x,q:EFFET}));
+
+const ORTHO_2DE=[
+  {id:'verbe',titre:"L'accord du verbe",bg:'var(--t-ciel)',desc:"Trouver le vrai sujet, même quand il est loin ou après le verbe.",
+   rappel:["Cherche le sujet en demandant « qui est-ce qui… ? » avant le verbe.","Le sujet peut être placé après le verbe : « À la cour vivent de vieux singes. »","Avec « qui », le verbe s'accorde avec le mot que « qui » remplace : « c'est moi qui ai », « c'est toi qui fais »."],
+   q:[
+    {q:"Le roi, que les courtisans ___, rit de bon cœur.",o:["imitent","imite","imites","imitez"],ex:"Qui est-ce qui imite ? Les courtisans : pluriel. « Que » remplace le roi, il est COD."},
+    {q:"À la cour ___ de vieux singes.",o:["vivent","vit","vive","vis"],ex:"Le sujet « de vieux singes » est placé après le verbe."},
+    {q:"Médée voit ses enfants : elle les ___.",o:["appelle","appellent","appelles","appèle"],ex:"Le sujet est « elle ». « Les » est un COD placé devant le verbe, il ne commande pas l'accord."},
+    {q:"C'est toi qui ___ honte à la rose.",o:["fais","fait","font","faits"],ex:"« Qui » remplace « toi » : deuxième personne. Marot écrit « Tetin qui fais honte à la rose »."},
+    {q:"« C'est moi qui ___ trahi mon père », dit Médée.",o:["ai","a","est","es"],ex:"« Qui » remplace « moi » : première personne, « j'ai trahi »."},
+    {q:"Chacun des courtisans ___ à plaire.",o:["cherche","cherchent","cherches","chercher"],ex:"Le sujet est « chacun », toujours au singulier."},
+    {q:"Jason et Créuse ___ se marier.",o:["vont","va","vons","vas"],ex:"Deux sujets reliés par « et » : le verbe est au pluriel."},
+    {q:"Dans un sonnet se ___ deux quatrains et deux tercets.",o:["suivent","suit","suis","suives"],ex:"Le sujet est après le verbe : « deux quatrains et deux tercets »."},
+   ]},
+  {id:'participe',titre:"Le participe passé",bg:'var(--t-rose)',desc:"Seul, avec « être », avec « avoir ».",
+   rappel:["Seul ou avec « être », il s'accorde comme un adjectif : « Médée est abandonnée. »","Avec « avoir », il ne s'accorde jamais avec le sujet : « Elle a aidé Jason. »","Avec « avoir », il s'accorde avec le COD si celui-ci est placé avant : « les dieux qu'elle a invoqués »."],
+   q:[
+    {q:"___ par Jason, Médée veut se venger.",o:["Abandonnée","Abandonné","Abandonner","Abandonnés"],ex:"Employé seul, le participe s'accorde avec « Médée » : féminin singulier."},
+    {q:"Les dieux que Médée a ___ ne répondent pas.",o:["invoqués","invoqué","invoquées","invoquer"],ex:"Le COD « que » remplace « les dieux » et il est placé avant : masculin pluriel."},
+    {q:"La robe que Médée a ___ est empoisonnée.",o:["offerte","offert","offertes","offrit"],ex:"Le COD « que » remplace « la robe » et il est placé avant : féminin singulier."},
+    {q:"Médée a ___ Jason à conquérir la Toison d'or.",o:["aidé","aidée","aider","aidés"],ex:"Avec « avoir », pas d'accord avec le sujet. Le COD « Jason » est après."},
+    {q:"*Les Regrets* sont ___ en 1558.",o:["parus","paru","parues","parut"],ex:"Avec « être », accord avec le sujet : « les regrets », masculin pluriel."},
+    {q:"Ses enfants, elle les a toujours ___.",o:["aimés","aimé","aimées","aimer"],ex:"Le COD « les » remplace « ses enfants » et il est placé avant : masculin pluriel."},
+    {q:"Dans les quatrains de Du Bellay, les rimes sont ___ : ABBA.",o:["embrassées","embrassés","embrassé","embrasser"],ex:"Avec « être », accord avec « les rimes » : féminin pluriel."},
+    {q:"Marot a ___ deux blasons célèbres.",o:["écrit","écrits","écris","écrite"],ex:"Le COD « deux blasons » est après : pas d'accord. Le féminin « écrite » donne le « t » final."},
+   ]},
+  {id:'infinitif',titre:"-é, -er ou -ez ?",bg:'var(--t-abricot)',desc:"Le son est le même, l'écriture change.",
+   rappel:["Remplace par un verbe comme « vendre » : si « vendre » convient, écris -er.","Si « vendu » convient, écris -é, avec l'accord s'il en faut un.","Avec « vous » pour sujet, écris -ez."],
+   q:[
+    {q:"Les courtisans veulent ___ le roi.",o:["imiter","imité","imitez","imités"],ex:"« Ils veulent vendre » : infinitif, donc -er."},
+    {q:"Médée a ___ son pays pour Jason.",o:["quitté","quitter","quittez","quittée"],ex:"« Elle a vendu » : participe passé, donc -é. Le COD est après, pas d'accord."},
+    {q:"Pour ___ les syllabes, pense aux « e » muets.",o:["compter","compté","comptez","conter"],ex:"Après « pour », infinitif : -er. « Conter » veut dire raconter."},
+    {q:"Vous ___ les figures de style, puis vous les analysez.",o:["repérez","repérer","repéré","repérés"],ex:"Le sujet est « vous » : -ez."},
+    {q:"Créon devrait se ___ de Médée.",o:["méfier","méfié","méfiez","méfiés"],ex:"« Il devrait vendre » : infinitif, donc -er."},
+    {q:"Le poète s'est ___ des courtisans.",o:["moqué","moquer","moquez","moquait"],ex:"Après « s'est », participe passé : -é."},
+    {q:"Jason rêve d'___ Créuse.",o:["épouser","épousé","épousez","épousée"],ex:"Après « de », infinitif : -er."},
+    {q:"Les vers ___ par Marot sont des octosyllabes.",o:["composés","composer","composez","composé"],ex:"« Les vers vendus » : participe passé, accordé avec « les vers »."},
+   ]},
+  {id:'homophones',titre:"Les homophones",bg:'var(--t-lilas)',desc:"Leur ou leurs, se ou ce, quel ou qu'elle…",
+   rappel:["« Leur » devant un verbe ne prend jamais de « s » : « elle leur parle ».","« Se » accompagne un verbe (« il se moque »). « Ce » accompagne un nom, ou le verbe être (« ce sont »).","« Qu'elle » peut se remplacer par « qu'il » ; « quelle » s'accorde avec un nom."],
+   q:[
+    {q:"Médée regarde ses enfants et ___ parle doucement.",o:["leur","leurs","l'heure","leure"],ex:"Devant un verbe, « leur » est un pronom : jamais de « s »."},
+    {q:"Les courtisans flattent ___ maître.",o:["leur","leurs","l'heure","leure"],ex:"Un seul maître : « leur » reste au singulier."},
+    {q:"Les courtisans ___ prennent à rire.",o:["se","ce","ceux","ces"],ex:"« Se prendre à » est un verbe pronominal : « je me prends à rire »."},
+    {q:"___ sont de vieux singes de cour.",o:["Ce","Se","Ceux","Ces"],ex:"Devant le verbe être, on écrit « ce »."},
+    {q:"___ crime Médée va-t-elle commettre ?",o:["Quel","Qu'elle","Quelle","Quels"],ex:"« Quel » s'accorde avec « crime » : masculin singulier."},
+    {q:"Jason croit ___ est vaincue.",o:["qu'elle","quelle","quel","quelles"],ex:"On peut dire « qu'il est vaincu » : on écrit « qu'elle »."},
+    {q:"Le courtisan rit, mais il ne ___ pas pourquoi.",o:["sait","s'est","c'est","ces"],ex:"C'est le verbe savoir : « il ne savait pas pourquoi »."},
+    {q:"À la fin de la pièce, Médée ___ enfuie sur son char.",o:["s'est","c'est","sait","ses"],ex:"« S'enfuir » est pronominal : « je me suis enfuie »."},
+   ]},
+  {id:'mots',titre:"Les mots des séquences",bg:'var(--t-menthe)',desc:"Alexandrin, dilemme, stichomythie : les écrire sans faute.",
+   rappel:["Apprends-les avec leurs voisins : hémistiche commence par « hémi- », la moitié, comme hémisphère.","« Rythme » et « hypocrite » prennent un « y ».","« Dilemme » prend deux « m », et pas de « n »."],
+   q:[
+    {q:"Un vers de douze syllabes est un…",o:["alexandrin","alexendrin","alexandrain","aléxandrin"],ex:"Comme le prénom Alexandre : le mot vient du *Roman d'Alexandre*, au Moyen Âge."},
+    {q:"La moitié d'un alexandrin est un…",o:["hémistiche","émistiche","hémistishe","hémystiche"],ex:"« Hémi- » veut dire moitié, comme dans hémisphère."},
+    {q:"L'alternance des accents et des pauses donne au vers son…",o:["rythme","rhytme","rithme","rytme"],ex:"Un seul « h », après le « t »."},
+    {q:"Jason est partagé entre deux choix : c'est un…",o:["dilemme","dilemne","dilème","dillemme"],ex:"Deux « m », comme dans « lemme ». La faute « dilemne » est très fréquente."},
+    {q:"Un échange de répliques très brèves est une…",o:["stichomythie","stychomithie","stichomitie","sticomythie"],ex:"« Sticho- », le vers, puis « mythie », la parole, comme dans mythe."},
+    {q:"La fin d'une pièce, où le conflit se résout, est le…",o:["dénouement","dénouemment","dénouemant","dénoument"],ex:"Le verbe est « dénouer » : on garde le « e »."},
+    {q:"Une indication scénique est une…",o:["didascalie","didaskalie","didascallie","dydascalie"],ex:"Un « c » et un seul « l »."},
+    {q:"Du Bellay se moque des courtisans : il en fait la…",o:["satire","satyre","sattire","satir"],ex:"Avec un « y », le satyre est un demi-dieu aux jambes de chèvre."},
+    {q:"La purgation des passions s'appelle la…",o:["catharsis","catarsis","cathartis","chatarsis"],ex:"Un « h » après le « t », comme dans théâtre."},
+    {q:"Une strophe de quatre vers est un…",o:["quatrain","quatrin","catrain","quattrain"],ex:"Comme « quatre »."},
+    {q:"Celui qui cache ce qu'il pense est…",o:["hypocrite","hipocrite","hypocryte","hyppocrite"],ex:"Un « y » au début, un « i » ensuite, un seul « p »."},
+    {q:"Ce qui paraît vrai au spectateur respecte la…",o:["vraisemblance","vraissemblance","vraisemblence","vraiesemblance"],ex:"« Vrai » + « semblance » : un seul « s » entre les deux."},
+   ].map(x=>({...x,q:x.q+" Choisis la bonne orthographe."}))},
+];
+
+/* Le sujet, à toucher dans le vers : à partir de l'exercice « Trouver le noyau » */
+const motsNets=(q,ids)=>ids.map(k=>q.mots[k]).join(' ').replace(/[,.;]/g,'');
+
+/* Les cinq rubriques du quiz, et l'exercice où chacune renvoie */
+const RUB_2DE={
+  syntaxe:{l:"Syntaxe",bg:'var(--t-ciel)'},
+  reperage:{l:"Repérer une figure",bg:'var(--t-corail)'},
+  analyse:{l:"Analyser une figure",bg:'var(--t-lilas)'},
+  ortho:{l:"Orthographe",bg:'var(--t-abricot)'},
+  vocab:{l:"Vocabulaire",bg:'var(--t-menthe)'},
+};
+function vocabEnQuestions(id){
+  const exclus=["Les mètres","Disposition des rimes","Qualité des rimes","Péripétie et coup de théâtre"];
+  const l=VOCAB_2DE[id].filter(m=>!exclus.includes(m.t));
+  return l.map(m=>{
+    const autres=melanger(l.filter(x=>x.t!==m.t&&!!x.texte===!!m.texte),rngDe('v'+m.t)).slice(0,3).map(x=>x.t);
+    return {q:"Quel mot correspond à cette définition ?",def:m.d.split('. ')[0].replace(/\.$/,'')+'.',o:[m.t,...autres],ex:m.ex?m.t+" : "+m.ex:m.d};
+  });
+}
+function banque2de(){
+  const v=(l,m,x,nom)=>l.map(q=>({...q,vers:{m,x,nom}}));
+  return {
+    syntaxe:[
+      ...v(SYNT_LIAISON.map(x=>({q:"Quel mot complète la phrase ?",cit:x.phrase,src:x.src,o:x.o,ex:x.ex})),'syntaxe','liaison',"Le bon mot de liaison"),
+      ...v(SYNT_RELIER.map(x=>({q:x.but+" : quelle phrase convient ?",def:x.p1+" / "+x.p2,o:x.o,ex:x.ex})),'syntaxe','relier',"Relier deux phrases"),
+      ...v(SYNT_NOYAU.map(x=>({q:"Touche le sujet du verbe « "+motsNets(x,x.verbe)+" ».",mots:x.mots,cible:x.sujet,src:x.src,ex:x.aide})),'syntaxe','noyau',"Trouver le noyau"),
+    ],
+    reperage:v(FIG_2DE,'procedes','reperer',"Repérer dans les textes"),
+    analyse:v(ANALYSE_2DE,'procedes','analyser',"Analyser une figure"),
+    ortho:ORTHO_2DE.flatMap(t=>v(t.q,'ortho',t.id,t.titre)),
+    vocab:[...v(vocabEnQuestions('poesie'),'vocab','poesie',"Vocabulaire de la séquence I"),...v(vocabEnQuestions('theatre2'),'vocab','theatre2',"Vocabulaire de la séquence II")],
+  };
+}
+function questions2de(cle){
+  const [y,m,d]=cle.split('-').map(Number);
+  const jour=Math.max(0,Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,26))/86400000));
+  const b=banque2de();
+  const pris={};
+  Object.keys(RUB_2DE).forEach(cat=>{
+    const l=b[cat],n=l.length;
+    const au=k=>melanger(l,rngDe('2de-'+cat+Math.floor(k/n)))[k%n];
+    const a=au(jour*2);let c=au(jour*2+1);
+    if(c===a)c=l[(l.indexOf(a)+1)%n];
+    pris[cat]=[a,c];
+  });
+  const rnd=rngDe('2de-ordre-'+cle);
+  return [0,1].flatMap(k=>['syntaxe','vocab','reperage','ortho','analyse'].map(cat=>preparer({...pris[cat][k],cat},rnd)));
+}
+/* mélange les réponses ; r = position de la bonne */
+function preparer(q,rnd){
+  if(q.mots)return q;
+  const o=melanger(q.o,rnd||Math.random);
+  return {...q,bonne:q.o[0],o,r:o.indexOf(q.o[0])};
+}
+
+/* Le singe de cour, d'après Du Bellay : il réagit aux réponses */
+function SingeDeCour({humeur='neutre',taille=84}){
+  return(
+    <svg width={taille} height={taille} viewBox="0 0 120 120" aria-hidden="true" style={{flexShrink:0,overflow:'visible'}} stroke="#16121d" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+      {Array.from({length:11}).map((_,k)=>{const a=Math.PI*(0.02+k*0.096);return <circle key={k} cx={60+Math.cos(a)*44} cy={84+Math.sin(a)*22} r="10" fill="#fff"/>;})}
+      <circle cx="22" cy="62" r="12" fill="#a8683c"/><circle cx="98" cy="62" r="12" fill="#a8683c"/>
+      <circle cx="22" cy="62" r="5" fill="#f4cfa4" stroke="none"/><circle cx="98" cy="62" r="5" fill="#f4cfa4" stroke="none"/>
+      <circle cx="60" cy="62" r="36" fill="#a8683c"/>
+      <path d="M60 50C50 38 32 44 34 60C35 68 40 70 38 78C42 94 78 94 82 78C80 70 85 68 86 60C88 44 70 38 60 50Z" fill="#f4cfa4" strokeWidth="2.5"/>
+      {humeur==='content'
+        ?<g fill="none"><path d="M42 61q6-8 12 0"/><path d="M66 61q6-8 12 0"/></g>
+        :<g stroke="none" fill="#16121d"><circle cx="48" cy="60" r="4.5"/><circle cx="72" cy="60" r="4.5"/></g>}
+      {humeur==='rate'&&<g fill="none"><path d="M40 50l12 4"/><path d="M80 50l-12 4"/></g>}
+      <path d="M57 69h.1M63 69h.1" strokeWidth="4"/>
+      {humeur==='content'?<path d="M45 76q15 16 30 0z" fill="#fff"/>:humeur==='rate'?<path d="M50 83q10-9 20 0" fill="none"/>:<path d="M50 79q10 5 20 0" fill="none"/>}
+      <path d="M24 38C24 16 50 8 72 12C92 15 100 26 96 38C74 30 46 30 24 38Z" fill="#6c4ce0"/>
+      <path d="M84 20C92 2 110 2 114 10C108 12 104 20 88 26Z" fill="#ffd23f"/>
+    </svg>
+  );
+}
+const DIT_JUSTE=["Juste.","Bien vu.","Le roi applaudit, alors moi aussi.","Exact.","Je vais faire semblant de l'avoir su."];
+const DIT_RATE=["Raté.","Je ne savais pas non plus.","Pas cette fois.","J'aurais répondu pareil, et j'aurais eu tort."];
+
+/* Une question, à choix ou à toucher. onFini(juste) passe à la suivante. */
+function CarteJeu({q,onFini,dernier}){
+  const [ans,setAns]=useState(null);
+  const [sel,setSel]=useState([]);
+  const [fait,setFait]=useState(null);
+  const [mot]=useState(()=>Math.floor(Math.random()*20));
+  const suite=useRef(null);
+  useEffect(()=>{if(fait!==null&&suite.current&&suite.current.scrollIntoView)suite.current.scrollIntoView({block:'nearest',behavior:'smooth'});},[fait]);
+  const choisir=k=>{if(fait!==null)return;setAns(k);setFait(k===q.r);};
+  const toucher=k=>{if(fait!==null)return;setSel(v=>v.includes(k)?v.filter(x=>x!==k):[...v,k]);};
+  const verifier=()=>setFait(sel.length===q.cible.length&&sel.every(k=>q.cible.includes(k)));
+  const gros={...s.btn,marginTop:14,width:'100%',padding:'13px',fontSize:15};
+  return(
+    <div className="b carte-in" style={{background:'var(--surface)'}}>
+      {q.cit&&<p style={{fontFamily:'var(--serif)',fontStyle:'italic',fontSize:18,lineHeight:1.55,margin:'0 0 4px'}}><Ital>{'« '+q.cit+' »'}</Ital></p>}
+      {q.def&&<p style={{fontSize:16,lineHeight:1.6,margin:'0 0 10px',padding:'10px 13px',background:'var(--paper)',border:'2px solid var(--ink)',borderRadius:12}}><Ital>{q.def}</Ital></p>}
+      {q.cit&&q.src&&<p style={{fontSize:12,color:'var(--muted)',fontWeight:600,margin:'0 0 12px'}}><Ital>{q.src}</Ital></p>}
+      {q.proc&&<p style={{fontSize:14,margin:'0 0 10px'}}><strong>Procédé :</strong> {q.proc}</p>}
+      <p style={{fontSize:16.5,fontWeight:700,lineHeight:1.45}}><Ital>{q.q||"Quelle figure de style reconnais-tu ?"}</Ital></p>
+      {q.mots
+        ?<>
+          <div style={{display:'flex',flexWrap:'wrap',gap:7,marginTop:14}}>
+            {q.mots.map((m,k)=>{
+              const pris=sel.includes(k),juste=q.cible.includes(k);
+              return <button key={k} onClick={()=>toucher(k)} disabled={fait!==null} aria-pressed={pris}
+                style={{padding:'9px 12px',fontSize:16.5,fontFamily:'var(--serif)',fontStyle:'italic',border:'2px solid var(--ink)',borderRadius:11,color:'var(--ink)',
+                  background:fait!==null?(juste?'var(--mint)':pris?'#ffd0c6':'#fff'):(pris?'var(--yellow)':'#fff')}}>{m}</button>;
+            })}
+          </div>
+          <p style={{fontSize:12,color:'var(--muted)',fontWeight:600,marginTop:10}}><Ital>{q.src}</Ital></p>
+          {fait===null&&<button onClick={verifier} disabled={!sel.length} style={{...gros,background:sel.length?'var(--violet)':'#ddd',color:sel.length?'#fff':'var(--muted)'}}>Vérifier</button>}
+        </>
+        :<div style={{display:'flex',flexDirection:'column',gap:9,marginTop:14}}>
+          {q.o.map((o,k)=>(
+            <button key={k} onClick={()=>choisir(k)} disabled={fait!==null}
+              style={{textAlign:'left',padding:'12px 14px',fontSize:15,lineHeight:1.45,border:'2px solid var(--ink)',borderRadius:14,color:'var(--ink)',
+                background:fait===null?'#fff':k===q.r?'var(--mint)':k===ans?'#ffd0c6':'#fff',boxShadow:fait===null?'2px 2px 0 var(--ink)':'none'}}>{o}</button>
+          ))}
+        </div>}
+      {fait!==null&&(
+        <div className="fade" role="status" style={{marginTop:16}}>
+          <div style={{display:'flex',gap:12,alignItems:'center'}}>
+            <span className="pop" style={{display:'inline-flex'}}><SingeDeCour humeur={fait?'content':'rate'} taille={72}/></span>
+            <p style={{flex:1,fontWeight:700,fontSize:15,padding:'11px 14px',border:'2px solid var(--ink)',borderRadius:16,background:fait?'var(--mint)':'#ffd9d1'}}>{fait?DIT_JUSTE[mot%DIT_JUSTE.length]:DIT_RATE[mot%DIT_RATE.length]}</p>
+          </div>
+          <p style={{fontSize:14.5,lineHeight:1.6,marginTop:12}}><Ital>{q.ex}</Ital></p>
+          <button ref={suite} onClick={()=>onFini(fait)} style={{...gros,background:'var(--ink)',color:'#fff'}}>{dernier?"Voir le résultat":"Question suivante →"}</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* Une série d'entraînement sur une liste de questions */
+function SerieJeu({liste}){
+  const tirer=l=>melanger(l,Math.random).map(q=>preparer(q));
+  const [file,setFile]=useState(()=>tirer(liste));
+  const [i,setI]=useState(0);
+  const [rates,setRates]=useState([]);
+  const relancer=l=>{setFile(tirer(l));setI(0);setRates([]);};
+  const orig=q=>liste.find(x=>x.ex===q.ex&&x.cit===q.cit&&x.q===q.q);
+  if(i>=file.length) return(
+    <div className="b" style={{background:rates.length?'var(--yellow)':'var(--mint)',textAlign:'center',padding:'1.75rem 1.25rem'}}>
+      {!rates.length&&<Confettis/>}
+      <span style={{display:'inline-flex'}}><SingeDeCour humeur={rates.length?'neutre':'content'} taille={96}/></span>
+      <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:42,lineHeight:1.1}}>{file.length-rates.length}/{file.length}</p>
+      <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap',marginTop:14}}>
+        {rates.length>0&&<button onClick={()=>relancer(rates.map(orig).filter(Boolean))} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>Refaire mes erreurs</button>}
+        <button onClick={()=>relancer(liste)} style={s.btn}>Tout recommencer</button>
+      </div>
+    </div>
+  );
+  return(
+    <div>
+      <p style={{marginBottom:12}}><span className="chip" style={{background:'var(--yellow)'}}>{i+1}/{file.length} · {i-rates.length} justes</span></p>
+      <CarteJeu key={i+'-'+file.length} q={file[i]} dernier={i+1>=file.length} onFini={ok=>{if(!ok)setRates(r=>[...r,file[i]]);setI(i+1);}}/>
+    </div>
+  );
+}
+
+/* ── MODULE ORTHOGRAPHE ────────────────────────────────────────────────── */
+function OrthoModule({depart}){
+  const [t,setT]=useState(depart||null);
+  const sujet=ORTHO_2DE.find(x=>x.id===t);
+  if(sujet) return(
+    <div>
+      <button onClick={()=>setT(null)} style={{...s.btn,fontSize:12,marginBottom:12}}>← Toute l'orthographe</button>
+      <div className="b" style={{background:sujet.bg,marginBottom:14}}>
+        <span className="kicker">À retenir</span>
+        <h2 style={{fontSize:'clamp(24px,4vw,32px)',lineHeight:1.1,margin:'10px 0 8px'}}>{sujet.titre}</h2>
+        <ul style={{margin:'0 0 0 18px',fontSize:14.5,lineHeight:1.65}}>{sujet.rappel.map(r=><li key={r}>{r}</li>)}</ul>
+      </div>
+      <SerieJeu key={t} liste={sujet.q}/>
+    </div>
+  );
+  return(
+    <div>
+      <div className="b" style={{background:'var(--t-abricot)',marginBottom:'1.25rem'}}>
+        <h2 style={{fontSize:'clamp(26px,4.5vw,36px)',lineHeight:1.05,margin:'0 0 6px'}}>Orthographe</h2>
+        <p style={{fontSize:14.5,lineHeight:1.55}}>Cinq points à travailler, avec les phrases et les mots des deux séquences.</p>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(250px,1fr))',gap:16}}>
+        {ORTHO_2DE.map(e=>(
+          <button key={e.id} className="b" onClick={()=>setT(e.id)} style={{background:e.bg,display:'flex',flexDirection:'column',gap:8}}>
+            <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:23,lineHeight:1.1}}>{e.titre}</span>
+            <span style={{fontSize:13.5,lineHeight:1.5}}>{e.desc}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── VOCABULAIRE : les deux séquences ──────────────────────────────────── */
+function VocabAccueil({depart}){
+  const [g,setG]=useState(depart||'poesie');
+  const genre=GENRES_2DE.find(x=>x.id===g);
+  return(
+    <div>
+      <div style={s.tabbar}>
+        {GENRES_2DE.map(x=><button key={x.id} style={s.tab(g===x.id)} onClick={()=>setG(x.id)}>{FICHES_2DE[x.id].seq} · {FICHES_2DE[x.id].oeuvre}</button>)}
+      </div>
+      <VocabModule key={g} liste={VOCAB_2DE[g]} c={genre.c}/>
+    </div>
+  );
+}
+
+/* ── LE QUIZ DU JOUR ───────────────────────────────────────────────────── */
+function lire2de(){try{return JSON.parse(localStorage.getItem('revision_2de')||'{}');}catch(e){return {};}}
+function ecrire2de(d){try{localStorage.setItem('revision_2de',JSON.stringify(d));}catch(e){}}
+const FIN_2DE='2027-06-30T18:00:00';
+
+function QuizDuJour2de({onBack,onTravailler,onFait,verrou}){
+  const auj=cleJour();
+  const [data,setData]=useState(lire2de);
+  const jours=data.jours||{};
+  const fait=jours[auj]!==undefined;
+  const qs=useMemo(()=>questions2de(auj),[auj]);
+  // une partie commencée puis quittée reprend où elle en était
+  const repris=!fait&&data.cours&&data.cours.jour===auj?data.cours:null;
+  const [phase,setPhase]=useState(fait?'fini':'intro');
+  const [i,setI]=useState(repris?repris.i:0);
+  const [rates,setRates]=useState(repris?repris.rates:[]);
+  const [suite,setSuite]=useState(0);
+  const [refait,setRefait]=useState(false);
+  const [anim,setAnim]=useState(false);
+  const n=serieDe(jours,auj),rang=rangDe(n),prochain=RANGS.find(r=>r[0]>n);
+  const garder=d=>{setData(d);ecrire2de(d);};
+
+  const repondre=ok=>{
+    const nr=ok?rates:[...rates,i];
+    setRates(nr);setSuite(ok?suite+1:0);
+    if(i+1<qs.length){setI(i+1);if(!refait)garder({...data,cours:{jour:auj,i:i+1,rates:nr}});return;}
+    if(!refait){
+      const nj={...jours,[auj]:qs.length-nr.length};
+      garder({...data,jours:nj,cours:null,bilan:{jour:auj,rates:nr},meilleure:Math.max(data.meilleure||0,serieDe(nj,auj))});
+      setAnim(true);onFait&&onFait();
+    }
+    setPhase('fini');window.scrollTo(0,0);
+  };
+  const biblio=<BibliothequeBac jours={jours} auj={auj} fin={FIN_2DE} titre="Ta bibliothèque jusqu'à l'été" bout="Été" sur={10}
+    note="Un emplacement par jour jusqu'à la fin juin. Chaque quiz terminé ajoute un livre."/>;
+
+  if(phase==='intro') return(
+    <div>
+      <div className="b" style={{background:'var(--yellow)',marginBottom:16}}>
+        <div style={{display:'flex',gap:16,alignItems:'center',flexWrap:'wrap'}}>
+          <SingeDeCour taille={110}/>
+          <div style={{flex:'1 1 230px',minWidth:0}}>
+            <span className="kicker">{new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span>
+            <h2 style={{fontSize:'clamp(32px,6vw,48px)',lineHeight:1,margin:'10px 0 8px'}}>Un jour, un quiz</h2>
+            <p style={{fontSize:15,lineHeight:1.5}}>Dix questions sur la syntaxe, les figures de style, l'orthographe et le vocabulaire. À la fin, un livre rejoint ton étagère.</p>
+            {verrou&&<p style={{fontSize:15,fontWeight:700,marginTop:8}}>Termine le quiz pour ouvrir le reste de l'application.</p>}
+          </div>
+        </div>
+        <button onClick={()=>setPhase('jeu')} style={{...s.btn,marginTop:18,width:'100%',padding:'15px',fontSize:17,background:'var(--ink)',color:'#fff'}}>{i>0?"Reprendre à la question "+(i+1):"Commencer"} →</button>
+        <p style={{fontSize:13.5,fontWeight:600,marginTop:14}}>{n} jour{n>1?'s':''} d'affilée · {rang[1]}{prochain?" · prochain titre dans "+(prochain[0]-n)+" jour"+(prochain[0]-n>1?'s':''):''}</p>
+      </div>
+      {biblio}
+    </div>
+  );
+
+  if(phase==='fini'){
+    const er=refait?rates:(data.bilan&&data.bilan.jour===auj?data.bilan.rates:rates);
+    const sc=refait?qs.length-rates.length:(jours[auj]??qs.length-er.length);
+    // les erreurs regroupées par exercice à faire
+    const groupes=[];
+    er.map(k=>qs[k]).filter(Boolean).forEach(q=>{
+      const c=q.vers.m+q.vers.x;let g=groupes.find(x=>x.c===c);
+      if(!g){g={c,vers:q.vers,cat:q.cat,l:[]};groupes.push(g);}
+      g.l.push(q);
+    });
+    const reponse=q=>q.mots?motsNets(q,q.cible).replace(/ \?/g,''):q.bonne;
+    return(
+      <div>
+        {anim&&<AnimLivre jours={jours} auj={auj} serie={n} score={sc} sur={10} onDone={()=>setAnim(false)}/>}
+        <div className="b pop" style={{background:er.length?'var(--yellow)':'var(--mint)',textAlign:'center',padding:'1.6rem 1.25rem',marginBottom:16,overflow:'visible'}}>
+          {!er.length&&!anim&&<Confettis/>}
+          <span style={{display:'inline-flex'}}><SingeDeCour humeur={sc>=6?'content':'neutre'} taille={96}/></span>
+          <p style={{fontFamily:'var(--display)',fontWeight:800,fontSize:46,lineHeight:1.1}}>{sc}/{qs.length}</p>
+          <p style={{fontSize:15,fontWeight:600,marginTop:4}}>{refait?"Cette partie ne change pas ta série.":n+" jour"+(n>1?'s':'')+" d'affilée · "+rang[1]}</p>
+        </div>
+        {er.length>0
+          ?<div style={{marginBottom:16}}>
+            <h3 style={{fontSize:24,marginBottom:10}}>À retravailler</h3>
+            <div style={{display:'flex',flexDirection:'column',gap:12}}>
+              {groupes.map(g=>(
+                <div key={g.c} className="b" style={{background:RUB_2DE[g.cat].bg}}>
+                  <span className="kicker">{RUB_2DE[g.cat].l}</span>
+                  {g.l.map((q,k)=>(
+                    <div key={k} style={{marginTop:12}}>
+                      <p style={{fontSize:14,lineHeight:1.5}}>{q.cit?<em style={{fontFamily:'var(--serif)'}}><Ital>{'« '+q.cit+' »'}</Ital></em>:<Ital>{q.def||q.q}</Ital>}</p>
+                      <p style={{fontSize:14,lineHeight:1.5,fontWeight:700}}>Réponse : {reponse(q)}</p>
+                    </div>
+                  ))}
+                  <button onClick={()=>onTravailler(g.vers)} style={{...s.btn,marginTop:14,padding:'11px 18px',fontSize:14.5,background:'var(--ink)',color:'#fff'}}>{g.vers.nom} →</button>
+                </div>
+              ))}
+            </div>
+          </div>
+          :<p style={{fontSize:15.5,fontWeight:600,textAlign:'center',marginBottom:16}}>Aucune erreur aujourd'hui.</p>}
+        <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap',marginBottom:18}}>
+          <button onClick={()=>{setRefait(true);setI(0);setRates([]);setSuite(0);setPhase('jeu');window.scrollTo(0,0);}} style={s.btn}>Refaire le quiz</button>
+          <button onClick={onBack} style={{...s.btn,background:'var(--ink)',color:'#fff'}}>Aller à l'accueil →</button>
+        </div>
+        {biblio}
+      </div>
+    );
+  }
+
+  const q=qs[i];
+  return(
+    <div>
+      <div style={{display:'flex',gap:4,marginBottom:12}} role="img" aria-label={"Question "+(i+1)+" sur "+qs.length}>
+        {qs.map((_,k)=><div key={k} style={{flex:1,height:12,border:'2px solid var(--ink)',borderRadius:999,background:k<i?(rates.includes(k)?'var(--coral)':'var(--mint)'):k===i?'var(--yellow)':'#fff'}}/>)}
+      </div>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,marginBottom:12,flexWrap:'wrap'}}>
+        <span className="chip" style={{background:RUB_2DE[q.cat].bg}}>{i+1}/{qs.length} · {RUB_2DE[q.cat].l}</span>
+        {suite>=3&&<span key={suite} className="chip pop" style={{background:'var(--mint)'}}>{suite} justes à la suite</span>}
+      </div>
+      <CarteJeu key={i} q={q} dernier={i+1>=qs.length} onFini={repondre}/>
+    </div>
+  );
+}
+
 function AppSeconde({onRetour}){
-  const [vue,setVue]=useState('home');
+  const [verrou,setVerrou]=useState(()=>EN_APPLI&&!faitAujourdhui(lire2de));
+  const [vue,setVue]=useState(verrou?'quiz':'home');
   const [genre,setGenre]=useState(null);
-  const accueil=()=>{setVue('home');setGenre(null);window.scrollTo(0,0);};
-  const go=v=>{setVue(v);window.scrollTo(0,0);};
+  const [depart,setDepart]=useState(null);
+  const travailler=v=>{setDepart(v.x);setVue(v.m);window.scrollTo(0,0);};
+  const accueil=()=>{if(verrou)return;setVue('home');setGenre(null);window.scrollTo(0,0);};
+  const go=v=>{setDepart(null);setVue(v);window.scrollTo(0,0);};
   const ouvrir=g=>{setGenre(g);setVue('genre');window.scrollTo(0,0);};
   const OUTILS_2DE=[
-    {id:'mouvements',titre:'Mouvements littéraires',desc:"Les grands mouvements, leurs repères et leurs textes",bg:'var(--t-lilas)'},
-    {id:'procedes',titre:'Figures de style',desc:"La fiche, les cartes, le memory et le quiz",bg:'var(--t-corail)'},
-    {id:'syntaxe',titre:'Travailler sa syntaxe',desc:"Six exercices sur les textes de l'année",bg:'var(--t-ciel)'},
+    {id:'syntaxe',titre:'Syntaxe',desc:"Construire une phrase et la comprendre",bg:'var(--t-ciel)'},
+    {id:'procedes',titre:'Figures de style',desc:"Les repérer dans les textes, puis les analyser",bg:'var(--t-corail)'},
+    {id:'ortho',titre:'Orthographe',desc:"Accords, homophones et mots des séquences",bg:'var(--t-abricot)'},
+    {id:'vocab',titre:'Vocabulaire',desc:"Les mots des deux séquences",bg:'var(--t-menthe)'},
+  ];
+  const AUTRES_2DE=[
     {id:'commentaire',titre:'Le commentaire',desc:"La méthode en huit étapes, et six exercices",bg:'var(--t-sable)'},
+    {id:'mouvements',titre:'Mouvements littéraires',desc:"Les grands mouvements, leurs repères et leurs textes",bg:'var(--t-lilas)'},
     {id:'carnet',titre:'Mon carnet de lecture',desc:"Des questions pour t'aider à le remplir",bg:'var(--t-rose)'},
   ];
+  const tuiles=liste=>(
+    <div className="tools">
+      {liste.map(t=>(
+        <button key={t.id} className="b" onClick={()=>go(t.id)} style={{background:t.bg,display:'flex',flexDirection:'column',gap:10,padding:18}}>
+          <span>
+            <span style={{display:'block',fontFamily:'var(--display)',fontWeight:800,fontSize:21,lineHeight:1.1}}>{t.titre}</span>
+            <span style={{display:'block',fontSize:13.5,marginTop:4,lineHeight:1.45}}>{t.desc}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  );
   return(
     <div style={{maxWidth:1000,margin:'0 auto',padding:'1rem 1rem 6rem'}}>
       <nav style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,marginBottom:'1.5rem'}}>
@@ -7060,7 +7596,7 @@ function AppSeconde({onRetour}){
           <span style={{fontFamily:'var(--display)',fontWeight:800,fontSize:16}}>Français · 2des</span>
         </button>
         <span style={{display:'flex',alignItems:'center',gap:10}}>
-          {vue==='home'
+          {vue==='home'||verrou
             ?<span className="masque-tel" style={{fontSize:12.5,color:'var(--muted)',fontWeight:500}}>Mme Berger · 2des</span>
             :<button onClick={accueil} style={{...s.btn,fontSize:12}}>← Accueil</button>}
           <button onClick={onRetour} title="Revenir au choix de la classe" style={{...s.btn,fontSize:12}}>⇄ Classe</button>
@@ -7072,8 +7608,14 @@ function AppSeconde({onRetour}){
           <header style={{marginBottom:'2rem'}}>
             <div><span className="chip" style={{background:'var(--mint)'}}>2des · Mme Berger</span></div>
             <h1 className="mega">Réviser<br/>le français<span style={{color:'var(--coral)'}}>.</span></h1>
-            <p style={{fontSize:'clamp(15px,2vw,18px)',lineHeight:1.55,maxWidth:560,color:'var(--muted)'}}>Les fiches de l'année, genre par genre, et de quoi s'entraîner.</p>
+            <p style={{fontSize:'clamp(15px,2vw,18px)',lineHeight:1.55,maxWidth:560,color:'var(--muted)'}}>Un quiz par jour, des exercices et les fiches de l'année.</p>
           </header>
+          <div className="bento">
+            <CarteRevisionAccueil onOpen={()=>go('quiz')} lire={lire2de} titre="Un jour, un quiz" accroche="Dix questions" jusque="cette année" sur={10}/>
+          </div>
+          <h2 className="sec">S'entraîner</h2>
+          {tuiles(OUTILS_2DE)}
+          <h2 className="sec">Les séquences</h2>
           <div className="bento">
             {GENRES_2DE.map((g,gi)=>{
               const f=FICHES_2DE[g.id];
@@ -7096,24 +7638,18 @@ function AppSeconde({onRetour}){
               );
             })}
           </div>
-          <h2 className="sec">S'entraîner</h2>
-          <div className="tools">
-            {OUTILS_2DE.map(t=>(
-              <button key={t.id} className="b" onClick={()=>go(t.id)} style={{background:t.bg,display:'flex',flexDirection:'column',gap:10,padding:18}}>
-                <span>
-                  <span style={{display:'block',fontFamily:'var(--display)',fontWeight:800,fontSize:21,lineHeight:1.1}}>{t.titre}</span>
-                  <span style={{display:'block',fontSize:13.5,marginTop:4,lineHeight:1.45}}>{t.desc}</span>
-                </span>
-              </button>
-            ))}
-          </div>
+          <h2 className="sec">Pour aller plus loin</h2>
+          {tuiles(AUTRES_2DE)}
         </div>
       )}
 
       {vue==='genre'&&genre&&<GenreModule genre={genre} onBack={accueil}/>}
       {vue==='mouvements'&&<MouvementsModule onBack={accueil}/>}
-      {vue==='procedes'&&<ProcedesModule/>}
-      {vue==='syntaxe'&&<SyntaxeModule/>}
+      {vue==='quiz'&&<QuizDuJour2de onBack={accueil} onTravailler={travailler} verrou={verrou} onFait={()=>setVerrou(false)}/>}
+      {vue==='procedes'&&<ProcedesModule seconde depart={depart}/>}
+      {vue==='syntaxe'&&<SyntaxeModule depart={depart}/>}
+      {vue==='ortho'&&<OrthoModule depart={depart}/>}
+      {vue==='vocab'&&<VocabAccueil depart={depart}/>}
       {vue==='commentaire'&&<CommentaireModule/>}
       {vue==='carnet'&&<CarnetModule/>}
     </div>
@@ -7123,11 +7659,19 @@ function AppSeconde({onRetour}){
 function lisible(c){var h=String(c||"").replace("#","");if(h.length!==6)return "#fff";var r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return (0.299*r+0.587*g+0.114*b)>150?"var(--ink)":"#fff";}
 function App(){
   const [niveau,setNiveau]=useState(null);
+  // l'application reste souvent ouverte en arrière-plan : on repart à neuf quand le jour a changé
+  const [jour,setJour]=useState(()=>cleJour());
+  useEffect(()=>{
+    if(!EN_APPLI)return;
+    const voir=()=>{if(document.visibilityState==='visible')setJour(cleJour());};
+    document.addEventListener('visibilitychange',voir);
+    return()=>document.removeEventListener('visibilitychange',voir);
+  },[]);
   if(!niveau) return <ChoixNiveau onChoisir={setNiveau}/>;
   const retour=()=>{setNiveau(null);window.scrollTo(0,0);};
   return niveau==='seconde'
-    ?<AppSeconde onRetour={retour}/>
-    :<AppPremiere onRetour={retour}/>;
+    ?<AppSeconde key={jour} onRetour={retour}/>
+    :<AppPremiere key={jour} onRetour={retour}/>;
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
